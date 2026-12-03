@@ -6,130 +6,209 @@
 <title>ditalik54 — portfolio</title>
 <meta name="description" content="Tworzę działające aplikacje z pomocą AI i sprawdzam, czy naprawdę działają.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: direct, confident, no fluff — a builder showing finished work
-   IDEA: a shipping log: idea → working version → tested → live
-   PICTURE: the real screenshot of the shipped app, framed like a browser window
-   COLOUR and TYPE: white, ink #0b0b10, signal green #00a862 band, mist #eafaf2; Space Grotesk + Inter
-   LAYOUT: intro, green project band with screenshot, process steps, tools, contact */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#07130d);--ink:light-dark(#0b0b10,#e9f3ee);--mute:light-dark(#5b6170,#93a69c);--line:light-dark(#e6e8ee,#1d3027);--mist:light-dark(#eafaf2,#0d2219);--g:#00a862;--gd:light-dark(#007a47,#3fd394)}
+/* VOICE: confident builder, product-launch energy but honest and precise
+   IDEA: a product launch page where the product is the portfolio — the app runs live on the first screen
+   PICTURE: real, clickable app inside a laptop window with a phone beside it, on a night-green stage with a glow
+   COLOUR and TYPE: night green #06110b stage, signal green #00c271 accent, white paper sections, mist #eafaf2; Space Grotesk + Inter
+   LAYOUT: dark hero with live devices, proof strip, case study, test-run terminal, process timeline, contact band */
+:root{color-scheme:light dark;--paper:light-dark(#ffffff,#0a1510);--ink:light-dark(#0b0b10,#e9f3ee);--mute:light-dark(#5b6170,#94a89d);--line:light-dark(#e6e8ee,#1c2e25);--mist:light-dark(#eafaf2,#0d2219);--night:#06110b;--g:#00c271;--gd:light-dark(#007a47,#3fd394)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;line-height:1.05;text-wrap:balance;margin:0}
-.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,16px)}
-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 0;flex-wrap:wrap}
-nav b{font:700 20px "Space Grotesk",sans-serif}
-nav div{display:flex;gap:18px;flex-wrap:wrap}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;line-height:1.05;text-wrap:balance;margin:0;letter-spacing:-.02em}
 a{color:inherit}
-nav a{text-decoration:none;color:var(--mute);font-size:15px}nav a:hover{color:var(--ink)}
-.hero{padding:clamp(40px,7vw,96px) 0 clamp(36px,5vw,64px)}
-.hero h1{font-size:clamp(36px,6vw,64px);max-width:15ch}
-.hero p{font-size:clamp(17px,2vw,20px);color:var(--mute);max-width:60ch;margin:20px 0 28px}
-.btns{display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:12px;font-weight:600;text-decoration:none;border:1px solid var(--line)}
-.btn.pri{background:var(--g);border-color:var(--g);color:#fff}
-.btn.pri:hover{background:#009356}
-.btn:focus-visible{outline:3px solid var(--g);outline-offset:3px}
-.band{background:var(--g);color:#fff;padding:clamp(36px,5vw,72px) 0}
-.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(24px,4vw,56px);align-items:center}
-.lab{font-size:14px;opacity:.85;margin-bottom:10px}
-.proj h2{font-size:clamp(32px,4.5vw,48px)}
-.proj p{margin:16px 0}
-.proj ul{margin:0 0 24px;padding-left:20px}
-.proj li{margin:4px 0}
-.band .btn{border-color:#ffffff80;color:#fff}
-.band .btn.pri{background:#fff;color:#00703f;border-color:#fff}
-.frame{border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 30px 60px #00331f55;border:1px solid #ffffff40}
-.frame .bar{height:30px;background:#f1f3f6;display:flex;align-items:center;gap:6px;padding:0 12px}
-.frame .bar i{width:10px;height:10px;border-radius:50%;background:#d5d9e0}
-.frame .bar span{margin-left:10px;font-size:12px;color:#6b7280;background:#fff;border-radius:6px;padding:2px 10px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.frame img{display:block;width:100%;height:auto}
-.sec{padding:clamp(40px,6vw,80px) 0}
-.sec h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:12px}
-.sec>.wrap>p{color:var(--mute);max-width:60ch;margin:0 0 28px}
-.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;list-style:none;padding:0;margin:0}
-.checks li{border:1px solid var(--line);border-radius:12px;padding:14px 16px 14px 44px;position:relative;font-size:16px}
-.checks li::before{content:"";position:absolute;left:16px;top:18px;width:16px;height:16px;border-radius:50%;background:var(--g)}
-.checks li::after{content:"";position:absolute;left:21px;top:21px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;counter-reset:s;border-top:2px solid var(--ink)}
-.steps div{padding:20px 20px 0 0}
-.steps h3{font-size:20px;margin:0 0 8px}
-.steps h3::before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--mist);color:var(--gd);font-size:15px;margin-right:10px;vertical-align:2px}
-.steps p{margin:0;color:var(--mute);font-size:16px}
-.mist{background:var(--mist)}
-.tools{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:0}
-.tools li{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:15px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:#06110bcc;backdrop-filter:blur(12px);border-bottom:1px solid #ffffff14;color:#fff}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:64px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font:700 19px "Space Grotesk",sans-serif;text-decoration:none}
+.logo i{width:28px;height:28px;border-radius:8px;background:conic-gradient(from 210deg,#00c271,#7dffc0,#00c271);box-shadow:0 0 18px #00c27188}
+nav .links{display:flex;gap:22px;flex-wrap:wrap}
+nav .links a{text-decoration:none;color:#c9d8d0;font-size:15px}nav .links a:hover{color:#fff}
+/* hero */
+.hero{background:var(--night);color:#fff;position:relative;overflow:hidden;padding:clamp(48px,7vw,96px) 0 0}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff0a 1px,transparent 1px),linear-gradient(90deg,#ffffff0a 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(ellipse at 50% 30%,#000 30%,transparent 75%)}
+.hero::after{content:"";position:absolute;left:50%;top:58%;width:900px;height:600px;transform:translate(-50%,-50%);background:radial-gradient(closest-side,#00c27155,transparent);pointer-events:none}
+.hero .wrap{position:relative;z-index:1}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid #ffffff26;border-radius:999px;padding:6px 14px;font-size:14px;color:#c9d8d0;background:#ffffff08}
+.pill b{width:8px;height:8px;border-radius:50%;background:var(--g);box-shadow:0 0 0 4px #00c27133}
+.hero h1{font-size:clamp(40px,7vw,80px);max-width:14ch;margin:22px auto 0;text-align:center}
+.hero h1 span{display:block;color:#9fb5a9}
+.hero p.lead{font-size:clamp(17px,2vw,20px);color:#b7c9bf;max-width:58ch;margin:22px auto 30px;text-align:center}
+.hero .top{text-align:center}
+.btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:12px;font-weight:600;text-decoration:none;border:1px solid #ffffff33;color:#fff;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px);background:#ffffff10}
+.btn.pri{background:var(--g);border-color:var(--g);color:#03140b}
+.btn.pri:hover{background:#1fd98a}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--g);outline-offset:3px}
+/* devices */
+.stage{position:relative;margin:clamp(40px,6vw,72px) auto 0;max-width:1060px;padding-bottom:0}
+.laptop{position:relative;border-radius:14px 14px 0 0;background:#10201a;border:1px solid #ffffff22;border-bottom:0;box-shadow:0 -10px 80px #00c27133,0 40px 80px #000a;overflow:hidden}
+.chrome{height:36px;display:flex;align-items:center;gap:7px;padding:0 14px;background:#132620;border-bottom:1px solid #ffffff14}
+.chrome i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.chrome i:nth-child(2){background:#febc2e}.chrome i:nth-child(3){background:#28c840}
+.chrome span{margin-left:12px;flex:1;max-width:340px;font-size:12.5px;color:#9fb5a9;background:#0b1712;border-radius:7px;padding:4px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chrome em{margin-left:auto;font-style:normal;font-size:12.5px;color:var(--g);white-space:nowrap}
+.view{position:relative;aspect-ratio:16/9.4;background:#fff;overflow:hidden}
+.view iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:#fff}
+.phone{position:absolute;right:-28px;bottom:-1px;width:min(23%,230px);border-radius:30px 30px 0 0;background:#0b1712;border:7px solid #1b2f26;border-bottom:0;box-shadow:-20px 20px 60px #000b;overflow:hidden}
+.phone{background:#fff}.phone .view{aspect-ratio:375/760;margin-top:24px}
+.phone::before{content:"";position:absolute;top:6px;left:50%;transform:translateX(-50%);width:34%;height:16px;background:#0b1712;border-radius:10px;z-index:2}
+.base{height:16px;margin:0 -4%;background:linear-gradient(#2a3e35,#16241e);border-radius:0 0 18px 18px;position:relative;z-index:1}
+/* proof strip */
+.proof{background:var(--night);color:#fff;border-top:1px solid #ffffff14}
+.proof .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding-block:28px}
+.proof .wrap>div{padding:6px 0}
+.proof b{display:block;font:700 clamp(28px,3.4vw,40px) "Space Grotesk",sans-serif;color:var(--g);line-height:1.1}
+.proof span{color:#b7c9bf;font-size:15px}
+/* sections */
+.sec{padding:clamp(56px,8vw,112px) 0}
+.kick{color:var(--gd);font-weight:600;font-size:15px;margin-bottom:12px}
+.sec h2{font-size:clamp(32px,4.6vw,52px);max-width:18ch}
+.sec .intro{color:var(--mute);max-width:60ch;margin:16px 0 40px;font-size:18px}
+.case{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{border:1px solid var(--line);border-radius:18px;padding:26px;background:var(--paper)}
+.card h3{font-size:22px;margin:14px 0 8px}
+.card p{margin:0;color:var(--mute)}
+.ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--mist);color:var(--gd)}
+.ic svg{width:24px;height:24px}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px 28px;margin:40px 0 32px;padding:0;list-style:none}
+.feat li{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-top:1px solid var(--line)}
+.feat svg{flex:none;width:22px;height:22px;color:var(--gd);margin-top:2px}
+.sec .btns{justify-content:flex-start}
+.sec .btn{color:var(--ink);border-color:var(--line)}
+.sec .btn:hover{background:var(--mist)}
+.sec .btn.pri{color:#03140b}
+.dark .btn{color:#fff;border-color:#ffffff33}.dark .btn:hover{background:#ffffff10}
+/* terminal */
+.dark{background:var(--night);color:#fff}
+.dark .kick{color:var(--g)}.dark .intro{color:#b7c9bf}
+.split{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.term{border-radius:16px;background:#0b1712;border:1px solid #ffffff1c;box-shadow:0 30px 80px #0008;overflow:hidden}
+.term .chrome em{color:#9fb5a9}
+.term pre{margin:0;padding:22px 22px 26px;font:14px/1.85 "JetBrains Mono",ui-monospace,monospace;color:#c9d8d0;white-space:pre-wrap;overflow-wrap:anywhere}
+.term .ok{color:var(--g)}.term .dim{color:#6f8a7d}.term .sum{color:#fff;font-weight:600}
+.term .ln{display:block;opacity:0;transform:translateY(4px)}
+.term.run .ln{animation:ln .35s forwards}
+@keyframes ln{to{opacity:1;transform:none}}
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;position:relative;margin-top:8px}
+.steps::before{content:"";position:absolute;left:22px;right:22px;top:22px;height:2px;background:linear-gradient(90deg,var(--g),var(--line))}
+.step{position:relative}
+.step .n{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--paper);border:2px solid var(--g);color:var(--gd);font:700 18px "Space Grotesk",sans-serif;position:relative}
+.step h3{font-size:21px;margin:18px 0 8px}
+.step p{margin:0;color:var(--mute);font-size:16px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:44px 0 0}
+.tools li{border:1px solid var(--line);border-radius:999px;padding:9px 18px;font-size:15px;background:var(--paper)}
 .tools b{font-weight:600}
-footer{padding:28px 0 48px;color:var(--mute);font-size:15px;border-top:1px solid var(--line)}
-@media(max-width:860px){.proj{grid-template-columns:minmax(0,1fr)}.proj .frame{order:-1}.steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr);row-gap:24px}}
-@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:no-preference){.frame{transition:transform .3s}.frame:hover{transform:translateY(-4px)}}
+/* contact */
+.cta{background:var(--g);color:#03140b;text-align:center;padding:clamp(56px,8vw,104px) 0;position:relative;overflow:hidden}
+.cta::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 0%,#ffffff55,transparent 40%),radial-gradient(circle at 90% 100%,#00804a66,transparent 45%)}
+.cta .wrap{position:relative}
+.cta h2{font-size:clamp(34px,5.4vw,60px);max-width:16ch;margin:0 auto}
+.cta p{font-size:19px;margin:18px auto 30px;max-width:50ch}
+.cta .btn{background:var(--night);border-color:var(--night);color:#fff}
+.cta .btn:hover{background:#0f2219}
+footer{background:var(--night);color:#8aa396;font-size:14px;padding:22px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{color:#c9d8d0}
+@media(max-width:900px){.case,.split{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr);row-gap:36px}.steps::before{display:none}.proof .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:700px){.laptop,.base{display:none}.phone{position:relative;right:auto;margin:0 auto;width:min(80%,300px);display:block}nav .links{gap:14px}nav .links a:nth-child(3){display:none}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}.chrome em{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.term .ln{opacity:1;transform:none;animation:none!important}.btn{transition:none}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <nav><b>ditalik54</b><div><a href="#projekty">Projekty</a><a href="#jak-pracuje">Jak pracuję</a><a href="#kontakt">Kontakt</a></div></nav>
-  <header class="hero">
-    <h1>Buduję działające aplikacje z pomocą AI</h1>
-    <p>Zamieniam pomysł w aplikację, którą można od razu otworzyć i używać. AI pisze kod razem ze mną, a ja pilnuję, żeby wszystko naprawdę działało: klikam, testuję, szukam błędów i poprawiam, aż jest gotowe.</p>
-    <div class="btns"><a class="btn pri" href="#projekty">Zobacz projekt</a><a class="btn" href="https://github.com/ditalik54">GitHub</a></div>
-  </header>
-</div>
+<nav><div class="wrap"><a class="logo" href="#"><i></i>ditalik54</a><div class="links"><a href="#projekt">Projekt</a><a href="#testy">Testy</a><a href="#proces">Jak pracuję</a><a href="#kontakt">Kontakt</a></div></div></nav>
 
-<section class="band" id="projekty"><div class="wrap proj">
-  <div>
-    <div class="lab">Projekt · aplikacja webowa</div>
-    <h2>Budżet domowy</h2>
-    <p>Aplikacja do kontroli domowych finansów: dodajesz wydatki i przychody, a ona pokazuje saldo miesiąca, na co idą pieniądze i czy mieścisz się w limitach.</p>
-    <ul>
-      <li>Kategorie, limity miesięczne i ostrzeżenie o przekroczeniu</li>
-      <li>Wykres kategorii i porównanie ostatnich 6 miesięcy</li>
-      <li>Edycja, wyszukiwanie, usuwanie z opcją „Cofnij”</li>
-      <li>Import i eksport CSV, który otwiera się w Excelu</li>
-      <li>Działa na telefonie, dane zostają w przeglądarce</li>
-    </ul>
-    <div class="btns"><a class="btn pri" href="budzet/">Otwórz aplikację</a><a class="btn" href="https://github.com/ditalik54/ditalik54.github.io/tree/main/budzet">Kod</a></div>
+<header class="hero"><div class="wrap">
+  <div class="top">
+    <span class="pill"><b></b>Otwarty na pracę zdalną</span>
+    <h1>Od pomysłu do działającej aplikacji<span>z pomocą AI.</span></h1>
+    <p class="lead">AI pisze ze mną kod, a ja odpowiadam za to, żeby aplikacja naprawdę działała: testuję ją jak użytkownik, szukam błędów i poprawiam, aż jest gotowa do użycia.</p>
+    <div class="btns"><a class="btn pri" href="budzet/">Otwórz aplikację</a><a class="btn" href="https://github.com/ditalik54/ditalik54.github.io">Zobacz kod na GitHubie</a></div>
   </div>
-  <a class="frame" href="budzet/" aria-label="Otwórz aplikację Budżet domowy">
-    <div class="bar"><i></i><i></i><i></i><span>ditalik54.github.io/budzet</span></div>
-    <img src="budzet/podglad.png" width="1280" height="800" alt="Ekran aplikacji Budżet domowy: saldo miesiąca, wykres kategorii i porównanie sześciu miesięcy">
-  </a>
+  <div class="stage" aria-label="Działająca aplikacja Budżet domowy">
+    <div class="laptop">
+      <div class="chrome"><i></i><i></i><i></i><span>ditalik54.github.io/budzet</span><em>● na żywo — możesz klikać</em></div>
+      <div class="view" data-w="1280"><iframe src="budzet/?demo" title="Budżet domowy — wersja demonstracyjna" loading="eager"></iframe></div>
+    </div>
+    <div class="phone"><div class="view" data-w="375"><iframe src="budzet/?demo" title="Budżet domowy na telefonie" loading="lazy" tabindex="-1"></iframe></div></div>
+    <div class="base"></div>
+  </div>
+</div></header>
+
+<section class="proof"><div class="wrap">
+  <div><b>Na żywo</b><span>aplikacja działa online, bez instalacji</span></div>
+  <div><b>8</b><span>scenariuszy sprawdzonych testem w przeglądarce</span></div>
+  <div><b>375 px</b><span>układ dopracowany też na telefon</span></div>
+  <div><b>0</b><span>bibliotek — jeden plik, szybkie ładowanie</span></div>
 </div></section>
 
-<section class="sec"><div class="wrap">
-  <h2>Jak sprawdziłem, że działa</h2>
-  <p>Nie kończę na „AI wygenerowało kod”. Przed publikacją przeszedłem przez aplikację jak użytkownik i napisałem automatyczny test w przeglądarce, który powtarza te kroki.</p>
-  <ul class="checks">
-    <li>Pusty formularz pokazuje czytelny błąd zamiast zapisywać zero</li>
-    <li>Kwoty z przecinkiem i spacją, np. „1 200,50”, liczą się poprawnie</li>
-    <li>Edycja i usuwanie zmieniają saldo, a „Cofnij” przywraca wpis</li>
-    <li>Limit kategorii ostrzega na czerwono po przekroczeniu</li>
-    <li>Eksport CSV i ponowny import dają te same dane, błędne wiersze są pomijane</li>
-    <li>Dane zostają po odświeżeniu strony</li>
-    <li>Tekst wpisany przez użytkownika nie psuje strony (np. znaczniki HTML w opisie)</li>
-    <li>Układ działa na telefonie o szerokości 375 px bez przewijania w bok</li>
+<section class="sec" id="projekt"><div class="wrap">
+  <div class="kick">Projekt</div>
+  <h2>Budżet domowy</h2>
+  <p class="intro">Aplikacja do kontroli domowych finansów. Wpisujesz wydatki i przychody, a ona od razu pokazuje saldo miesiąca, na co idą pieniądze i czy mieścisz się w limitach.</p>
+  <div class="case">
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg></div><h3>Problem</h3><p>Pod koniec miesiąca pieniądze „gdzieś znikają”, a arkusze są za trudne, żeby prowadzić je codziennie.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></div><h3>Rozwiązanie</h3><p>Jedna strona: szybki formularz, limity na kategorie z ostrzeżeniem i wykresy, które czyta się w sekundę.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div><h3>Wynik</h3><p>Działa w przeglądarce i na telefonie, dane zostają na urządzeniu, a eksport CSV otwiera się w Excelu.</p></div>
+  </div>
+  <ul class="feat">
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-9-9v9z"/></svg>Wykres wydatków według kategorii i porównanie 6 miesięcy</li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 18h16M4 12h10M4 6h6"/></svg>Limity miesięczne z czerwonym ostrzeżeniem po przekroczeniu</li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-15-6.7L3 13"/></svg>Edycja, wyszukiwanie i usuwanie z opcją „Cofnij”</li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 21h16"/></svg>Import i eksport CSV w polskim formacie (średnik, przecinek)</li>
   </ul>
+  <div class="btns"><a class="btn pri" href="budzet/">Otwórz aplikację</a><a class="btn" href="https://github.com/ditalik54/ditalik54.github.io/tree/main/budzet">Kod źródłowy</a></div>
 </div></section>
 
-<section class="sec mist" id="jak-pracuje"><div class="wrap">
-  <h2>Jak pracuję</h2>
-  <p>Ten sam proces stosuję przy każdym zadaniu, od małego narzędzia po większą aplikację.</p>
-  <div class="steps">
-    <div><h3>Rozumiem problem</h3><p>Najpierw ustalam, kto będzie używał aplikacji i co ma mu ułatwić. Dopytuję, zanim zacznę.</p></div>
-    <div><h3>Szybka wersja</h3><p>Z pomocą AI buduję pierwszą działającą wersję, którą można kliknąć, a nie tylko opisać.</p></div>
-    <div><h3>Testuję</h3><p>Sprawdzam zwykłe i nietypowe przypadki: błędne dane, telefon, odświeżenie strony.</p></div>
-    <div><h3>Poprawiam i publikuję</h3><p>Naprawiam to, co znalazłem, i wrzucam aplikację online, żeby można jej było od razu używać.</p></div>
+<section class="sec dark" id="testy"><div class="wrap split">
+  <div>
+    <div class="kick">Jak sprawdziłem, że działa</div>
+    <h2>Nie kończę na „AI wygenerowało kod”</h2>
+    <p class="intro">Przed publikacją przechodzę przez aplikację jak użytkownik, a potem zapisuję te kroki jako automatyczny test w przeglądarce. Każdą zmianę mogę sprawdzić jednym poleceniem.</p>
+    <div class="btns"><a class="btn" href="https://github.com/ditalik54/ditalik54.github.io/blob/main/testy/test_budzet.py">Zobacz test</a></div>
+  </div>
+  <div class="term" id="term">
+    <div class="chrome"><i></i><i></i><i></i><span>python testy/test_budzet.py</span><em>Playwright · Chromium</em></div>
+<pre><span class="ln dim">$ python testy/test_budzet.py</span><span class="ln"><span class="ok">✓</span> pusty formularz pokazuje błąd zamiast zapisać 0 zł</span><span class="ln"><span class="ok">✓</span> „1 200,50” liczy się jako 1200,50 zł</span><span class="ln"><span class="ok">✓</span> edycja i usuwanie zmieniają saldo</span><span class="ln"><span class="ok">✓</span> „Cofnij” przywraca usunięty wpis</span><span class="ln"><span class="ok">✓</span> limit kategorii ostrzega po przekroczeniu</span><span class="ln"><span class="ok">✓</span> eksport i import CSV, błędne wiersze pominięte</span><span class="ln"><span class="ok">✓</span> dane zostają po odświeżeniu strony</span><span class="ln"><span class="ok">✓</span> HTML w opisie nie psuje strony, 375 px bez przewijania w bok</span><span class="ln sum">8 sprawdzonych scenariuszy · 0 błędów</span></pre>
   </div>
 </div></section>
 
-<section class="sec"><div class="wrap">
-  <h2>Narzędzia</h2>
-  <p>Technologia to środek, nie cel. Tych narzędzi użyłem przy projekcie powyżej.</p>
-  <ul class="tools"><li><b>Claude</b> — AI do pisania kodu</li><li><b>HTML, CSS, JavaScript</b></li><li><b>Playwright</b> — testy w przeglądarce</li><li><b>GitHub</b> i <b>GitHub Pages</b> — kod i hosting</li></ul>
+<section class="sec" id="proces"><div class="wrap">
+  <div class="kick">Jak pracuję</div>
+  <h2>Cztery kroki przy każdym zadaniu</h2>
+  <p class="intro">Od małego narzędzia po większą aplikację — zawsze kończę na czymś, co można otworzyć i używać.</p>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><h3>Rozumiem problem</h3><p>Ustalam, kto będzie używał aplikacji i co ma mu ułatwić. Dopytuję, zanim zacznę.</p></div>
+    <div class="step"><div class="n">2</div><h3>Szybka wersja</h3><p>Z pomocą AI buduję pierwszą działającą wersję, którą można kliknąć, a nie tylko opisać.</p></div>
+    <div class="step"><div class="n">3</div><h3>Testuję</h3><p>Sprawdzam zwykłe i nietypowe przypadki: błędne dane, telefon, odświeżenie strony.</p></div>
+    <div class="step"><div class="n">4</div><h3>Poprawiam i publikuję</h3><p>Naprawiam, co znalazłem, i wrzucam aplikację online, żeby od razu działała.</p></div>
+  </div>
+  <ul class="tools"><li><b>Claude</b> — AI do pisania kodu</li><li><b>HTML, CSS, JavaScript</b></li><li><b>Playwright</b> — testy w przeglądarce</li><li><b>GitHub</b> i <b>GitHub Pages</b></li></ul>
 </div></section>
 
-<footer id="kontakt"><div class="wrap">Kontakt: <a href="https://github.com/ditalik54">github.com/ditalik54</a></div></footer>
+<section class="cta" id="kontakt"><div class="wrap">
+  <h2>Masz pomysł na aplikację? Zróbmy ją.</h2>
+  <p>Najszybciej znajdziesz mnie na GitHubie — tam jest też cały kod moich projektów.</p>
+  <div class="btns"><a class="btn" href="https://github.com/ditalik54">github.com/ditalik54</a></div>
+</div></section>
+<footer><div class="wrap"><span>© 2026 ditalik54</span><a href="https://github.com/ditalik54/ditalik54.github.io">Kod tej strony</a></div></footer>
+
+<script>
+{
+const views=document.querySelectorAll('.view[data-w]');
+const fit=v=>{const w=+v.dataset.w,s=v.clientWidth/w,f=v.querySelector('iframe');f.style.width=w+'px';f.style.height=(v.clientHeight/s)+'px';f.style.transform=`scale(${s})`};
+const ro=new ResizeObserver(es=>es.forEach(e=>fit(e.target)));
+views.forEach(v=>{fit(v);ro.observe(v)});
+const term=document.getElementById('term');
+term.querySelectorAll('.ln').forEach((l,i)=>l.style.animationDelay=(i*0.28)+'s');
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){term.classList.add('run');io.disconnect()}},{threshold:.35});io.observe(term)}else term.classList.add('run');
+}
+</script>
 </body>
 </html>
