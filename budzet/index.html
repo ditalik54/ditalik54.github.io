@@ -173,7 +173,9 @@ const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 
 let S={tx:[],limits:{Jedzenie:150000,Rozrywka:40000,Transport:40000}};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.tx))S={tx:s.tx,limits:s.limits||{}}}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const DEMO=new URLSearchParams(location.search).has('demo');
+if(DEMO)S={tx:[],limits:{Jedzenie:150000,Rozrywka:40000,Transport:40000}};
+const save=()=>{if(DEMO)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 let month=today().slice(0,7),type='exp',editId=null,lastDel=null,tt=0;
 
 function parseAmt(v){
@@ -301,6 +303,7 @@ $('imp').onchange=async e=>{
 };
 
 setType('exp');resetForm();render();
+if(DEMO){demo();$('toast').hidden=true}
 }
 </script>
 </body>
