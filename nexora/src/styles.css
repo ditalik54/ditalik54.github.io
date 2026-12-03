@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --color-ink-950: #07080f;
+  --color-ink-900: #0b0d17;
+  --color-ink-850: #0f1220;
+  --color-ink-800: #141829;
+  --color-ink-700: #1c2136;
+  --color-ink-600: #272d47;
+  --color-line: #ffffff12;
+  --color-brand-300: #c4b5fd;
+  --color-brand-400: #a78bfa;
+  --color-brand-500: #8b5cf6;
+  --color-brand-600: #7c3aed;
+  --color-pos: #34d399;
+  --color-neg: #fb7185;
+  --color-warn: #fbbf24;
+  --animate-fade: fade .35s ease both;
+  --animate-dot: dot 1.2s infinite ease-in-out both;
+  @keyframes fade { from { opacity: 0; transform: translateY(6px) } to { opacity: 1; transform: none } }
+  @keyframes dot { 0%, 80%, 100% { opacity: .25; transform: scale(.8) } 40% { opacity: 1; transform: scale(1) } }
+}
+
+@layer base {
+  html { color-scheme: dark; }
+  body { font-feature-settings: "cv11", "ss01"; }
+  ::selection { background: #8b5cf655; }
+  :focus-visible { outline: 2px solid var(--color-brand-400); outline-offset: 2px; border-radius: 8px; }
+  input, select, textarea, button { font: inherit; color: inherit; }
+  .num { font-variant-numeric: tabular-nums; }
+  .scroll-thin::-webkit-scrollbar { width: 8px; height: 8px; }
+  .scroll-thin::-webkit-scrollbar-thumb { background: #ffffff14; border-radius: 8px; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+}
+
+@utility card {
+  background: linear-gradient(180deg, #ffffff06, #ffffff02);
+  border: 1px solid var(--color-line);
+  border-radius: 1.1rem;
+}
+@utility glow {
+  background:
+    radial-gradient(120% 90% at 100% 0%, #7c3aed33, transparent 55%),
+    radial-gradient(80% 80% at 0% 100%, #4f46e522, transparent 60%),
+    linear-gradient(180deg, #161a2e, #0f1220);
+  border: 1px solid #a78bfa2e;
+  border-radius: 1.1rem;
+}
