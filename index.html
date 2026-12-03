@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ditalik54 — portfolio</title>
+<meta name="description" content="Tworzę działające aplikacje z pomocą AI i sprawdzam, czy naprawdę działają.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: direct, confident, no fluff — a builder showing finished work
+   IDEA: a shipping log: idea → working version → tested → live
+   PICTURE: the real screenshot of the shipped app, framed like a browser window
+   COLOUR and TYPE: white, ink #0b0b10, signal green #00a862 band, mist #eafaf2; Space Grotesk + Inter
+   LAYOUT: intro, green project band with screenshot, process steps, tools, contact */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#07130d);--ink:light-dark(#0b0b10,#e9f3ee);--mute:light-dark(#5b6170,#93a69c);--line:light-dark(#e6e8ee,#1d3027);--mist:light-dark(#eafaf2,#0d2219);--g:#00a862;--gd:light-dark(#007a47,#3fd394)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;line-height:1.05;text-wrap:balance;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,16px)}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 0;flex-wrap:wrap}
+nav b{font:700 20px "Space Grotesk",sans-serif}
+nav div{display:flex;gap:18px;flex-wrap:wrap}
+a{color:inherit}
+nav a{text-decoration:none;color:var(--mute);font-size:15px}nav a:hover{color:var(--ink)}
+.hero{padding:clamp(40px,7vw,96px) 0 clamp(36px,5vw,64px)}
+.hero h1{font-size:clamp(36px,6vw,64px);max-width:15ch}
+.hero p{font-size:clamp(17px,2vw,20px);color:var(--mute);max-width:60ch;margin:20px 0 28px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:12px;font-weight:600;text-decoration:none;border:1px solid var(--line)}
+.btn.pri{background:var(--g);border-color:var(--g);color:#fff}
+.btn.pri:hover{background:#009356}
+.btn:focus-visible{outline:3px solid var(--g);outline-offset:3px}
+.band{background:var(--g);color:#fff;padding:clamp(36px,5vw,72px) 0}
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(24px,4vw,56px);align-items:center}
+.lab{font-size:14px;opacity:.85;margin-bottom:10px}
+.proj h2{font-size:clamp(32px,4.5vw,48px)}
+.proj p{margin:16px 0}
+.proj ul{margin:0 0 24px;padding-left:20px}
+.proj li{margin:4px 0}
+.band .btn{border-color:#ffffff80;color:#fff}
+.band .btn.pri{background:#fff;color:#00703f;border-color:#fff}
+.frame{border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 30px 60px #00331f55;border:1px solid #ffffff40}
+.frame .bar{height:30px;background:#f1f3f6;display:flex;align-items:center;gap:6px;padding:0 12px}
+.frame .bar i{width:10px;height:10px;border-radius:50%;background:#d5d9e0}
+.frame .bar span{margin-left:10px;font-size:12px;color:#6b7280;background:#fff;border-radius:6px;padding:2px 10px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.frame img{display:block;width:100%;height:auto}
+.sec{padding:clamp(40px,6vw,80px) 0}
+.sec h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:12px}
+.sec>.wrap>p{color:var(--mute);max-width:60ch;margin:0 0 28px}
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;list-style:none;padding:0;margin:0}
+.checks li{border:1px solid var(--line);border-radius:12px;padding:14px 16px 14px 44px;position:relative;font-size:16px}
+.checks li::before{content:"";position:absolute;left:16px;top:18px;width:16px;height:16px;border-radius:50%;background:var(--g)}
+.checks li::after{content:"";position:absolute;left:21px;top:21px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;counter-reset:s;border-top:2px solid var(--ink)}
+.steps div{padding:20px 20px 0 0}
+.steps h3{font-size:20px;margin:0 0 8px}
+.steps h3::before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--mist);color:var(--gd);font-size:15px;margin-right:10px;vertical-align:2px}
+.steps p{margin:0;color:var(--mute);font-size:16px}
+.mist{background:var(--mist)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:0}
+.tools li{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:15px}
+.tools b{font-weight:600}
+footer{padding:28px 0 48px;color:var(--mute);font-size:15px;border-top:1px solid var(--line)}
+@media(max-width:860px){.proj{grid-template-columns:minmax(0,1fr)}.proj .frame{order:-1}.steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr);row-gap:24px}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.frame{transition:transform .3s}.frame:hover{transform:translateY(-4px)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav><b>ditalik54</b><div><a href="#projekty">Projekty</a><a href="#jak-pracuje">Jak pracuję</a><a href="#kontakt">Kontakt</a></div></nav>
+  <header class="hero">
+    <h1>Buduję działające aplikacje z pomocą AI</h1>
+    <p>Zamieniam pomysł w aplikację, którą można od razu otworzyć i używać. AI pisze kod razem ze mną, a ja pilnuję, żeby wszystko naprawdę działało: klikam, testuję, szukam błędów i poprawiam, aż jest gotowe.</p>
+    <div class="btns"><a class="btn pri" href="#projekty">Zobacz projekt</a><a class="btn" href="https://github.com/ditalik54">GitHub</a></div>
+  </header>
+</div>
+
+<section class="band" id="projekty"><div class="wrap proj">
+  <div>
+    <div class="lab">Projekt · aplikacja webowa</div>
+    <h2>Budżet domowy</h2>
+    <p>Aplikacja do kontroli domowych finansów: dodajesz wydatki i przychody, a ona pokazuje saldo miesiąca, na co idą pieniądze i czy mieścisz się w limitach.</p>
+    <ul>
+      <li>Kategorie, limity miesięczne i ostrzeżenie o przekroczeniu</li>
+      <li>Wykres kategorii i porównanie ostatnich 6 miesięcy</li>
+      <li>Edycja, wyszukiwanie, usuwanie z opcją „Cofnij”</li>
+      <li>Import i eksport CSV, który otwiera się w Excelu</li>
+      <li>Działa na telefonie, dane zostają w przeglądarce</li>
+    </ul>
+    <div class="btns"><a class="btn pri" href="budzet/">Otwórz aplikację</a><a class="btn" href="https://github.com/ditalik54/ditalik54.github.io/tree/main/budzet">Kod</a></div>
+  </div>
+  <a class="frame" href="budzet/" aria-label="Otwórz aplikację Budżet domowy">
+    <div class="bar"><i></i><i></i><i></i><span>ditalik54.github.io/budzet</span></div>
+    <img src="budzet/podglad.png" width="1280" height="800" alt="Ekran aplikacji Budżet domowy: saldo miesiąca, wykres kategorii i porównanie sześciu miesięcy">
+  </a>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <h2>Jak sprawdziłem, że działa</h2>
+  <p>Nie kończę na „AI wygenerowało kod”. Przed publikacją przeszedłem przez aplikację jak użytkownik i napisałem automatyczny test w przeglądarce, który powtarza te kroki.</p>
+  <ul class="checks">
+    <li>Pusty formularz pokazuje czytelny błąd zamiast zapisywać zero</li>
+    <li>Kwoty z przecinkiem i spacją, np. „1 200,50”, liczą się poprawnie</li>
+    <li>Edycja i usuwanie zmieniają saldo, a „Cofnij” przywraca wpis</li>
+    <li>Limit kategorii ostrzega na czerwono po przekroczeniu</li>
+    <li>Eksport CSV i ponowny import dają te same dane, błędne wiersze są pomijane</li>
+    <li>Dane zostają po odświeżeniu strony</li>
+    <li>Tekst wpisany przez użytkownika nie psuje strony (np. znaczniki HTML w opisie)</li>
+    <li>Układ działa na telefonie o szerokości 375 px bez przewijania w bok</li>
+  </ul>
+</div></section>
+
+<section class="sec mist" id="jak-pracuje"><div class="wrap">
+  <h2>Jak pracuję</h2>
+  <p>Ten sam proces stosuję przy każdym zadaniu, od małego narzędzia po większą aplikację.</p>
+  <div class="steps">
+    <div><h3>Rozumiem problem</h3><p>Najpierw ustalam, kto będzie używał aplikacji i co ma mu ułatwić. Dopytuję, zanim zacznę.</p></div>
+    <div><h3>Szybka wersja</h3><p>Z pomocą AI buduję pierwszą działającą wersję, którą można kliknąć, a nie tylko opisać.</p></div>
+    <div><h3>Testuję</h3><p>Sprawdzam zwykłe i nietypowe przypadki: błędne dane, telefon, odświeżenie strony.</p></div>
+    <div><h3>Poprawiam i publikuję</h3><p>Naprawiam to, co znalazłem, i wrzucam aplikację online, żeby można jej było od razu używać.</p></div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <h2>Narzędzia</h2>
+  <p>Technologia to środek, nie cel. Tych narzędzi użyłem przy projekcie powyżej.</p>
+  <ul class="tools"><li><b>Claude</b> — AI do pisania kodu</li><li><b>HTML, CSS, JavaScript</b></li><li><b>Playwright</b> — testy w przeglądarce</li><li><b>GitHub</b> i <b>GitHub Pages</b> — kod i hosting</li></ul>
+</div></section>
+
+<footer id="kontakt"><div class="wrap">Kontakt: <a href="https://github.com/ditalik54">github.com/ditalik54</a></div></footer>
+</body>
+</html>
