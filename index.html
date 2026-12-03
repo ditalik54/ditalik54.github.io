@@ -75,6 +75,7 @@ nav .links a{text-decoration:none;color:#c9d8d0;font-size:15px}nav .links a:hove
 .card p{margin:0;color:var(--mute)}
 .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--mist);color:var(--gd)}
 .ic svg{width:24px;height:24px}
+.shot{display:block;margin-top:8px;border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 70px #1a0b3a40;background:#07080f}.shot img{display:block;width:100%;height:auto}@media(prefers-reduced-motion:no-preference){.shot{transition:transform .3s}.shot:hover{transform:translateY(-4px)}}
 .feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px 28px;margin:40px 0 32px;padding:0;list-style:none}
 .feat li{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-top:1px solid var(--line)}
 .feat svg{flex:none;width:22px;height:22px;color:var(--gd);margin-top:2px}
@@ -122,19 +123,19 @@ footer a{color:#c9d8d0}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><a class="logo" href="#"><i></i>ditalik54</a><div class="links"><a href="#projekt">Projekt</a><a href="#testy">Testy</a><a href="#proces">Jak pracuję</a><a href="#kontakt">Kontakt</a></div></div></nav>
+<nav><div class="wrap"><a class="logo" href="#"><i></i>ditalik54</a><div class="links"><a href="#projekty">Projekty</a><a href="#testy">Testy</a><a href="#proces">Jak pracuję</a><a href="#kontakt">Kontakt</a></div></div></nav>
 
 <header class="hero"><div class="wrap">
   <div class="top">
     <span class="pill"><b></b>Otwarty na pracę zdalną</span>
     <h1>Od pomysłu do działającej aplikacji<span>z pomocą AI.</span></h1>
     <p class="lead">AI pisze ze mną kod, a ja odpowiadam za to, żeby aplikacja naprawdę działała: testuję ją jak użytkownik, szukam błędów i poprawiam, aż jest gotowa do użycia.</p>
-    <div class="btns"><a class="btn pri" href="budzet/">Otwórz aplikację</a><a class="btn" href="https://github.com/ditalik54/ditalik54.github.io">Zobacz kod na GitHubie</a></div>
+    <div class="btns"><a class="btn pri" href="#projekty">Zobacz projekty</a><a class="btn" href="https://github.com/ditalik54/ditalik54.github.io">Kod na GitHubie</a></div>
   </div>
-  <div class="stage" aria-label="Działająca aplikacja Budżet domowy">
+  <div class="stage" aria-label="Działające aplikacje NEXORA i Budżet domowy">
     <div class="laptop">
-      <div class="chrome"><i></i><i></i><i></i><span>ditalik54.github.io/budzet</span><em>● na żywo — możesz klikać</em></div>
-      <div class="view" data-w="1280"><iframe src="budzet/?demo" title="Budżet domowy — wersja demonstracyjna" loading="eager"></iframe></div>
+      <div class="chrome"><i></i><i></i><i></i><span>ditalik54.github.io/nexora</span><em>● na żywo — możesz klikać</em></div>
+      <div class="view" data-w="1280"><iframe src="nexora/" title="NEXORA — panel finansowy" loading="eager"></iframe></div>
     </div>
     <div class="phone"><div class="view" data-w="375"><iframe src="budzet/?demo" title="Budżet domowy na telefonie" loading="lazy" tabindex="-1"></iframe></div></div>
     <div class="base"></div>
@@ -142,14 +143,28 @@ footer a{color:#c9d8d0}
 </div></header>
 
 <section class="proof"><div class="wrap">
-  <div><b>Na żywo</b><span>aplikacja działa online, bez instalacji</span></div>
-  <div><b>8</b><span>scenariuszy sprawdzonych testem w przeglądarce</span></div>
-  <div><b>375 px</b><span>układ dopracowany też na telefon</span></div>
-  <div><b>0</b><span>bibliotek — jeden plik, szybkie ładowanie</span></div>
+  <div><b>2</b><span>aplikacje działające online, bez instalacji</span></div>
+  <div><b>39</b><span>automatycznych sprawdzeń w przeglądarce</span></div>
+  <div><b>375 px</b><span>każdy układ dopracowany też na telefon</span></div>
+  <div><b>0</b><span>płatnych API — asystent AI liczy w przeglądarce</span></div>
 </div></section>
 
-<section class="sec" id="projekt"><div class="wrap">
-  <div class="kick">Projekt</div>
+<section class="sec" id="projekty"><div class="wrap">
+  <div class="kick">Projekt 1 · React, Tailwind, d3</div>
+  <h2>NEXORA — finanse osobiste z asystentem AI</h2>
+  <p class="intro">Dashboard w stylu nowoczesnych produktów fintech: saldo, wykresy, budżety, cele i czat z asystentem, który odpowiada na pytania typu „Czy stać mnie w tym miesiącu na telefon za 300 €?” — licząc to z danych użytkownika, bez płatnego API.</p>
+  <a class="shot" href="nexora/" aria-label="Otwórz NEXORA"><img src="nexora/preview.png" width="1440" height="900" alt="Panel NEXORA: saldo, przychody, wydatki, wykres wydatków i podział na kategorie" loading="lazy"></a>
+  <ul class="feat">
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2 8 12.7 4 8.8 9.5 8z"/></svg>Asystent AI: werdykt, prognoza na koniec miesiąca, plan oszczędzania</li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-9-9v9z"/></svg>7 sekcji: Overview, Transactions, Analytics, Budgets, Goals, AI, Settings</li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 18h16M4 12h10M4 6h6"/></svg>Interaktywne wykresy, filtry, wyszukiwanie, budżety z prognozą</li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>31 testów end-to-end: od dodania transakcji po widok na telefonie</li>
+  </ul>
+  <div class="btns"><a class="btn pri" href="nexora/">Otwórz NEXORA</a><a class="btn" href="https://github.com/ditalik54/ditalik54.github.io/tree/main/nexora">Kod i opis projektu</a></div>
+</div></section>
+
+<section class="sec" id="projekt" style="padding-top:0"><div class="wrap">
+  <div class="kick">Projekt 2 · HTML, CSS, JavaScript</div>
   <h2>Budżet domowy</h2>
   <p class="intro">Aplikacja do kontroli domowych finansów. Wpisujesz wydatki i przychody, a ona od razu pokazuje saldo miesiąca, na co idą pieniądze i czy mieścisz się w limitach.</p>
   <div class="case">
@@ -171,11 +186,11 @@ footer a{color:#c9d8d0}
     <div class="kick">Jak sprawdziłem, że działa</div>
     <h2>Nie kończę na „AI wygenerowało kod”</h2>
     <p class="intro">Przed publikacją przechodzę przez aplikację jak użytkownik, a potem zapisuję te kroki jako automatyczny test w przeglądarce. Każdą zmianę mogę sprawdzić jednym poleceniem.</p>
-    <div class="btns"><a class="btn" href="https://github.com/ditalik54/ditalik54.github.io/blob/main/testy/test_budzet.py">Zobacz test</a></div>
+    <div class="btns"><a class="btn" href="https://github.com/ditalik54/ditalik54.github.io/blob/main/nexora/tests/test_nexora.py">Test NEXORA</a><a class="btn" href="https://github.com/ditalik54/ditalik54.github.io/blob/main/testy/test_budzet.py">Test Budżetu</a></div>
   </div>
   <div class="term" id="term">
-    <div class="chrome"><i></i><i></i><i></i><span>python testy/test_budzet.py</span><em>Playwright · Chromium</em></div>
-<pre><span class="ln dim">$ python testy/test_budzet.py</span><span class="ln"><span class="ok">✓</span> pusty formularz pokazuje błąd zamiast zapisać 0 zł</span><span class="ln"><span class="ok">✓</span> „1 200,50” liczy się jako 1200,50 zł</span><span class="ln"><span class="ok">✓</span> edycja i usuwanie zmieniają saldo</span><span class="ln"><span class="ok">✓</span> „Cofnij” przywraca usunięty wpis</span><span class="ln"><span class="ok">✓</span> limit kategorii ostrzega po przekroczeniu</span><span class="ln"><span class="ok">✓</span> eksport i import CSV, błędne wiersze pominięte</span><span class="ln"><span class="ok">✓</span> dane zostają po odświeżeniu strony</span><span class="ln"><span class="ok">✓</span> HTML w opisie nie psuje strony, 375 px bez przewijania w bok</span><span class="ln sum">8 sprawdzonych scenariuszy · 0 błędów</span></pre>
+    <div class="chrome"><i></i><i></i><i></i><span>python tests/test_nexora.py</span><em>Playwright · Chromium</em></div>
+<pre><span class="ln dim">$ python tests/test_nexora.py</span><span class="ln"><span class="ok">✓</span> nawigacja po 7 sekcjach</span><span class="ln"><span class="ok">✓</span> dodanie transakcji: walidacja i zapis</span><span class="ln"><span class="ok">✓</span> wyszukiwanie, filtry i eksport CSV</span><span class="ln"><span class="ok">✓</span> usuwanie i „Undo”</span><span class="ln"><span class="ok">✓</span> budżety i cele: edycja, nowy cel, wpłata</span><span class="ln"><span class="ok">✓</span> asystent AI: 3 typy odpowiedzi</span><span class="ln"><span class="ok">✓</span> puste stany i przywracanie danych</span><span class="ln"><span class="ok">✓</span> tablet i telefon bez przewijania w bok</span><span class="ln sum">31 passed, 0 failed  ·  Budżet domowy: 8 passed</span></pre>
   </div>
 </div></section>
 
@@ -189,7 +204,7 @@ footer a{color:#c9d8d0}
     <div class="step"><div class="n">3</div><h3>Testuję</h3><p>Sprawdzam zwykłe i nietypowe przypadki: błędne dane, telefon, odświeżenie strony.</p></div>
     <div class="step"><div class="n">4</div><h3>Poprawiam i publikuję</h3><p>Naprawiam, co znalazłem, i wrzucam aplikację online, żeby od razu działała.</p></div>
   </div>
-  <ul class="tools"><li><b>Claude</b> — AI do pisania kodu</li><li><b>HTML, CSS, JavaScript</b></li><li><b>Playwright</b> — testy w przeglądarce</li><li><b>GitHub</b> i <b>GitHub Pages</b></li></ul>
+  <ul class="tools"><li><b>Claude</b> — AI do pisania kodu</li><li><b>React</b> i <b>Tailwind CSS</b></li><li><b>d3</b> — wykresy</li><li><b>HTML, CSS, JavaScript</b></li><li><b>Playwright</b> — testy w przeglądarce</li><li><b>GitHub</b> i <b>GitHub Pages</b></li></ul>
 </div></section>
 
 <section class="cta" id="kontakt"><div class="wrap">

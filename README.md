@@ -6,6 +6,10 @@ Tworzę działające aplikacje z pomocą AI i sprawdzam, czy naprawdę działaj�
 
 ## Projekty
 
+### NEXORA — [otwórz](https://ditalik54.github.io/nexora/)
+
+Panel finansów osobistych z asystentem AI (React, Tailwind CSS, d3). 7 sekcji, interaktywne wykresy, budżety, cele i czat, który odpowiada na pytania o pieniądze, licząc odpowiedź z danych użytkownika — bez płatnego API. 31 testów end-to-end. Szczegóły: [`nexora/README.md`](nexora/README.md).
+
 ### Budżet domowy — [otwórz](https://ditalik54.github.io/budzet/)
 
 Aplikacja do kontroli domowych finansów, działająca w przeglądarce, bez instalacji i bez serwera.
