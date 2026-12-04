@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/worktime/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b0d12" />
+    <meta name="description" content="WorkTime & Salary Tracker — облік робочого часу, об'єктів і зарплати" />
+    <title>WorkTime — облік часу і зарплати</title>
+    <script>
+      // GitHub Pages deep links: 404.html redirects /<base>/some/path to /<base>/?p=/some/path
+      ;(function () {
+        var p = new URLSearchParams(location.search).get('p')
+        if (p && p.charAt(0) === '/') history.replaceState(null, '', location.pathname.replace(/\/$/, '') + p + location.hash)
+      })()
+    </script>
+    <script>
+      // apply saved theme before first paint (non-sensitive preference only)
+      try {
+        var t = localStorage.getItem('wt-theme')
+        if (t === 'light' || (t === 'system' && matchMedia('(prefers-color-scheme: light)').matches)) document.documentElement.classList.add('light')
+      } catch (e) {}
+    </script>
+    <script type="module" crossorigin src="/worktime/assets/index-xggwwki9.js"></script>
+    <link rel="modulepreload" crossorigin href="/worktime/assets/rolldown-runtime-BLXQ4ufn.js">
+    <link rel="modulepreload" crossorigin href="/worktime/assets/charts-C8REe2YH.js">
+    <link rel="modulepreload" crossorigin href="/worktime/assets/supabase-CvFWsudI.js">
+    <link rel="modulepreload" crossorigin href="/worktime/assets/Button-Dc23q6iP.js">
+    <link rel="stylesheet" crossorigin href="/worktime/assets/index-C4pvZucT.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

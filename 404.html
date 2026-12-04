@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <title>404</title>
+    <script>
+      // Single-page apps in subfolders: send deep links back to the app with the path in ?p=
+      ;(function () {
+        var apps = ['/worktime']
+        var l = location
+        for (var i = 0; i < apps.length; i++) {
+          var base = apps[i]
+          if (l.pathname.indexOf(base + '/') === 0) {
+            l.replace(base + '/?p=' + encodeURIComponent(l.pathname.slice(base.length) + l.search) + l.hash)
+            return
+          }
+        }
+      })()
+    </script>
+  </head>
+  <body style="font-family: system-ui, sans-serif; text-align: center; padding: 4rem">
+    <h1>404</h1>
+    <p><a href="/">ditalik54.github.io</a></p>
+  </body>
+</html>
