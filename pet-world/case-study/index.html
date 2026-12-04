@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PET WORLD — UI/UX &amp; game design case study</title>
+    <meta name="description" content="Case study: designing and building PET WORLD, a 3D low-poly pet simulator for the browser. Independent concept project by ditalik54." />
+    <meta name="theme-color" content="#2d2558" />
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <meta property="og:image" content="https://ditalik54.github.io/pet-world/media/cover.png" />
+    <script type="module" crossorigin src="../assets/caseStudy-CftpvsV9.js"></script>
+    <link rel="modulepreload" crossorigin href="../assets/nunito-CFZs_GEs.js">
+    <link rel="stylesheet" crossorigin href="../assets/nunito-CLhAW4qb.css">
+    <link rel="stylesheet" crossorigin href="../assets/caseStudy-Bdp82ZjV.css">
+  </head>
+  <body>
+    <aside class="toc" aria-label="Contents">
+      <a class="toc-brand" href="#top">PET WORLD<small>Case study</small></a>
+      <ol>
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#goals">Goals</a></li>
+        <li><a href="#audience">Audience</a></li>
+        <li><a href="#problem">Problem</a></li>
+        <li><a href="#direction">Design direction</a></li>
+        <li><a href="#references">References</a></li>
+        <li><a href="#concept">Game concept</a></li>
+        <li><a href="#flow">User flow</a></li>
+        <li><a href="#ia">Information architecture</a></li>
+        <li><a href="#wireframes">Wireframes</a></li>
+        <li><a href="#system">UI design system</a></li>
+        <li><a href="#color">Color</a></li>
+        <li><a href="#type">Typography</a></li>
+        <li><a href="#components">Components</a></li>
+        <li><a href="#mechanics">Mechanics</a></li>
+        <li><a href="#interaction">Interaction design</a></li>
+        <li><a href="#tech">Technical</a></li>
+        <li><a href="#responsive">Responsive</a></li>
+        <li><a href="#testing">Testing</a></li>
+        <li><a href="#results">Results</a></li>
+      </ol>
+      <a class="btn small" href="../">Play the game</a>
+    </aside>
+
+    <main id="top">
+      <header class="cover">
+        <p class="eyebrow">Case study · UI/UX · Game design · Front-end 3D</p>
+        <h1><span class="logo-pet">PET</span> <span class="logo-world">WORLD</span></h1>
+        <p class="cover-lead">Designing a cosy, fair and readable pet-collection game, and building it as a real playable 3D browser game.</p>
+        <div class="meta">
+          <div><span>Role</span>UI/UX, game design, front-end &amp; 3D development</div>
+          <div><span>Type</span>Independent concept project, built with AI-assisted tools</div>
+          <div><span>Stack</span>Three.js · TypeScript · Vite · Web Audio</div>
+          <div><span>Platforms</span>Desktop &amp; mobile browsers</div>
+        </div>
+        <div class="row">
+          <a class="btn" href="../">Play PET WORLD</a>
+          <a class="btn ghost" href="../site/">Promo website</a>
+          <a class="btn ghost" href="https://github.com/ditalik54/pet-world">Source on GitHub</a>
+        </div>
+        <img class="cover-img" src="../media/gameplay-bloomhaven.png" alt="PET WORLD gameplay screenshot" width="1440" height="900" />
+        <p class="disclaimer">This is a self-initiated portfolio piece. It has no client, no user research and no commercial release, so this case study reports only what was designed, built and tested.</p>
+      </header>
+
+      <section id="overview">
+        <span class="num">01</span>
+        <h2>Project overview</h2>
+        <p>PET WORLD is a playable 3D pet-collection game that runs in the browser. Players explore floating sky islands, collect coins, buy and hatch eggs, collect and care for 15 pets, complete quests and level up to unlock new islands through a sky portal.</p>
+        <div class="stats">
+          <div><strong>3</strong>islands</div><div><strong>15</strong>pets</div><div><strong>10</strong>quests</div><div><strong>5</strong>achievements</div><div><strong>9</strong>UI panels</div><div><strong>0</strong>paid assets</div>
+        </div>
+      </section>
+
+      <section id="goals">
+        <span class="num">02</span>
+        <h2>Project goals</h2>
+        <ul class="ticks">
+          <li>A <strong>complete gameplay loop</strong>, not a static mock-up: explore → earn → hatch → collect → care → progress → unlock.</li>
+          <li>An <strong>original visual identity</strong> in the cosy pet-sim genre without copying any existing game.</li>
+          <li>A <strong>readable game UI</strong> with honest controls: every button works or explains why it is disabled.</li>
+          <li><strong>Desktop first, mobile second</strong>, with touch controls.</li>
+          <li><strong>Free to run</strong>: no backend, accounts, paid APIs or paid assets.</li>
+        </ul>
+      </section>
+
+      <section id="audience">
+        <span class="num">03</span>
+        <h2>Target audience</h2>
+        <div class="cards two">
+          <article><h3>Players</h3><p>Casual players who enjoy collection and "cosy" games, roughly teens and young adults, who want short, low-pressure sessions.</p></article>
+          <article><h3>Portfolio reviewers</h3><p>Design agencies, employers and clients who should understand the project and play it within a minute.</p></article>
+        </div>
+        <p class="note">These audiences are design assumptions. No user research was conducted.</p>
+      </section>
+
+      <section id="problem">
+        <span class="num">04</span>
+        <h2>Problem statement</h2>
+        <blockquote>How might we make a pet-collection game that feels rewarding and charming, <em>shows its odds openly</em> and <em>never punishes the player for being away</em>?</blockquote>
+        <p>Many browser pet games hide drop rates, use timers that punish absence and stack features until the screen becomes noisy. PET WORLD treats those as design constraints from day one.</p>
+      </section>
+
+      <section id="direction">
+        <span class="num">05</span>
+        <h2>Design direction</h2>
+        <div class="cards three">
+          <article class="art bloom"><h3>Sky archipelago</h3><p>Islands float above a sea of clouds, so each one has a strong silhouette and the world map makes sense at a glance.</p></article>
+          <article class="art crystal"><h3>Original low-poly</h3><p>Flat-shaded primitives with per-face colour variation give a hand-painted, toy-like diorama look.</p></article>
+          <article class="art frost"><h3>Cute proportions</h3><p>Big heads, big glossy eyes with highlights, rounded bodies and blush marks. Soft, never realistic.</p></article>
+        </div>
+        <div class="triptych">
+          <figure><img src="../media/gameplay-bloomhaven.png" alt="Bloomhaven" loading="lazy" /><figcaption>Bloomhaven: meadow greens with blossom pinks</figcaption></figure>
+          <figure><img src="../media/island-crystal-cove.png" alt="Crystal Cove" loading="lazy" /><figcaption>Crystal Cove: violet with cyan glow</figcaption></figure>
+          <figure><img src="../media/island-frostfall.png" alt="Frostfall" loading="lazy" /><figcaption>Frostfall: white and ice blue with pine green</figcaption></figure>
+        </div>
+      </section>
+
+      <section id="references">
+        <span class="num">06</span>
+        <h2>Visual references</h2>
+        <p>The genre comes from pet simulators, and the friendliness is inspired by games like <em>Adopt Me</em>. <strong>No assets, characters, logos, maps or UI were copied or traced.</strong> The other references are stylistic only: low-poly diorama illustration, designer-toy proportions and pastel mobile-game interfaces. All 3D models are generated in code from primitives.</p>
+      </section>
+
+      <section id="concept">
+        <span class="num">07</span>
+        <h2>Game design concept</h2>
+        <div class="loop" aria-label="Core loop">
+          <span>Collect coins</span><i>→</i><span>Buy an egg</span><i>→</i><span>Hatch</span><i>→</i><span>Equip &amp; care</span><i>→</i><span>Quests</span><i>→</i><span>XP &amp; levels</span><i>→</i><span>New islands</span>
+        </div>
+        <div class="cards four">
+          <article><h3>Collect</h3><p>15 species, 4 rarities, a collection tracker and "New species!" moments.</p></article>
+          <article><h3>Care</h3><p>Hunger, happiness and cleanliness, each with a visible reaction.</p></article>
+          <article><h3>Explore</h3><p>3 islands, landmarks, magic crystals and portals.</p></article>
+          <article><h3>Progress</h3><p>Levels unlock pet slots (4, 7) and islands (3, 5).</p></article>
+        </div>
+        <h3>Fairness rules</h3>
+        <ul class="ticks">
+          <li>Every egg shows its full odds (40 / 30 / 20 / 9 / 1 %) before purchase.</li>
+          <li>Pet needs only decrease while the game is open.</li>
+          <li>No real-money purchases and no energy timers.</li>
+        </ul>
+      </section>
+
+      <section id="flow">
+        <span class="num">08</span>
+        <h2>User flow</h2>
+        <div class="flow">
+          <div class="node">Loading</div><div class="arrow"></div>
+          <div class="node">Main menu<br /><small>Name / Continue</small></div><div class="arrow"></div>
+          <div class="node">Bloomhaven<br /><small>meet Mira</small></div><div class="arrow"></div>
+          <div class="node hl">Egg Shop<br /><small>odds visible</small></div><div class="arrow"></div>
+          <div class="node hl">Hatch &amp; reveal</div><div class="arrow"></div>
+          <div class="node">Equip · care</div><div class="arrow"></div>
+          <div class="node">Quests → level up</div><div class="arrow"></div>
+          <div class="node hl">Portal → new island</div>
+        </div>
+      </section>
+
+      <section id="ia">
+        <span class="num">09</span>
+        <h2>Information architecture</h2>
+        <div class="ia">
+          <div class="ia-col"><h3>HUD (always visible)</h3><ul><li>Profile, level &amp; XP: top left</li><li>Coins &amp; settings: top right</li><li>Main menu: left</li><li>Active pets &amp; needs: bottom</li><li>Context prompt: bottom centre</li></ul></div>
+          <div class="ia-col"><h3>Panels</h3><ul><li>Active Pets</li><li>Inventory → Pet Details</li><li>Egg Shop</li><li>Quest Journal (Active / All / Achievements)</li><li>World Map</li><li>Player Profile (stats, outfits)</li><li>Settings · Pause menu</li></ul></div>
+          <div class="ia-col"><h3>Overlays</h3><ul><li>NPC dialog</li><li>Hatch reveal</li><li>Level-up</li><li>Confirmation</li><li>Island title · toasts</li></ul></div>
+        </div>
+        <p>Every panel has one keyboard shortcut (P · I · B · Q · M · Esc) and one place in the left menu.</p>
+      </section>
+
+      <section id="wireframes">
+        <span class="num">10</span>
+        <h2>Wireframes</h2>
+        <div class="wire-grid">
+          <figure class="wire" aria-label="Wireframe of the main game screen">
+            <div class="wf-screen">
+              <div class="wf tl"><i class="av"></i><b></b><b class="short"></b></div>
+              <div class="wf tr"><b class="pill"></b><i class="sq"></i></div>
+              <div class="wf left"><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="wf world">3D world</div>
+              <div class="wf prompt">Press E to …</div>
+              <div class="wf bottom"><i></i><i></i><i class="dash"></i></div>
+            </div>
+            <figcaption>Main screen: the corners hold status, the edges hold navigation and the centre stays free for play.</figcaption>
+          </figure>
+          <figure class="wire" aria-label="Wireframe of the egg shop card">
+            <div class="wf-card">
+              <div class="wf-egg"></div><b></b><b class="short"></b>
+              <div class="wf-rows"><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="wf-btn"></div>
+            </div>
+            <figcaption>Egg card: visual → name → price → odds table → buy button (or the reason it is disabled).</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="system">
+        <span class="num">11</span>
+        <h2>UI design system</h2>
+        <div class="cards three">
+          <article><h3>Shape</h3><p>Large radii (16–32 px). Chunky "pressable" buttons have a 4 px bottom border that collapses when pressed.</p></article>
+          <article><h3>Feedback</h3><p>Every action gets a toast, a sound and a world effect. Disabled controls always explain why.</p></article>
+          <article><h3>Motion</h3><p>Overshoot easing for things that appear, quick fades for things that leave. Respects reduced motion.</p></article>
+        </div>
+      </section>
+
+      <section id="color">
+        <span class="num">12</span>
+        <h2>Color palette</h2>
+        <div class="swatches">
+          <div style="--c:#2d2558;color:#fff"><b>Ink</b>#2D2558<small>text, dark chips</small></div>
+          <div style="--c:#fffaf3"><b>Paper</b>#FFFAF3<small>panels</small></div>
+          <div style="--c:#ff7aa8;color:#fff"><b>Pink</b>#FF7AA8<small>primary actions</small></div>
+          <div style="--c:#ffc83d"><b>Gold</b>#FFC83D<small>coins, rewards</small></div>
+          <div style="--c:#4fcf8a;color:#fff"><b>Mint</b>#4FCF8A<small>success, active</small></div>
+          <div style="--c:#6fb6ff;color:#fff"><b>Sky</b>#6FB6FF<small>info, focus</small></div>
+          <div style="--c:#b67cff;color:#fff"><b>Lilac</b>#B67CFF<small>rare, XP</small></div>
+        </div>
+        <div class="rarities"><span class="rar common">Common</span><span class="rar uncommon">Uncommon</span><span class="rar rare">Rare</span><span class="rar legendary">Legendary</span></div>
+      </section>
+
+      <section id="type">
+        <span class="num">13</span>
+        <h2>Typography</h2>
+        <div class="cards two">
+          <article class="type-card"><div class="specimen display">Aa Fredoka</div><p><strong>Display:</strong> titles, numbers, the logo and labels. Rounded and toy-like.</p></article>
+          <article class="type-card"><div class="specimen">Aa Nunito</div><p><strong>Body:</strong> UI copy and descriptions. Rounded and humanist, so it stays readable at small sizes.</p></article>
+        </div>
+        <p class="note">Both fonts are bundled locally under the SIL Open Font License, so the game works offline.</p>
+      </section>
+
+      <section id="components">
+        <span class="num">14</span>
+        <h2>Components</h2>
+        <div class="kit">
+          <div class="kit-row"><span class="k-btn primary">Buy &amp; Hatch</span><span class="k-btn gold">Claim reward</span><span class="k-btn">Details</span><span class="k-btn danger">Reset progress</span><span class="k-btn disabled">Locked</span></div>
+          <div class="kit-row"><span class="k-chip">Lv 3</span><span class="k-status avail">Available</span><span class="k-status prog">In progress</span><span class="k-status done">Completed</span><span class="k-status claimed">Claimed</span></div>
+          <div class="kit-row bars"><label>Hunger<i class="kb hunger" style="--w:72%"></i></label><label>Happiness<i class="kb happy" style="--w:54%"></i></label><label>Cleanliness<i class="kb clean" style="--w:88%"></i></label><label>XP<i class="kb xp" style="--w:40%"></i></label></div>
+        </div>
+        <div class="duo">
+          <figure><img src="../media/pet-details.png" alt="Pet details panel" loading="lazy" /><figcaption>Pet details: needs, care actions, rename, equip</figcaption></figure>
+          <figure><img src="../media/quest-journal.png" alt="Quest journal" loading="lazy" /><figcaption>Quest rows with status pills and rewards</figcaption></figure>
+        </div>
+      </section>
+
+      <section id="mechanics">
+        <span class="num">15</span>
+        <h2>Game mechanics</h2>
+        <table class="tbl">
+          <thead><tr><th>System</th><th>Rules</th></tr></thead>
+          <tbody>
+            <tr><td>Eggs</td><td>Bloom 100 · Crystal 500 (lvl 3) · Frost 1000 (lvl 5). Weighted roll 40/30/20/9/1. The coins are charged and the pet is saved <em>before</em> the cinematic starts.</td></tr>
+            <tr><td>Pets</td><td>Unique instance ID per pet (duplicates allowed), with its own level, XP and needs. 1 / 2 / 3 active slots at levels 1 / 4 / 7.</td></tr>
+            <tr><td>Care</td><td>Feed (10 coins, +30 hunger), Play (free, +25 happiness), Clean (5 coins, +40 cleanliness). Each gives pet and player XP.</td></tr>
+            <tr><td>Quests</td><td>10 quests: Locked → Available → In progress → Completed → Claimed. Each reward can be claimed only once.</td></tr>
+            <tr><td>Economy</td><td>Start with 250 coins. Earn from pickups, quests, NPC intros, discoveries, achievements and level-ups. Spend on eggs, care and outfits.</td></tr>
+          </tbody>
+        </table>
+        <div class="duo">
+          <figure><img src="../media/egg-shop.png" alt="Egg shop with odds" loading="lazy" /><figcaption>The odds are visible before buying</figcaption></figure>
+          <figure><img src="../media/pet-inventory.png" alt="Inventory" loading="lazy" /><figcaption>Inventory with collection progress</figcaption></figure>
+        </div>
+      </section>
+
+      <section id="interaction">
+        <span class="num">16</span>
+        <h2>Interaction design</h2>
+        <ul class="ticks">
+          <li><strong>Camera-relative movement</strong> on a fixed isometric camera, so W always means "up the screen". Diagonals are normalised.</li>
+          <li><strong>Proximity prompts</strong> ("Press E to talk / travel / collect") instead of hidden hotspots. NPCs show <b>!</b> for a new quest and <b>★</b> for a reward that is ready.</li>
+          <li><strong>The hatch is staged as anticipation:</strong> the egg appears, shakes in bursts with rising light and particles, cracks with a flash, and the pet pops out with rays in its rarity colour. It can be skipped.</li>
+          <li><strong>No overlapping celebrations:</strong> a level-up waits until the hatch reveal is closed.</li>
+          <li><strong>Destructive actions</strong> use an in-page confirmation, never a browser popup.</li>
+        </ul>
+        <div class="duo">
+          <figure><img src="../media/egg-hatching.png" alt="Egg hatching" loading="lazy" /><figcaption>Anticipation: shake, glow, particles</figcaption></figure>
+          <figure><img src="../media/pet-reveal.png" alt="Reveal" loading="lazy" /><figcaption>Payoff: reveal card with equip</figcaption></figure>
+        </div>
+      </section>
+
+      <section id="tech">
+        <span class="num">17</span>
+        <h2>Technical implementation</h2>
+        <div class="cards two">
+          <article><h3>Architecture</h3><p><code>data/</code> holds pure data. <code>systems/</code> holds the logic (hatching, economy, quests, progression, care, save, collision, movement, pet follow, audio). <code>entities/</code> holds the 3D actors and <code>ui/</code> the panels. A typed event bus connects systems to the UI.</p></article>
+          <article><h3>Procedural art &amp; performance</h3><p>One pet generator with 9 body plans and species features. Static decoration is merged into <strong>2 draw calls per island</strong>. Materials and geometry are shared, the pixel ratio is capped and previous islands are disposed.</p></article>
+          <article><h3>Persistence</h3><p>Versioned LocalStorage with sanitising, migrations, a backup of corrupted saves, debounced and periodic writes, and validation before every write.</p></article>
+          <article><h3>Audio</h3><p>All sound effects and a generative pentatonic soundtrack are synthesised with the Web Audio API and only start after a user gesture.</p></article>
+        </div>
+      </section>
+
+      <section id="responsive">
+        <span class="num">18</span>
+        <h2>Responsive design</h2>
+        <p>The layout scales from 1440 px desktops down to 390 px phones. Touch devices get a virtual joystick plus Jump, Interact and Sprint buttons. The HUD compacts to an icon-only menu and portrait-only pet cards, and the camera widens on portrait screens.</p>
+        <div class="phones">
+          <img src="../media/mobile-main-menu.png" alt="Mobile main menu" loading="lazy" />
+          <img src="../media/mobile-gameplay.png" alt="Mobile gameplay with joystick" loading="lazy" />
+          <img src="../media/mobile-inventory.png" alt="Mobile inventory" loading="lazy" />
+        </div>
+      </section>
+
+      <section id="testing">
+        <span class="num">19</span>
+        <h2>Usability testing</h2>
+        <p class="callout"><strong>No usability testing with real users has been done yet.</strong> This section reports functional testing only.</p>
+        <div class="cards two">
+          <article><h3>Unit tests (Vitest)</h3><p>Data integrity, weighted odds over 200,000 rolls, economy, progression, quests (claim once), care, equipping, and save/load including corruption and migration.</p></article>
+          <article><h3>End-to-end (Playwright)</h3><p>Drives the production build in Chrome with real keyboard and pointer input: movement, collision, pet follow, buying and hatching, inventory, quests, island unlocks, portals, save/load and mobile controls. It also captured every screenshot in this case study.</p></article>
+        </div>
+        <p><strong>Planned next:</strong> moderated sessions with five players from the target audience, covering onboarding, finding the Egg Shop, understanding the odds and finding the portal.</p>
+      </section>
+
+      <section id="results">
+        <span class="num">20</span>
+        <h2>Final results</h2>
+        <ul class="ticks">
+          <li>A playable browser game with a complete loop: 3 islands, 15 pets, 10 quests, 5 achievements, 4 outfits, save/load and touch controls.</li>
+          <li>A promotional website and this case study.</li>
+          <li>Unit and end-to-end tests that pass on the production build.</li>
+        </ul>
+        <p class="note">No claims are made about player numbers, retention, revenue or client feedback. None exist, because this is a concept project.</p>
+        <div class="row center"><a class="btn big" href="../">Play PET WORLD</a></div>
+      </section>
+
+      <footer class="foot">PET WORLD: an independent concept project by <a href="https://ditalik54.github.io/">ditalik54</a>, developed with AI-assisted tools. All screenshots are captured from the running game.</footer>
+    </main>
+  </body>
+</html>
