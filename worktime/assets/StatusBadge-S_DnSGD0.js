@@ -1,1 +1,0 @@
-import{t as e}from"./Badge-CG_RoBLF.js";import{d as t}from"./stats-BwGbSCdw.js";import{a as n}from"./Button-DGkdrTaa.js";var r=n();function i({status:n}){return(0,r.jsx)(e,{tone:n===`paid`?`success`:n===`partially_paid`?`warning`:`neutral`,dot:!0,children:t[n]})}export{i as t};
