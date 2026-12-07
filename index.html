@@ -322,7 +322,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   // Render each app at its real width, then scale it to fit the window (desktop or phone width).
   const fit = f => { const w = innerWidth <= 640 ? 390 : 1280, s = screen.clientWidth / w; f.style.width = w + 'px'; f.style.height = (screen.clientHeight / s) + 'px'; f.style.transform = `scale(${s})`; };
   const show = key => {
-    if (!frames[key]) { const f = document.createElement('iframe'); f.src = APPS[key]; f.title = `${key === 'pet' ? 'Gra PET WORLD' : 'Aplikacja ' + key} na żywo`; f.allow = 'autoplay; fullscreen'; screen.append(f); frames[key] = f; fit(f); }
+    if (!frames[key]) { const f = document.createElement('iframe'); f.src = APPS[key]; f.title = `${key === 'pet' ? 'Gra PET WORLD' : 'Aplikacja ' + key} na żywo`; f.allow = 'autoplay; fullscreen'; screen.append(f); frames[key] = f; fit(f);
+      // Apps that focus themselves on load (the game) must not scroll this page.
+      const y = scrollY, keep = () => { if (Math.abs(scrollY - y) > 2) scrollTo({ top: y, behavior: 'instant' }); };
+      f.addEventListener('load', () => { keep(); setTimeout(keep, 300); setTimeout(keep, 1200); }, { once: true }); }
     Object.entries(frames).forEach(([k, f]) => { f.classList.toggle('on', k === key); f.tabIndex = k === key ? 0 : -1; });
     tabs.forEach(t => { const on = t.dataset.app === key; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; if (on) live.setAttribute('aria-labelledby', t.id); });
     url.textContent = URLS[key] || key; open.href = APPS[key];
