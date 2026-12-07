@@ -3,254 +3,314 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ditalik54 — portfolio</title>
-<meta name="description" content="Tworzę działające aplikacje z pomocą AI i sprawdzam, czy naprawdę działają.">
+<title>ditalik54 — aplikacje, które naprawdę działają</title>
+<meta name="description" content="Buduję aplikacje webowe z pomocą AI i sprawdzam automatycznymi testami, że naprawdę działają. NEXORA, STAYSCOUT, Budżet domowy.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232A39D1'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: confident builder, product-launch energy but honest and precise
-   IDEA: a product launch page where the product is the portfolio — the app runs live on the first screen
-   PICTURE: real, clickable app inside a laptop window with a phone beside it, on a night-green stage with a glow
-   COLOUR and TYPE: night green #06110b stage, signal green #00c271 accent, white paper sections, mist #eafaf2; Space Grotesk + Inter
-   LAYOUT: dark hero with live devices, proof strip, case study, test-run terminal, process timeline, contact band */
-:root{color-scheme:light dark;--paper:light-dark(#ffffff,#0a1510);--ink:light-dark(#0b0b10,#e9f3ee);--mute:light-dark(#5b6170,#94a89d);--line:light-dark(#e6e8ee,#1c2e25);--mist:light-dark(#eafaf2,#0d2219);--night:#06110b;--g:#00c271;--gd:light-dark(#007a47,#3fd394)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* Idea: the portfolio is a switchboard of working apps. The project names are the controls;
+   the live app answers on the right. Everything else stays quiet and factual.
+   Paper #EEF0F4 · surface #FFF · ink #151922 · muted #586072 · line #D5D9E2
+   cobalt #2A39D1 (actions, selection) · pass #13804F (only for test results)
+   One family: Bricolage Grotesque, optical size + width axes do the work. */
+:root{--paper:#EEF0F4;--surface:#fff;--ink:#151922;--muted:#586072;--line:#D5D9E2;--cobalt:#2A39D1;--cobalt-d:#1E2AA3;--tint:#E3E6F8;--pass:#13804F;--pass-bg:#E2F2EA}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;line-height:1.05;text-wrap:balance;margin:0;letter-spacing:-.02em}
+html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 "Bricolage Grotesque",system-ui,sans-serif;font-variation-settings:"opsz" 14;font-optical-sizing:auto}
+h1,h2,h3{margin:0;font-weight:700;text-wrap:balance}
+p{margin:0}
 a{color:inherit}
-.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(18px,4vw,48px)}
+
 /* nav */
-nav{position:sticky;top:0;z-index:20;background:#06110bcc;backdrop-filter:blur(12px);border-bottom:1px solid #ffffff14;color:#fff}
-nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:64px;flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:10px;font:700 19px "Space Grotesk",sans-serif;text-decoration:none}
-.logo i{width:28px;height:28px;border-radius:8px;background:conic-gradient(from 210deg,#00c271,#7dffc0,#00c271);box-shadow:0 0 18px #00c27188}
-nav .links{display:flex;gap:22px;flex-wrap:wrap}
-nav .links a{text-decoration:none;color:#c9d8d0;font-size:15px}nav .links a:hover{color:#fff}
+.nav{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--paper) 92%,transparent);border-bottom:1px solid transparent;transition:border-color .2s}
+.nav.scrolled{border-bottom-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+.brand{font-weight:800;font-size:19px;text-decoration:none;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+.brand svg{width:26px;height:26px}
+.nav ul{display:flex;gap:clamp(14px,2.4vw,30px);list-style:none;margin:0;padding:0}
+.nav ul a{text-decoration:none;color:var(--muted);font-size:15.5px;font-weight:500}
+.nav ul a:hover{color:var(--ink)}
+
 /* hero */
-.hero{background:var(--night);color:#fff;position:relative;overflow:hidden;padding:clamp(48px,7vw,96px) 0 0}
-.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff0a 1px,transparent 1px),linear-gradient(90deg,#ffffff0a 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(ellipse at 50% 30%,#000 30%,transparent 75%)}
-.hero::after{content:"";position:absolute;left:50%;top:58%;width:900px;height:600px;transform:translate(-50%,-50%);background:radial-gradient(closest-side,#00c27155,transparent);pointer-events:none}
-.hero .wrap{position:relative;z-index:1}
-.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid #ffffff26;border-radius:999px;padding:6px 14px;font-size:14px;color:#c9d8d0;background:#ffffff08}
-.pill b{width:8px;height:8px;border-radius:50%;background:var(--g);box-shadow:0 0 0 4px #00c27133}
-.hero h1{font-size:clamp(40px,7vw,80px);max-width:14ch;margin:22px auto 0;text-align:center}
-.hero h1 span{display:block;color:#9fb5a9}
-.hero p.lead{font-size:clamp(17px,2vw,20px);color:#b7c9bf;max-width:58ch;margin:22px auto 30px;text-align:center}
-.hero .top{text-align:center}
-.btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:12px;font-weight:600;text-decoration:none;border:1px solid #ffffff33;color:#fff;transition:transform .15s,background .15s}
-.btn:hover{transform:translateY(-1px);background:#ffffff10}
-.btn.pri{background:var(--g);border-color:var(--g);color:#03140b}
-.btn.pri:hover{background:#1fd98a}
-.btn:focus-visible,a:focus-visible{outline:3px solid var(--g);outline-offset:3px}
-/* devices */
-.stage{position:relative;margin:clamp(40px,6vw,72px) auto 0;max-width:1060px;padding-bottom:0}
-.laptop{position:relative;border-radius:14px 14px 0 0;background:#10201a;border:1px solid #ffffff22;border-bottom:0;box-shadow:0 -10px 80px #00c27133,0 40px 80px #000a;overflow:hidden}
-.chrome{height:36px;display:flex;align-items:center;gap:7px;padding:0 14px;background:#132620;border-bottom:1px solid #ffffff14}
-.chrome i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.chrome i:nth-child(2){background:#febc2e}.chrome i:nth-child(3){background:#28c840}
-.chrome span{margin-left:12px;flex:1;max-width:340px;font-size:12.5px;color:#9fb5a9;background:#0b1712;border-radius:7px;padding:4px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.chrome em{margin-left:auto;font-style:normal;font-size:12.5px;color:var(--g);white-space:nowrap}
-.view{position:relative;aspect-ratio:16/9.4;background:#fff;overflow:hidden}
-.view iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:#fff}
-.phone{position:absolute;right:-28px;bottom:-1px;width:min(23%,230px);border-radius:30px 30px 0 0;background:#0b1712;border:7px solid #1b2f26;border-bottom:0;box-shadow:-20px 20px 60px #000b;overflow:hidden}
-.phone{background:#07080f}.phone .view{aspect-ratio:375/760;margin-top:24px}
-.phone::before{content:"";position:absolute;top:6px;left:50%;transform:translateX(-50%);width:34%;height:16px;background:#0b1712;border-radius:10px;z-index:2}
-.base{height:16px;margin:0 -4%;background:linear-gradient(#2a3e35,#16241e);border-radius:0 0 18px 18px;position:relative;z-index:1}
-/* proof strip */
-.proof{background:var(--night);color:#fff;border-top:1px solid #ffffff14}
-.proof .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding-block:28px}
-.proof .wrap>div{padding:6px 0}
-.proof b{display:block;font:700 clamp(28px,3.4vw,40px) "Space Grotesk",sans-serif;color:var(--g);line-height:1.1}
-.proof span{color:#b7c9bf;font-size:15px}
-/* sections */
-.sec{padding:clamp(56px,8vw,112px) 0}
-.kick{color:var(--gd);font-weight:600;font-size:15px;margin-bottom:12px}
-.sec h2{font-size:clamp(32px,4.6vw,52px);max-width:18ch}
-.sec .intro{color:var(--mute);max-width:60ch;margin:16px 0 40px;font-size:18px}
-.case{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.card{border:1px solid var(--line);border-radius:18px;padding:26px;background:var(--paper)}
-.card h3{font-size:22px;margin:14px 0 8px}
-.card p{margin:0;color:var(--mute)}
-.ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--mist);color:var(--gd)}
-.ic svg{width:24px;height:24px}
-.shot{display:block;margin-top:8px;border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 70px #1a0b3a40;background:#07080f}.shot img{display:block;width:100%;height:auto}@media(prefers-reduced-motion:no-preference){.shot{transition:transform .3s}.shot:hover{transform:translateY(-4px)}}
-.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px 28px;margin:40px 0 32px;padding:0;list-style:none}
-.feat li{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-top:1px solid var(--line)}
-.feat svg{flex:none;width:22px;height:22px;color:var(--gd);margin-top:2px}
-.sec .btns{justify-content:flex-start}
-.sec .btn{color:var(--ink);border-color:var(--line)}
-.sec .btn:hover{background:var(--mist)}
-.sec .btn.pri{color:#03140b}
-.dark .btn{color:#fff;border-color:#ffffff33}.dark .btn:hover{background:#ffffff10}
-/* terminal */
-.dark{background:var(--night);color:#fff}
-.dark .kick{color:var(--g)}.dark .intro{color:#b7c9bf}
-.split{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:center}
-.term{border-radius:16px;background:#0b1712;border:1px solid #ffffff1c;box-shadow:0 30px 80px #0008;overflow:hidden}
-.term .chrome em{color:#9fb5a9}
-.term pre{margin:0;padding:22px 22px 26px;font:14px/1.85 "JetBrains Mono",ui-monospace,monospace;color:#c9d8d0;white-space:pre-wrap;overflow-wrap:anywhere}
-.term .ok{color:var(--g)}.term .dim{color:#6f8a7d}.term .sum{color:#fff;font-weight:600}
-.term .ln{display:block;opacity:0;transform:translateY(4px)}
-.term.run .ln{animation:ln .35s forwards}
-@keyframes ln{to{opacity:1;transform:none}}
+.hero{padding:clamp(24px,3.5vw,44px) 0 clamp(48px,7vw,96px)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,64px);align-items:start}
+.status{display:inline-flex;align-items:center;gap:9px;font-size:15px;color:var(--muted);font-weight:500}
+.status i{width:9px;height:9px;border-radius:50%;background:var(--pass);box-shadow:0 0 0 4px var(--pass-bg)}
+.hero h1{font-size:clamp(38px,4.6vw,62px);line-height:1;letter-spacing:-.035em;font-variation-settings:"opsz" 96,"wdth" 85;margin:16px 0 18px;max-width:13ch}
+.lead{font-size:clamp(17px,1.5vw,19px);color:var(--muted);max-width:44ch}
+
+.switch{list-style:none;margin:clamp(24px,3vw,36px) 0 0;padding:0;border-top:1px solid var(--line)}
+.switch li{border-bottom:1px solid var(--line)}
+.switch button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:2px 16px;width:100%;padding:13px 0 13px 18px;position:relative}
+.switch button::before{content:"";position:absolute;left:0;top:15px;bottom:15px;width:3px;border-radius:2px;background:transparent;transition:background .2s}
+.switch .name{font-size:clamp(26px,3vw,38px);font-weight:750;letter-spacing:-.03em;line-height:1.05;font-variation-settings:"opsz" 96,"wdth" 80;color:#9AA1B2;transition:color .2s}
+.switch .what{grid-column:1;font-size:15px;color:var(--muted)}
+.switch .tests{grid-column:2;grid-row:1/3;align-self:center;font-size:14px;font-weight:600;color:var(--pass);background:var(--pass-bg);border-radius:999px;padding:4px 11px;white-space:nowrap}
+.switch button:hover .name{color:var(--ink)}
+.switch button[aria-selected=true] .name{color:var(--ink)}
+.switch button[aria-selected=true]::before{background:var(--cobalt)}
+.switch button:focus-visible{outline-offset:-3px}
+
+.live{position:sticky;top:84px}
+.window{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 1px 0 #fff inset,0 24px 60px -28px #1b2140}
+.bar{display:flex;align-items:center;gap:12px;height:44px;padding:0 10px 0 14px;border-bottom:1px solid var(--line);background:#F7F8FA}
+.bar .url{flex:1;font-size:14px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .url b{color:var(--ink);font-weight:600}
+.bar a{flex:none;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:7px;font-size:14px;font-weight:600;text-decoration:none;color:var(--cobalt)}
+.bar a:hover{background:var(--tint)}
+.bar a svg{width:15px;height:15px}
+.screen{position:relative;aspect-ratio:16/11.5;background:#fff;overflow:hidden}
+.screen iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:#fff;opacity:0;visibility:hidden;transition:opacity .25s}
+.screen iframe.on{opacity:1;visibility:visible}
+.hint{margin-top:12px;font-size:14.5px;color:var(--muted)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:9px;font-weight:600;font-size:16px;text-decoration:none;border:1.5px solid var(--ink);color:var(--ink);background:transparent;transition:background .15s,color .15s}
+.btn:hover{background:var(--ink);color:#fff}
+.btn.pri{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
+.btn.pri:hover{background:var(--cobalt-d);border-color:var(--cobalt-d)}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+
+/* projects */
+.section{padding:clamp(56px,8vw,112px) 0}
+.section-head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,64px);margin-bottom:clamp(36px,5vw,64px)}
+.section-head h2{font-size:clamp(32px,4vw,52px);line-height:1.02;letter-spacing:-.03em;font-variation-settings:"opsz" 96,"wdth" 85}
+.section-head p{font-size:18px;color:var(--muted);max-width:52ch;align-self:end}
+.project{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,64px);padding:clamp(36px,5vw,56px) 0;border-top:1px solid var(--line);align-items:start}
+.project h3{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.03em;line-height:1;font-variation-settings:"opsz" 96,"wdth" 85}
+.project .tag{margin:10px 0 18px;color:var(--muted);font-size:15.5px}
+.project .desc{font-size:18px;max-width:46ch;margin-bottom:24px}
+.facts{margin:0 0 28px;display:grid;gap:18px}
+.facts div{display:grid;grid-template-columns:118px 1fr;gap:14px}
+.facts dt{font-size:14.5px;font-weight:600;color:var(--muted);padding-top:2px}
+.facts dd{margin:0;font-size:16px}
+.facts dd.ok{color:var(--pass);font-weight:600}
+.shot{display:block;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#fff;box-shadow:0 24px 60px -32px #1b2140}
+.shot img{display:block;width:100%;height:auto}
+
+/* testing */
+.proof{background:var(--surface);border-block:1px solid var(--line)}
+.total{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.total b{font-size:clamp(64px,9vw,120px);line-height:.9;letter-spacing:-.05em;font-variation-settings:"opsz" 96,"wdth" 75;color:var(--pass)}
+.total span{font-size:19px;color:var(--muted);max-width:24ch}
+.runs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:clamp(36px,5vw,56px)}
+.run h3{font-size:22px;letter-spacing:-.02em;display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:12px;border-bottom:2px solid var(--ink)}
+.run h3 span{font-size:15px;font-weight:600;color:var(--pass)}
+.run ul{list-style:none;margin:6px 0 16px;padding:0}
+.run li{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.run li svg{flex:none;width:18px;height:18px;margin-top:3px;color:var(--pass)}
+.run a{font-size:15px;font-weight:600;color:var(--cobalt);text-decoration:none}
+.run a:hover{text-decoration:underline}
+
 /* process */
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;position:relative;margin-top:8px}
-.steps::before{content:"";position:absolute;left:22px;right:22px;top:22px;height:2px;background:linear-gradient(90deg,var(--g),var(--line))}
-.step{position:relative}
-.step .n{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--paper);border:2px solid var(--g);color:var(--gd);font:700 18px "Space Grotesk",sans-serif;position:relative}
-.step h3{font-size:21px;margin:18px 0 8px}
-.step p{margin:0;color:var(--mute);font-size:16px}
-.tools{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:44px 0 0}
-.tools li{border:1px solid var(--line);border-radius:999px;padding:9px 18px;font-size:15px;background:var(--paper)}
-.tools b{font-weight:600}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,36px);counter-reset:s}
+.steps li{counter-increment:s;padding-top:18px;border-top:2px solid var(--ink)}
+.steps li::before{content:counter(s);display:block;font-size:15px;font-weight:700;color:var(--cobalt);margin-bottom:10px}
+.steps h3{font-size:21px;letter-spacing:-.02em;margin-bottom:8px}
+.steps p{color:var(--muted);font-size:16px}
+.stack{margin-top:clamp(40px,5vw,64px);font-size:17px;color:var(--muted);max-width:70ch}
+.stack b{color:var(--ink);font-weight:600}
+
 /* contact */
-.cta{background:var(--g);color:#03140b;text-align:center;padding:clamp(56px,8vw,104px) 0;position:relative;overflow:hidden}
-.cta::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 0%,#ffffff55,transparent 40%),radial-gradient(circle at 90% 100%,#00804a66,transparent 45%)}
-.cta .wrap{position:relative}
-.cta h2{font-size:clamp(34px,5.4vw,60px);max-width:16ch;margin:0 auto}
-.cta p{font-size:19px;margin:18px auto 30px;max-width:50ch}
-.cta .btn{background:var(--night);border-color:var(--night);color:#fff}
-.cta .btn:hover{background:#0f2219}
-footer{background:var(--night);color:#8aa396;font-size:14px;padding:22px 0}
+.contact{background:var(--cobalt);color:#fff;padding:clamp(64px,9vw,128px) 0}
+.contact-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,4vw,64px);align-items:end}
+.contact h2{font-size:clamp(38px,5.6vw,76px);line-height:.98;letter-spacing:-.04em;font-variation-settings:"opsz" 96,"wdth" 80}
+.contact p{font-size:18px;color:#D9DDFB;margin-bottom:24px;max-width:40ch}
+.contact .btn{background:#fff;border-color:#fff;color:var(--cobalt)}
+.contact .btn:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.contact :focus-visible{outline-color:#fff}
+footer{padding:22px 0;font-size:14.5px;color:var(--muted)}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-footer a{color:#c9d8d0}
-@media(max-width:900px){.case,.split{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr);row-gap:36px}.steps::before{display:none}.proof .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-@media(max-width:700px){.laptop,.base{display:none}.phone{position:relative;right:auto;margin:0 auto;width:min(80%,300px);display:block}nav .links{gap:14px}nav .links a:nth-child(3){display:none}}
-@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}.chrome em{display:none}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.term .ln{opacity:1;transform:none;animation:none!important}.btn{transition:none}}
+
+@media(max-width:1000px){
+  .hero-grid,.section-head,.project,.contact-grid{grid-template-columns:minmax(0,1fr)}
+  .live{position:static}
+  .hero h1{max-width:16ch}
+  .runs{grid-template-columns:minmax(0,1fr)}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:32px}
+  .project .media{order:-1}
+}
+@media(max-width:640px){
+  .nav ul li:nth-child(2){display:none}
+  .screen{aspect-ratio:390/600}
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .facts div{grid-template-columns:minmax(0,1fr);gap:2px}
+  .bar .url span{display:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><a class="logo" href="#"><i></i>ditalik54</a><div class="links"><a href="#projekty">Projekty</a><a href="#testy">Testy</a><a href="#proces">Jak pracuję</a><a href="#kontakt">Kontakt</a></div></div></nav>
+<nav class="nav" id="nav"><div class="wrap">
+  <a class="brand" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#2A39D1"/><path d="M9 16.5l4.5 4.5L23 11" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>ditalik54</a>
+  <ul><li><a href="#projekty">Projekty</a></li><li><a href="#testy">Testy</a></li><li><a href="#kontakt">Kontakt</a></li></ul>
+</div></nav>
 
-<header class="hero"><div class="wrap">
-  <div class="top">
-    <span class="pill"><b></b>Otwarty na pracę zdalną</span>
-    <h1>Od pomysłu do działającej aplikacji<span>z pomocą AI.</span></h1>
-    <p class="lead">AI pisze ze mną kod, a ja odpowiadam za to, żeby aplikacja naprawdę działała: testuję ją jak użytkownik, szukam błędów i poprawiam, aż jest gotowa do użycia.</p>
-    <div class="btns"><a class="btn pri" href="#projekty">Zobacz projekty</a><a class="btn" href="https://github.com/ditalik54/ditalik54.github.io">Kod na GitHubie</a></div>
+<header class="hero" id="top"><div class="wrap hero-grid">
+  <div>
+    <span class="status"><i></i>Szukam pracy jako programista, także zdalnie</span>
+    <h1>Buduję aplikacje z&nbsp;AI. I&nbsp;sprawdzam, czy działają.</h1>
+    <p class="lead">Trzy aplikacje, które możesz otworzyć tutaj, bez instalacji. Każdą przetestowałem automatycznie w przeglądarce, zanim trafiła do sieci.</p>
+    <ul class="switch" role="tablist" aria-label="Wybierz aplikację do podglądu">
+      <li><button role="tab" id="t-nexora" aria-selected="true" aria-controls="live" data-app="nexora"><span class="name">NEXORA</span><span class="what">Finanse osobiste z asystentem AI</span><span class="tests">31 testów</span></button></li>
+      <li><button role="tab" id="t-stayscout" aria-selected="false" aria-controls="live" data-app="stayscout" tabindex="-1"><span class="name">STAYSCOUT</span><span class="what">Hotele z otwartych danych, na całym świecie</span><span class="tests">100 testów</span></button></li>
+      <li><button role="tab" id="t-budzet" aria-selected="false" aria-controls="live" data-app="budzet" tabindex="-1"><span class="name">Budżet domowy</span><span class="what">Wydatki, limity i eksport do Excela</span><span class="tests">8 testów</span></button></li>
+    </ul>
   </div>
-  <div class="stage" aria-label="Działająca aplikacja NEXORA na komputerze i telefonie">
-    <div class="laptop">
-      <div class="chrome"><i></i><i></i><i></i><span>ditalik54.github.io/nexora</span><em>● na żywo — możesz klikać</em></div>
-      <div class="view" data-w="1280"><iframe src="nexora/" title="NEXORA — panel finansowy" loading="eager"></iframe></div>
+  <div class="live" id="live" role="tabpanel" aria-labelledby="t-nexora">
+    <div class="window">
+      <div class="bar"><span class="url"><span>ditalik54.github.io/</span><b id="url">nexora</b></span><a id="open" href="nexora/" target="_blank" rel="noopener">Otwórz w nowej karcie<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></div>
+      <div class="screen" id="screen"></div>
     </div>
-    <div class="phone"><div class="view" data-w="390"><iframe src="nexora/" title="NEXORA na telefonie" loading="lazy" tabindex="-1"></iframe></div></div>
-    <div class="base"></div>
+    <p class="hint">To nie zrzut ekranu. Aplikacja działa w tym oknie, możesz w niej klikać.</p>
   </div>
 </div></header>
 
-<section class="proof"><div class="wrap">
-  <div><b>3</b><span>aplikacje działające online, bez instalacji</span></div>
-  <div><b>94</b><span>automatycznych sprawdzeń w przeglądarce</span></div>
-  <div><b>375 px</b><span>każdy układ dopracowany też na telefon</span></div>
-  <div><b>0 zł</b><span>płatnych API — tylko darmowe i otwarte źródła danych</span></div>
-</div></section>
-
-<section class="sec" id="projekty"><div class="wrap">
-  <div class="kick">Projekt 1 · React, Tailwind, d3</div>
-  <h2>NEXORA — finanse osobiste z asystentem AI</h2>
-  <p class="intro">Dashboard w stylu nowoczesnych produktów fintech: saldo, wykresy, budżety, cele i czat z asystentem, który odpowiada na pytania typu „Czy stać mnie w tym miesiącu na telefon za 300 €?” — licząc to z danych użytkownika, bez płatnego API.</p>
-  <a class="shot" href="nexora/" aria-label="Otwórz NEXORA"><img src="nexora/preview.png" width="1440" height="900" alt="Panel NEXORA: saldo, przychody, wydatki, wykres wydatków i podział na kategorie" loading="lazy"></a>
-  <ul class="feat">
-    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2 8 12.7 4 8.8 9.5 8z"/></svg>Asystent AI: werdykt, prognoza na koniec miesiąca, plan oszczędzania</li>
-    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-9-9v9z"/></svg>7 sekcji: Overview, Transactions, Analytics, Budgets, Goals, AI, Settings</li>
-    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 18h16M4 12h10M4 6h6"/></svg>Interaktywne wykresy, filtry, wyszukiwanie, budżety z prognozą</li>
-    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>31 testów end-to-end: od dodania transakcji po widok na telefonie</li>
-  </ul>
-  <div class="btns"><a class="btn pri" href="nexora/">Otwórz NEXORA</a><a class="btn" href="https://github.com/ditalik54/ditalik54.github.io/tree/main/nexora">Kod i opis projektu</a></div>
-</div></section>
-
-<section class="sec" style="padding-top:0"><div class="wrap">
-  <div class="kick">Projekt 2 · React, API, Node.js</div>
-  <h2>STAYSCOUT — wyszukiwarka hoteli z prawdziwymi danymi</h2>
-  <p class="intro">Wpisujesz miasto i od razu widzisz prawdziwe hotele: nazwy, adresy, kategorie gwiazdkowe, zdjęcia i mapę. Dane pochodzą z otwartych źródeł (OpenStreetMap, Wikidata, Wikimedia Commons), bez kluczy i opłat. Gotowa jest też integracja z Google Places API (New) po stronie serwera — klucz nigdy nie trafia do przeglądarki.</p>
-  <a class="shot" href="stayscout/" aria-label="Otwórz STAYSCOUT"><img src="stayscout/preview.jpg" width="1568" height="705" alt="STAYSCOUT: wyniki wyszukiwania hoteli w Paryżu ze zdjęciami i kategoriami gwiazdkowymi" loading="lazy"></a>
-  <ul class="feat">
-    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="10" r="3"/><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/></svg>Prawdziwe hotele w każdym mieście — Warszawa, Paryż, Rzym i inne</li>
-    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="m4 15 4-4 5 5 3-3 4 4"/></svg>Łączy dwa źródła danych i pokazuje wyniki etapami, gdy serwery są wolne</li>
-    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg>Obsługa błędów: przeciążone serwery, zapasowe serwery, brak wyników</li>
-    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>55 testów, w tym atrapa Google Places API do testów bez klucza</li>
-  </ul>
-  <div class="btns"><a class="btn pri" href="stayscout/">Otwórz STAYSCOUT</a><a class="btn" href="https://github.com/ditalik54/stayscout">Kod i dokumentacja</a></div>
-</div></section>
-
-<section class="sec" id="projekt" style="padding-top:0"><div class="wrap">
-  <div class="kick">Projekt 3 · HTML, CSS, JavaScript</div>
-  <h2>Budżet domowy</h2>
-  <p class="intro">Aplikacja do kontroli domowych finansów. Wpisujesz wydatki i przychody, a ona od razu pokazuje saldo miesiąca, na co idą pieniądze i czy mieścisz się w limitach.</p>
-  <div class="case">
-    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg></div><h3>Problem</h3><p>Pod koniec miesiąca pieniądze „gdzieś znikają”, a arkusze są za trudne, żeby prowadzić je codziennie.</p></div>
-    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></div><h3>Rozwiązanie</h3><p>Jedna strona: szybki formularz, limity na kategorie z ostrzeżeniem i wykresy, które czyta się w sekundę.</p></div>
-    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div><h3>Wynik</h3><p>Działa w przeglądarce i na telefonie, dane zostają na urządzeniu, a eksport CSV otwiera się w Excelu.</p></div>
+<main>
+<section class="section" id="projekty"><div class="wrap">
+  <div class="section-head">
+    <h2>Co zbudowałem</h2>
+    <p>Przy każdym projekcie piszę, co było najtrudniejsze i jak to rozwiązałem. Kod wszystkich trzech aplikacji jest publiczny na GitHubie.</p>
   </div>
-  <ul class="feat">
-    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-9-9v9z"/></svg>Wykres wydatków według kategorii i porównanie 6 miesięcy</li>
-    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 18h16M4 12h10M4 6h6"/></svg>Limity miesięczne z czerwonym ostrzeżeniem po przekroczeniu</li>
-    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-15-6.7L3 13"/></svg>Edycja, wyszukiwanie i usuwanie z opcją „Cofnij”</li>
-    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 21h16"/></svg>Import i eksport CSV w polskim formacie (średnik, przecinek)</li>
-  </ul>
-  <div class="btns"><a class="btn pri" href="budzet/">Otwórz aplikację</a><a class="btn" href="https://github.com/ditalik54/ditalik54.github.io/tree/main/budzet">Kod źródłowy</a></div>
+
+  <article class="project">
+    <div>
+      <h3>NEXORA</h3>
+      <p class="tag">React, Tailwind CSS, d3</p>
+      <p class="desc">Panel finansów osobistych: saldo, transakcje, budżety, cele oszczędnościowe i asystent, który odpowiada na pytania typu „Czy stać mnie w tym miesiącu na telefon za 300 €?”.</p>
+      <dl class="facts">
+        <div><dt>Wyzwanie</dt><dd>Asystent AI miał działać bez płatnego API. Liczy odpowiedź z danych użytkownika: prognozę na koniec miesiąca, werdykt i plan oszczędzania.</dd></div>
+        <div><dt>Zakres</dt><dd>7 sekcji, interaktywne wykresy, filtry, wyszukiwanie, eksport CSV, widok na telefon.</dd></div>
+        <div><dt>Testy</dt><dd class="ok">31 testów end-to-end, wszystkie przechodzą</dd></div>
+      </dl>
+      <div class="actions"><a class="btn pri" href="nexora/">Otwórz NEXORA</a><a class="btn" href="https://github.com/ditalik54/ditalik54.github.io/tree/main/nexora">Kod</a></div>
+    </div>
+    <a class="shot media" href="nexora/" aria-label="Otwórz NEXORA"><img src="nexora/preview.png" width="1440" height="900" alt="Panel NEXORA z saldem, wykresem wydatków i podziałem na kategorie" loading="lazy"></a>
+  </article>
+
+  <article class="project">
+    <div>
+      <h3>STAYSCOUT</h3>
+      <p class="tag">React, Node.js, OpenStreetMap, Wikidata</p>
+      <p class="desc">Wyszukiwarka hoteli z prawdziwymi danymi. Podpowiada miasta już po kilku literach, znajduje hotele w pobliżu, pozwala zapisać ulubione i prowadzi do strony hotelu, żeby zarezerwować.</p>
+      <dl class="facts">
+        <div><dt>Wyzwanie</dt><dd>Darmowe serwery map bywają przeciążone. Aplikacja pokazuje najpierw wyniki z Wikidata, potem dokłada dane z OpenStreetMap i przełącza się na zapasowe serwery.</dd></div>
+        <div><dt>Bezpieczeństwo</dt><dd>Integracja z Google Places API działa tylko po stronie serwera, klucz nigdy nie trafia do przeglądarki.</dd></div>
+        <div><dt>Testy</dt><dd class="ok">100 testów, w tym atrapy zewnętrznych API</dd></div>
+      </dl>
+      <div class="actions"><a class="btn pri" href="stayscout/">Otwórz STAYSCOUT</a><a class="btn" href="https://github.com/ditalik54/stayscout">Kod</a></div>
+    </div>
+    <a class="shot media" href="stayscout/" aria-label="Otwórz STAYSCOUT"><img src="stayscout/preview.jpg" width="1568" height="705" alt="Wyniki wyszukiwania hoteli w STAYSCOUT ze zdjęciami i kategoriami gwiazdkowymi" loading="lazy"></a>
+  </article>
+
+  <article class="project">
+    <div>
+      <h3>Budżet domowy</h3>
+      <p class="tag">HTML, CSS, JavaScript</p>
+      <p class="desc">Prosta aplikacja do codziennej kontroli wydatków. Wpisujesz wydatek i od razu widzisz saldo miesiąca, kategorie i to, czy mieścisz się w limitach.</p>
+      <dl class="facts">
+        <div><dt>Wyzwanie</dt><dd>Eksport, który otwiera się poprawnie w polskim Excelu: średnik jako separator i przecinek w kwotach. Do tego „Cofnij” po usunięciu wpisu.</dd></div>
+        <div><dt>Dane</dt><dd>Zostają na urządzeniu użytkownika, bez konta i bez serwera.</dd></div>
+        <div><dt>Testy</dt><dd class="ok">8 testów w przeglądarce, wszystkie przechodzą</dd></div>
+      </dl>
+      <div class="actions"><a class="btn pri" href="budzet/">Otwórz aplikację</a><a class="btn" href="https://github.com/ditalik54/ditalik54.github.io/tree/main/budzet">Kod</a></div>
+    </div>
+    <a class="shot media" href="budzet/" aria-label="Otwórz Budżet domowy"><img src="budzet/podglad.png" alt="Budżet domowy: saldo miesiąca, lista wydatków i wykres kategorii" loading="lazy"></a>
+  </article>
 </div></section>
 
-<section class="sec" id="pet-world" style="padding-top:0"><div class="wrap">
-  <div class="kick">Projekt 4 · Three.js, TypeScript, Vite</div>
-  <h2>PET WORLD — gra 3D o zwierzakach w przeglądarce</h2>
-  <p class="intro">Grywalna gra 3D w stylu low poly. Zwiedzasz latające wyspy, zbierasz monety, wykluwasz zwierzaki z jajek, opiekujesz się nimi i wykonujesz zadania, a kolejne poziomy otwierają portal na nowe wyspy. Wszystkie modele, dźwięki i interfejs powstały w kodzie, bez płatnych zasobów i bez serwera.</p>
-  <a class="shot" href="pet-world/" aria-label="Zagraj w PET WORLD"><img src="assets/pet-world-preview.jpg" width="1440" height="900" alt="PET WORLD: bohater i szczeniak na placu wyspy Bloomhaven, z paskiem postępu, monetami i menu gry" loading="lazy"></a>
-  <ul class="feat">
-    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-4 0-7 6-7 10.5C5 17.6 8 21 12 21s7-3.4 7-7.5C19 9 16 3 12 3z"/></svg>15 zwierzaków z 3 wysp, wykluwanych z jajek z widoczną tabelą szans</li>
-    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="10" r="3"/><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/></svg>3 wyspy odblokowywane poziomami, portale, 10 zadań i osiągnięcia</li>
-    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M11 18h2"/></svg>Sterowanie klawiaturą na komputerze i joystickiem na telefonie</li>
-    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Zapis postępu w przeglądarce, testy jednostkowe i test end-to-end</li>
-  </ul>
-  <div class="btns"><a class="btn pri" href="pet-world/">Zagraj w PET WORLD</a><a class="btn" href="pet-world/case-study/">Case study</a><a class="btn" href="https://github.com/ditalik54/pet-world">Kod źródłowy</a></div>
+<section class="section proof" id="testy"><div class="wrap">
+  <div class="section-head">
+    <div class="total"><b>139</b><span>automatycznych sprawdzeń w przeglądarce</span></div>
+    <p>AI pomaga mi pisać kod, ale to ja odpowiadam za to, czy działa. Każdy krok, który robi użytkownik, zapisuję jako test Playwright. Po każdej zmianie uruchamiam wszystkie testy jednym poleceniem.</p>
+  </div>
+  <div class="runs">
+    <div class="run">
+      <h3>NEXORA <span>31 z 31</span></h3>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Dodanie transakcji z walidacją i zapisem</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Wyszukiwanie, filtry i eksport CSV</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Trzy typy odpowiedzi asystenta AI</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Tablet i telefon bez przewijania w bok</li>
+      </ul>
+      <a href="https://github.com/ditalik54/ditalik54.github.io/blob/main/nexora/tests/test_nexora.py">Zobacz kod testu</a>
+    </div>
+    <div class="run">
+      <h3>STAYSCOUT <span>100 ze 100</span></h3>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Podpowiedzi miast: klawiatura, mysz, Esc</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Lokalizacja: zgoda, odmowa i miasta w pobliżu</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Przeciążony serwer map i serwery zapasowe</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Klucz API nigdy nie trafia do przeglądarki</li>
+      </ul>
+      <a href="https://github.com/ditalik54/stayscout/blob/main/tests/test_stayscout.py">Zobacz kod testu</a>
+    </div>
+    <div class="run">
+      <h3>Budżet domowy <span>8 z 8</span></h3>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Dodawanie, edycja i usuwanie z „Cofnij”</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Ostrzeżenie po przekroczeniu limitu</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Import i eksport CSV w polskim formacie</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Dane zostają po odświeżeniu strony</li>
+      </ul>
+      <a href="https://github.com/ditalik54/ditalik54.github.io/blob/main/testy/test_budzet.py">Zobacz kod testu</a>
+    </div>
+  </div>
 </div></section>
 
-<section class="sec dark" id="testy"><div class="wrap split">
+<section class="section" id="proces"><div class="wrap">
+  <div class="section-head">
+    <h2>Jak pracuję</h2>
+    <p>Od małego narzędzia po większą aplikację: zawsze kończę na czymś, co można otworzyć i używać.</p>
+  </div>
+  <ol class="steps">
+    <li><h3>Rozumiem problem</h3><p>Ustalam, kto będzie używał aplikacji i co ma mu ułatwić. Dopytuję, zanim zacznę.</p></li>
+    <li><h3>Buduję pierwszą wersję</h3><p>Z pomocą AI szybko powstaje wersja, którą można kliknąć, a nie tylko opisać.</p></li>
+    <li><h3>Testuję jak użytkownik</h3><p>Zwykłe i nietypowe przypadki: błędne dane, wolny serwer, telefon, odświeżenie strony.</p></li>
+    <li><h3>Poprawiam i publikuję</h3><p>Naprawiam to, co znalazły testy, i wrzucam aplikację online.</p></li>
+  </ol>
+  <p class="stack">Na co dzień pracuję z <b>React</b>, <b>TypeScript</b> i <b>JavaScript</b>, <b>Tailwind CSS</b>, <b>Node.js</b>, <b>Playwright</b> do testów oraz <b>GitHub</b> i <b>GitHub Pages</b> do publikacji. Kod piszę razem z <b>Claude</b>.</p>
+</div></section>
+</main>
+
+<section class="contact" id="kontakt"><div class="wrap contact-grid">
+  <h2>Masz pomysł na aplikację? Zbudujmy ją.</h2>
   <div>
-    <div class="kick">Jak sprawdziłem, że działa</div>
-    <h2>Nie kończę na „AI wygenerowało kod”</h2>
-    <p class="intro">Przed publikacją przechodzę przez aplikację jak użytkownik, a potem zapisuję te kroki jako automatyczny test w przeglądarce. Każdą zmianę mogę sprawdzić jednym poleceniem.</p>
-    <div class="btns"><a class="btn" href="https://github.com/ditalik54/ditalik54.github.io/blob/main/nexora/tests/test_nexora.py">Test NEXORA</a><a class="btn" href="https://github.com/ditalik54/ditalik54.github.io/blob/main/testy/test_budzet.py">Test Budżetu</a></div>
+    <p>Najszybciej znajdziesz mnie na GitHubie. Jest tam cały kod moich projektów.</p>
+    <a class="btn" href="https://github.com/ditalik54">github.com/ditalik54</a>
   </div>
-  <div class="term" id="term">
-    <div class="chrome"><i></i><i></i><i></i><span>python tests/test_nexora.py</span><em>Playwright · Chromium</em></div>
-<pre><span class="ln dim">$ python tests/test_nexora.py</span><span class="ln"><span class="ok">✓</span> nawigacja po 7 sekcjach</span><span class="ln"><span class="ok">✓</span> dodanie transakcji: walidacja i zapis</span><span class="ln"><span class="ok">✓</span> wyszukiwanie, filtry i eksport CSV</span><span class="ln"><span class="ok">✓</span> usuwanie i „Undo”</span><span class="ln"><span class="ok">✓</span> budżety i cele: edycja, nowy cel, wpłata</span><span class="ln"><span class="ok">✓</span> asystent AI: 3 typy odpowiedzi</span><span class="ln"><span class="ok">✓</span> puste stany i przywracanie danych</span><span class="ln"><span class="ok">✓</span> tablet i telefon bez przewijania w bok</span><span class="ln sum">31 passed, 0 failed  ·  Budżet domowy: 8 passed</span></pre>
-  </div>
-</div></section>
-
-<section class="sec" id="proces"><div class="wrap">
-  <div class="kick">Jak pracuję</div>
-  <h2>Cztery kroki przy każdym zadaniu</h2>
-  <p class="intro">Od małego narzędzia po większą aplikację — zawsze kończę na czymś, co można otworzyć i używać.</p>
-  <div class="steps">
-    <div class="step"><div class="n">1</div><h3>Rozumiem problem</h3><p>Ustalam, kto będzie używał aplikacji i co ma mu ułatwić. Dopytuję, zanim zacznę.</p></div>
-    <div class="step"><div class="n">2</div><h3>Szybka wersja</h3><p>Z pomocą AI buduję pierwszą działającą wersję, którą można kliknąć, a nie tylko opisać.</p></div>
-    <div class="step"><div class="n">3</div><h3>Testuję</h3><p>Sprawdzam zwykłe i nietypowe przypadki: błędne dane, telefon, odświeżenie strony.</p></div>
-    <div class="step"><div class="n">4</div><h3>Poprawiam i publikuję</h3><p>Naprawiam, co znalazłem, i wrzucam aplikację online, żeby od razu działała.</p></div>
-  </div>
-  <ul class="tools"><li><b>Claude</b> — AI do pisania kodu</li><li><b>React</b> i <b>Tailwind CSS</b></li><li><b>d3</b> — wykresy</li><li><b>OpenStreetMap, Wikidata, Google Places API</b></li><li><b>HTML, CSS, JavaScript</b></li><li><b>Playwright</b> — testy w przeglądarce</li><li><b>GitHub</b> i <b>GitHub Pages</b></li></ul>
-</div></section>
-
-<section class="cta" id="kontakt"><div class="wrap">
-  <h2>Masz pomysł na aplikację? Zróbmy ją.</h2>
-  <p>Najszybciej znajdziesz mnie na GitHubie — tam jest też cały kod moich projektów.</p>
-  <div class="btns"><a class="btn" href="https://github.com/ditalik54">github.com/ditalik54</a></div>
 </div></section>
 <footer><div class="wrap"><span>© 2026 ditalik54</span><a href="https://github.com/ditalik54/ditalik54.github.io">Kod tej strony</a></div></footer>
 
 <script>
 {
-const views=document.querySelectorAll('.view[data-w]');
-const fit=v=>{const w=+v.dataset.w,s=v.clientWidth/w,f=v.querySelector('iframe');f.style.width=w+'px';f.style.height=(v.clientHeight/s)+'px';f.style.transform=`scale(${s})`};
-const ro=new ResizeObserver(es=>es.forEach(e=>fit(e.target)));
-views.forEach(v=>{fit(v);ro.observe(v)});
-const term=document.getElementById('term');
-term.querySelectorAll('.ln').forEach((l,i)=>l.style.animationDelay=(i*0.28)+'s');
-if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){term.classList.add('run');io.disconnect()}},{threshold:.35});io.observe(term)}else term.classList.add('run');
+  const APPS = { nexora: 'nexora/', stayscout: 'stayscout/', budzet: 'budzet/' };
+  const screen = document.getElementById('screen'), url = document.getElementById('url'), open = document.getElementById('open'), live = document.getElementById('live');
+  const tabs = [...document.querySelectorAll('.switch [role=tab]')];
+  const frames = {};
+  // Render each app at its real width, then scale it to fit the window (desktop or phone width).
+  const fit = f => { const w = innerWidth <= 640 ? 390 : 1280, s = screen.clientWidth / w; f.style.width = w + 'px'; f.style.height = (screen.clientHeight / s) + 'px'; f.style.transform = `scale(${s})`; };
+  const show = key => {
+    if (!frames[key]) { const f = document.createElement('iframe'); f.src = APPS[key]; f.title = `Aplikacja ${key} na żywo`; screen.append(f); frames[key] = f; fit(f); }
+    Object.entries(frames).forEach(([k, f]) => { f.classList.toggle('on', k === key); f.tabIndex = k === key ? 0 : -1; });
+    tabs.forEach(t => { const on = t.dataset.app === key; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; if (on) live.setAttribute('aria-labelledby', t.id); });
+    url.textContent = key; open.href = APPS[key];
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => show(t.dataset.app));
+    t.addEventListener('keydown', e => {
+      const d = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -1 : 0;
+      if (!d) return; e.preventDefault(); const n = tabs[(i + d + tabs.length) % tabs.length]; n.focus(); show(n.dataset.app);
+    });
+  });
+  new ResizeObserver(() => Object.values(frames).forEach(fit)).observe(screen);
+  show('nexora');
+  const nav = document.getElementById('nav');
+  addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 8), { passive: true });
 }
 </script>
 </body>
