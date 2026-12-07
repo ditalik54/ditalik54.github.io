@@ -93,6 +93,7 @@ a{color:inherit}
 .shot img{display:block;width:100%;height:auto}
 
 /* apk card */
+.media-stack{display:grid;gap:16px;align-content:start}
 .apk{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:clamp(22px,3vw,36px);display:grid;gap:20px;align-content:start}
 .apk-head{display:flex;align-items:center;gap:16px}
 .apk-head svg{flex:none;width:52px;height:52px;padding:12px;border-radius:12px;background:var(--tint);color:var(--cobalt)}
@@ -167,19 +168,19 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div>
     <span class="status"><i></i>Szukam pracy jako programista, także zdalnie</span>
     <h1>Buduję aplikacje z&nbsp;AI. I&nbsp;sprawdzam, czy działają.</h1>
-    <p class="lead">Gra 3D w przeglądarce, dziennik finansowy i aplikacja do czasu pracy z wersją na Androida. Każdy projekt otworzysz tutaj i każdy przetestowałem automatycznie.</p>
+    <p class="lead">Dziennik finansowy, gra 3D w przeglądarce i aplikacja do czasu pracy z wersją na Androida. Każdy projekt otworzysz tutaj i każdy przetestowałem automatycznie.</p>
     <ul class="switch" role="tablist" aria-label="Wybierz projekt do podglądu">
-      <li><button role="tab" id="t-pet" aria-selected="true" aria-controls="live" data-app="pet"><span class="name">PET WORLD</span><span class="what">Gra 3D o zwierzakach w przeglądarce</span><span class="tests">Vitest + E2E</span></button></li>
-      <li><button role="tab" id="t-kitty" aria-selected="false" aria-controls="live" data-app="kitty" tabindex="-1"><span class="name">Kitty</span><span class="what">Dziennik finansowy ze skanerem paragonów</span><span class="tests">Vitest</span></button></li>
+      <li><button role="tab" id="t-kitty" aria-selected="true" aria-controls="live" data-app="kitty"><span class="name">Kitty</span><span class="what">Dziennik finansowy ze skanerem paragonów</span><span class="tests">Vitest</span></button></li>
+      <li><button role="tab" id="t-pet" aria-selected="false" aria-controls="live" data-app="pet" tabindex="-1"><span class="name">PET WORLD</span><span class="what">Gra 3D o zwierzakach w przeglądarce</span><span class="tests">Vitest + E2E</span></button></li>
       <li><button role="tab" id="t-worktime" aria-selected="false" aria-controls="live" data-app="worktime" tabindex="-1"><span class="name">WorkTime</span><span class="what">Czas pracy i wynagrodzenie, także na Androida</span><span class="tests">285 sprawdzeń</span></button></li>
     </ul>
   </div>
-  <div class="live" id="live" role="tabpanel" aria-labelledby="t-pet">
+  <div class="live" id="live" role="tabpanel" aria-labelledby="t-kitty">
     <div class="window">
-      <div class="bar"><span class="url"><span>ditalik54.github.io/</span><b id="url">pet-world</b></span><a id="open" href="pet-world/" target="_blank" rel="noopener">Otwórz w nowej karcie<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></div>
+      <div class="bar"><span class="url"><span>ditalik54.github.io/</span><b id="url">kitty</b></span><a id="open" href="kitty/" target="_blank" rel="noopener">Otwórz w nowej karcie<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></div>
       <div class="screen" id="screen"></div>
     </div>
-    <p class="hint" id="hint">To nie zrzut ekranu. Gra działa w tym oknie, możesz w nią grać.</p>
+    <p class="hint" id="hint">To nie zrzut ekranu. Kitty działa w tym oknie, a dane zostają tylko w Twojej przeglądarce.</p>
   </div>
 </div></header>
 
@@ -189,21 +190,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <h2>Co zbudowałem</h2>
     <p>Przy każdym projekcie piszę, co było najtrudniejsze i jak to rozwiązałem. Kitty i WorkTime mają interfejs po ukraińsku, bo zbudowałem je najpierw dla siebie.</p>
   </div>
-
-  <article class="project">
-    <div>
-      <h3>PET WORLD</h3>
-      <p class="tag">Three.js, TypeScript, Vite</p>
-      <p class="desc">Grywalna gra 3D w stylu low poly. Zwiedzasz latające wyspy, zbierasz monety, wykluwasz zwierzaki z jajek, opiekujesz się nimi i wykonujesz zadania, a kolejne poziomy otwierają portal na nowe wyspy.</p>
-      <dl class="facts">
-        <div><dt>Wyzwanie</dt><dd>Wszystkie modele 3D, dźwięki i interfejs powstały w kodzie, bez płatnych zasobów i bez serwera.</dd></div>
-        <div><dt>Zakres</dt><dd>15 zwierzaków z 3 wysp, jajka z widoczną tabelą szans, 10 zadań, portale, zapis postępu i joystick na telefonie.</dd></div>
-        <div><dt>Testy</dt><dd class="ok">Testy jednostkowe (Vitest) i end-to-end (Playwright) na wersji produkcyjnej</dd></div>
-      </dl>
-      <div class="actions"><a class="btn pri" href="pet-world/">Zagraj w PET WORLD</a><a class="btn" href="pet-world/case-study/">Case study</a></div>
-    </div>
-    <a class="shot media" href="pet-world/" aria-label="Zagraj w PET WORLD"><img src="assets/pet-world-preview.jpg" width="1440" height="900" alt="PET WORLD: bohater i szczeniak na placu wyspy Bloomhaven, z paskiem postępu, monetami i menu gry" loading="lazy"></a>
-  </article>
 
   <article class="project">
     <div>
@@ -223,6 +209,21 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
   <article class="project">
     <div>
+      <h3>PET WORLD</h3>
+      <p class="tag">Three.js, TypeScript, Vite</p>
+      <p class="desc">Grywalna gra 3D w stylu low poly. Zwiedzasz latające wyspy, zbierasz monety, wykluwasz zwierzaki z jajek, opiekujesz się nimi i wykonujesz zadania, a kolejne poziomy otwierają portal na nowe wyspy.</p>
+      <dl class="facts">
+        <div><dt>Wyzwanie</dt><dd>Wszystkie modele 3D, dźwięki i interfejs powstały w kodzie, bez płatnych zasobów i bez serwera.</dd></div>
+        <div><dt>Zakres</dt><dd>15 zwierzaków z 3 wysp, jajka z widoczną tabelą szans, 10 zadań, portale, zapis postępu i joystick na telefonie.</dd></div>
+        <div><dt>Testy</dt><dd class="ok">Testy jednostkowe (Vitest) i end-to-end (Playwright) na wersji produkcyjnej</dd></div>
+      </dl>
+      <div class="actions"><a class="btn pri" href="pet-world/">Zagraj w PET WORLD</a><a class="btn" href="pet-world/case-study/">Case study</a></div>
+    </div>
+    <a class="shot media" href="pet-world/" aria-label="Zagraj w PET WORLD"><img src="assets/pet-world-preview.jpg" width="1440" height="900" alt="PET WORLD: bohater i szczeniak na placu wyspy Bloomhaven, z paskiem postępu, monetami i menu gry" loading="lazy"></a>
+  </article>
+
+  <article class="project">
+    <div>
       <h3>WorkTime</h3>
       <p class="tag">React, TypeScript, Supabase (PostgreSQL), Capacitor</p>
       <p class="desc">Ewidencja godzin na obiektach i wyliczanie wynagrodzenia za okres: brutto, podatek, netto. Śledzi też, co faktycznie wypłacono: zaliczki, płatności częściowe i końcowe.</p>
@@ -234,7 +235,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       </dl>
       <div class="actions"><a class="btn pri" href="https://github.com/ditalik54/worktime-salary-tracker/releases/download/v1.0.0/WorkTime.apk">Pobierz APK na Androida</a><a class="btn" href="worktime/">Wersja webowa</a><a class="btn" href="https://github.com/ditalik54/worktime-salary-tracker">Kod</a></div>
     </div>
-    <div class="media apk">
+    <div class="media media-stack">
+    <a class="shot" href="worktime/" aria-label="Otwórz WorkTime"><img src="assets/worktime-preview.jpg" width="1372" height="596" alt="WorkTime: panel bieżącego okresu z godzinami, brutto, podatkami, netto, najbliższą wypłatą i podziałem na obiekty, na przykładowych danych" loading="lazy"></a>
+    <div class="apk">
       <div class="apk-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg><div><b>WorkTime.apk</b><span>Android · wersja 1.0.0 · 20,7 MB</span></div></div>
       <ol>
         <li>Pobierz plik na telefonie.</li>
@@ -244,6 +247,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <a class="btn pri" href="https://github.com/ditalik54/worktime-salary-tracker/releases/download/v1.0.0/WorkTime.apk">Pobierz WorkTime.apk</a>
       <p class="sum">Plik jest podpisany. Suma SHA-256 do sprawdzenia: <span>310cd4da47e726eeb3560304adc9e64b9eaae66377e87608596e78a7d74ed3ad</span></p>
       <a class="rel" href="https://github.com/ditalik54/worktime-salary-tracker/releases/tag/v1.0.0">Strona wydania na GitHubie</a>
+    </div>
     </div>
   </article>
 </div></section>
@@ -255,16 +259,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   </div>
   <div class="runs">
     <div class="run">
-      <h3>PET WORLD <span>Vitest + E2E</span></h3>
-      <ul>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Szanse z jajek sprawdzone na 200 000 losowaniach</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Nagroda za zadanie odbierana tylko raz</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Zapis gry, uszkodzony zapis i migracja</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Ruch, portale i joystick na prawdziwym buildzie</li>
-      </ul>
-      <a href="pet-world/case-study/#testing">Jak testowałem grę</a>
-    </div>
-    <div class="run">
       <h3>Kitty <span>Vitest</span></h3>
       <ul>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Salda liczone z wpisów, bez błędów zaokrągleń</li>
@@ -273,6 +267,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Kopia zapasowa i eksport CSV</li>
       </ul>
       <a href="https://github.com/ditalik54/kitty-finance-diary/blob/main/src/test/scenarios.test.ts">Zobacz kod testu</a>
+    </div>
+    <div class="run">
+      <h3>PET WORLD <span>Vitest + E2E</span></h3>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Szanse z jajek sprawdzone na 200 000 losowaniach</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Nagroda za zadanie odbierana tylko raz</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Zapis gry, uszkodzony zapis i migracja</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Ruch, portale i joystick na prawdziwym buildzie</li>
+      </ul>
+      <a href="pet-world/case-study/#testing">Jak testowałem grę</a>
     </div>
     <div class="run">
       <h3>WorkTime <span>285 sprawdzeń</span></h3>
@@ -319,12 +323,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   const screen = document.getElementById('screen'), url = document.getElementById('url'), open = document.getElementById('open'), live = document.getElementById('live');
   const tabs = [...document.querySelectorAll('.switch [role=tab]')];
   const frames = {};
+  let lastY = scrollY; // last scroll position the visitor chose (not caused by an iframe taking focus)
+  addEventListener('scroll', () => { if (document.activeElement?.tagName !== 'IFRAME') lastY = scrollY; }, { passive: true });
   // Render each app at its real width, then scale it to fit the window (desktop or phone width).
   const fit = f => { const w = innerWidth <= 640 ? 390 : 1280, s = screen.clientWidth / w; f.style.width = w + 'px'; f.style.height = (screen.clientHeight / s) + 'px'; f.style.transform = `scale(${s})`; };
   const show = key => {
     if (!frames[key]) { const f = document.createElement('iframe'); f.src = APPS[key]; f.title = `${key === 'pet' ? 'Gra PET WORLD' : key === 'kitty' ? 'Kitty' : 'WorkTime'} na żywo`; f.allow = 'autoplay; fullscreen'; screen.append(f); frames[key] = f; fit(f);
-      // Apps that focus themselves on load (the game) must not scroll this page.
-      const y = scrollY, keep = () => { if (Math.abs(scrollY - y) > 2) scrollTo({ top: y, behavior: 'instant' }); };
+      // An app that focuses itself on load (the game) makes the browser scroll to it: undo only that jump.
+      const keep = () => { if (document.activeElement === f && Math.abs(scrollY - lastY) > 2) scrollTo({ top: lastY, behavior: 'instant' }); };
       f.addEventListener('load', () => { keep(); setTimeout(keep, 300); setTimeout(keep, 1200); }, { once: true }); }
     Object.entries(frames).forEach(([k, f]) => { f.classList.toggle('on', k === key); f.tabIndex = k === key ? 0 : -1; });
     tabs.forEach(t => { const on = t.dataset.app === key; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; if (on) live.setAttribute('aria-labelledby', t.id); });
@@ -338,7 +344,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     });
   });
   new ResizeObserver(() => Object.values(frames).forEach(fit)).observe(screen);
-  show('pet');
+  show('kitty');
   const nav = document.getElementById('nav');
   addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 8), { passive: true });
 }
