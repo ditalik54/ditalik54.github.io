@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ditalik54 — aplikacje, które naprawdę działają</title>
-<meta name="description" content="Buduję aplikacje webowe z pomocą AI i sprawdzam automatycznymi testami, że naprawdę działają. NEXORA, STAYSCOUT, Budżet domowy.">
+<meta name="description" content="Buduję aplikacje webowe z pomocą AI i sprawdzam automatycznymi testami, że naprawdę działają. NEXORA, STAYSCOUT, Budżet domowy i gra 3D PET WORLD.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232A39D1'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -45,9 +45,9 @@ a{color:inherit}
 
 .switch{list-style:none;margin:clamp(24px,3vw,36px) 0 0;padding:0;border-top:1px solid var(--line)}
 .switch li{border-bottom:1px solid var(--line)}
-.switch button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:2px 16px;width:100%;padding:13px 0 13px 18px;position:relative}
-.switch button::before{content:"";position:absolute;left:0;top:15px;bottom:15px;width:3px;border-radius:2px;background:transparent;transition:background .2s}
-.switch .name{font-size:clamp(26px,3vw,38px);font-weight:750;letter-spacing:-.03em;line-height:1.05;font-variation-settings:"opsz" 96,"wdth" 80;color:#9AA1B2;transition:color .2s}
+.switch button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:2px 16px;width:100%;padding:11px 0 11px 18px;position:relative}
+.switch button::before{content:"";position:absolute;left:0;top:13px;bottom:13px;width:3px;border-radius:2px;background:transparent;transition:background .2s}
+.switch .name{font-size:clamp(26px,2.6vw,34px);font-weight:750;letter-spacing:-.03em;line-height:1.05;font-variation-settings:"opsz" 96,"wdth" 80;color:#9AA1B2;transition:color .2s}
 .switch .what{grid-column:1;font-size:15px;color:var(--muted)}
 .switch .tests{grid-column:2;grid-row:1/3;align-self:center;font-size:14px;font-weight:600;color:var(--pass);background:var(--pass-bg);border-radius:999px;padding:4px 11px;white-space:nowrap}
 .switch button:hover .name{color:var(--ink)}
@@ -97,7 +97,7 @@ a{color:inherit}
 .total{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
 .total b{font-size:clamp(64px,9vw,120px);line-height:.9;letter-spacing:-.05em;font-variation-settings:"opsz" 96,"wdth" 75;color:var(--pass)}
 .total span{font-size:19px;color:var(--muted);max-width:24ch}
-.runs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:clamp(36px,5vw,56px)}
+.runs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:clamp(36px,5vw,56px)}
 .run h3{font-size:22px;letter-spacing:-.02em;display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:12px;border-bottom:2px solid var(--ink)}
 .run h3 span{font-size:15px;font-weight:600;color:var(--pass)}
 .run ul{list-style:none;margin:6px 0 16px;padding:0}
@@ -126,6 +126,7 @@ a{color:inherit}
 footer{padding:22px 0;font-size:14.5px;color:var(--muted)}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
+@media(max-width:1180px){.runs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:1000px){
   .hero-grid,.section-head,.project,.contact-grid{grid-template-columns:minmax(0,1fr)}
   .live{position:static}
@@ -154,11 +155,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div>
     <span class="status"><i></i>Szukam pracy jako programista, także zdalnie</span>
     <h1>Buduję aplikacje z&nbsp;AI. I&nbsp;sprawdzam, czy działają.</h1>
-    <p class="lead">Trzy aplikacje, które możesz otworzyć tutaj, bez instalacji. Każdą przetestowałem automatycznie w przeglądarce, zanim trafiła do sieci.</p>
+    <p class="lead">Cztery projekty, w tym gra 3D. Każdy otworzysz tutaj, bez instalacji, i każdy przetestowałem automatycznie, zanim trafił do sieci.</p>
     <ul class="switch" role="tablist" aria-label="Wybierz aplikację do podglądu">
       <li><button role="tab" id="t-nexora" aria-selected="true" aria-controls="live" data-app="nexora"><span class="name">NEXORA</span><span class="what">Finanse osobiste z asystentem AI</span><span class="tests">31 testów</span></button></li>
       <li><button role="tab" id="t-stayscout" aria-selected="false" aria-controls="live" data-app="stayscout" tabindex="-1"><span class="name">STAYSCOUT</span><span class="what">Hotele z otwartych danych, na całym świecie</span><span class="tests">100 testów</span></button></li>
       <li><button role="tab" id="t-budzet" aria-selected="false" aria-controls="live" data-app="budzet" tabindex="-1"><span class="name">Budżet domowy</span><span class="what">Wydatki, limity i eksport do Excela</span><span class="tests">8 testów</span></button></li>
+      <li><button role="tab" id="t-pet" aria-selected="false" aria-controls="live" data-app="pet" tabindex="-1"><span class="name">PET WORLD</span><span class="what">Gra 3D o zwierzakach w przeglądarce</span><span class="tests">Vitest + E2E</span></button></li>
     </ul>
   </div>
   <div class="live" id="live" role="tabpanel" aria-labelledby="t-nexora">
@@ -174,7 +176,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <section class="section" id="projekty"><div class="wrap">
   <div class="section-head">
     <h2>Co zbudowałem</h2>
-    <p>Przy każdym projekcie piszę, co było najtrudniejsze i jak to rozwiązałem. Kod wszystkich trzech aplikacji jest publiczny na GitHubie.</p>
+    <p>Przy każdym projekcie piszę, co było najtrudniejsze i jak to rozwiązałem. Kod NEXORA, STAYSCOUT i Budżetu domowego jest publiczny na GitHubie.</p>
   </div>
 
   <article class="project">
@@ -221,11 +223,26 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     </div>
     <a class="shot media" href="budzet/" aria-label="Otwórz Budżet domowy"><img src="budzet/podglad.png" alt="Budżet domowy: saldo miesiąca, lista wydatków i wykres kategorii" loading="lazy"></a>
   </article>
+
+  <article class="project">
+    <div>
+      <h3>PET WORLD</h3>
+      <p class="tag">Three.js, TypeScript, Vite</p>
+      <p class="desc">Grywalna gra 3D w stylu low poly. Zwiedzasz latające wyspy, zbierasz monety, wykluwasz zwierzaki z jajek, opiekujesz się nimi i wykonujesz zadania, a kolejne poziomy otwierają portal na nowe wyspy.</p>
+      <dl class="facts">
+        <div><dt>Wyzwanie</dt><dd>Wszystkie modele 3D, dźwięki i interfejs powstały w kodzie, bez płatnych zasobów i bez serwera.</dd></div>
+        <div><dt>Zakres</dt><dd>15 zwierzaków z 3 wysp, jajka z widoczną tabelą szans, 10 zadań, portale, zapis postępu i joystick na telefonie.</dd></div>
+        <div><dt>Testy</dt><dd class="ok">Testy jednostkowe (Vitest) i end-to-end (Playwright) na wersji produkcyjnej</dd></div>
+      </dl>
+      <div class="actions"><a class="btn pri" href="pet-world/">Zagraj w PET WORLD</a><a class="btn" href="pet-world/case-study/">Case study</a></div>
+    </div>
+    <a class="shot media" href="pet-world/" aria-label="Zagraj w PET WORLD"><img src="assets/pet-world-preview.jpg" width="1440" height="900" alt="PET WORLD: bohater i szczeniak na placu wyspy Bloomhaven, z paskiem postępu, monetami i menu gry" loading="lazy"></a>
+  </article>
 </div></section>
 
 <section class="section proof" id="testy"><div class="wrap">
   <div class="section-head">
-    <div class="total"><b>139</b><span>automatycznych sprawdzeń w przeglądarce</span></div>
+    <div class="total"><b>139</b><span>automatycznych sprawdzeń w trzech aplikacjach, do tego testy gry PET WORLD</span></div>
     <p>AI pomaga mi pisać kod, ale to ja odpowiadam za to, czy działa. Każdy krok, który robi użytkownik, zapisuję jako test Playwright. Po każdej zmianie uruchamiam wszystkie testy jednym poleceniem.</p>
   </div>
   <div class="runs">
@@ -259,6 +276,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       </ul>
       <a href="https://github.com/ditalik54/ditalik54.github.io/blob/main/testy/test_budzet.py">Zobacz kod testu</a>
     </div>
+    <div class="run">
+      <h3>PET WORLD <span>Vitest + E2E</span></h3>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Szanse z jajek sprawdzone na 200 000 losowaniach</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Nagroda za zadanie odbierana tylko raz</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Zapis gry, uszkodzony zapis i migracja</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Ruch, portale i joystick na prawdziwym buildzie</li>
+      </ul>
+      <a href="pet-world/case-study/#testing">Jak testowałem grę</a>
+    </div>
   </div>
 </div></section>
 
@@ -288,17 +315,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <script>
 {
-  const APPS = { nexora: 'nexora/', stayscout: 'stayscout/', budzet: 'budzet/' };
+  const APPS = { nexora: 'nexora/', stayscout: 'stayscout/', budzet: 'budzet/', pet: 'pet-world/' }, URLS = { pet: 'pet-world' };
   const screen = document.getElementById('screen'), url = document.getElementById('url'), open = document.getElementById('open'), live = document.getElementById('live');
   const tabs = [...document.querySelectorAll('.switch [role=tab]')];
   const frames = {};
   // Render each app at its real width, then scale it to fit the window (desktop or phone width).
   const fit = f => { const w = innerWidth <= 640 ? 390 : 1280, s = screen.clientWidth / w; f.style.width = w + 'px'; f.style.height = (screen.clientHeight / s) + 'px'; f.style.transform = `scale(${s})`; };
   const show = key => {
-    if (!frames[key]) { const f = document.createElement('iframe'); f.src = APPS[key]; f.title = `Aplikacja ${key} na żywo`; screen.append(f); frames[key] = f; fit(f); }
+    if (!frames[key]) { const f = document.createElement('iframe'); f.src = APPS[key]; f.title = `${key === 'pet' ? 'Gra PET WORLD' : 'Aplikacja ' + key} na żywo`; f.allow = 'autoplay; fullscreen'; screen.append(f); frames[key] = f; fit(f); }
     Object.entries(frames).forEach(([k, f]) => { f.classList.toggle('on', k === key); f.tabIndex = k === key ? 0 : -1; });
     tabs.forEach(t => { const on = t.dataset.app === key; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; if (on) live.setAttribute('aria-labelledby', t.id); });
-    url.textContent = key; open.href = APPS[key];
+    url.textContent = URLS[key] || key; open.href = APPS[key];
   };
   tabs.forEach((t, i) => {
     t.addEventListener('click', () => show(t.dataset.app));
