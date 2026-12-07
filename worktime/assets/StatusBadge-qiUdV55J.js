@@ -1,0 +1,1 @@
+import{t as e}from"./Badge-BtBfv4sK.js";import{s as t}from"./stats-kVoUf2MN.js";import{yt as n}from"./index-Dl9jgvLt.js";var r=n();function i({status:n}){return(0,r.jsx)(e,{tone:n===`paid`?`success`:n===`partially_paid`?`warning`:`neutral`,dot:!0,children:t[n]})}export{i as t};
