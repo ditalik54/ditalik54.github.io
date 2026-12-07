@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ditalik54 — aplikacje, które naprawdę działają</title>
-<meta name="description" content="Buduję aplikacje webowe z pomocą AI i sprawdzam automatycznymi testami, że naprawdę działają. NEXORA, STAYSCOUT, Budżet domowy i gra 3D PET WORLD.">
+<meta name="description" content="Buduję aplikacje z pomocą AI i sprawdzam automatycznymi testami, że naprawdę działają. Gra 3D PET WORLD, dziennik finansowy Kitty i WorkTime z aplikacją na Androida.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232A39D1'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,7 +26,7 @@ a{color:inherit}
 .wrap{max-width:1280px;margin:0 auto;padding:0 clamp(18px,4vw,48px)}
 
 /* nav */
-.nav{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--paper) 92%,transparent);border-bottom:1px solid transparent;transition:border-color .2s}
+.nav{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--paper) 97%,transparent);border-bottom:1px solid transparent;transition:border-color .2s}
 .nav.scrolled{border-bottom-color:var(--line)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
 .brand{font-weight:800;font-size:19px;text-decoration:none;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
@@ -92,12 +92,25 @@ a{color:inherit}
 .shot{display:block;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#fff;box-shadow:0 24px 60px -32px #1b2140}
 .shot img{display:block;width:100%;height:auto}
 
+/* apk card */
+.apk{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:clamp(22px,3vw,36px);display:grid;gap:20px;align-content:start}
+.apk-head{display:flex;align-items:center;gap:16px}
+.apk-head svg{flex:none;width:52px;height:52px;padding:12px;border-radius:12px;background:var(--tint);color:var(--cobalt)}
+.apk-head b{display:block;font-size:22px;letter-spacing:-.01em}
+.apk-head span{color:var(--muted);font-size:15px}
+.apk ol{margin:0;padding-left:20px;display:grid;gap:8px;font-size:16px}
+.apk .btn{justify-self:start}
+.apk .sum{font-size:13.5px;color:var(--muted)}
+.apk .sum span{display:block;word-break:break-all;font-variant-numeric:tabular-nums;color:var(--ink);margin-top:2px}
+.apk .rel{font-size:15px;font-weight:600;color:var(--cobalt);text-decoration:none}
+.apk .rel:hover{text-decoration:underline}
+
 /* testing */
 .proof{background:var(--surface);border-block:1px solid var(--line)}
 .total{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
 .total b{font-size:clamp(64px,9vw,120px);line-height:.9;letter-spacing:-.01em;font-variation-settings:"opsz" 96,"wdth" 85;color:var(--pass)}
 .total span{font-size:19px;color:var(--muted);max-width:24ch}
-.runs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:clamp(36px,5vw,56px)}
+.runs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:clamp(36px,5vw,56px)}
 .run h3{font-size:22px;letter-spacing:-.02em;display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:12px;border-bottom:2px solid var(--ink)}
 .run h3 span{font-size:15px;font-weight:600;color:var(--pass)}
 .run ul{list-style:none;margin:6px 0 16px;padding:0}
@@ -126,7 +139,6 @@ a{color:inherit}
 footer{padding:22px 0;font-size:14.5px;color:var(--muted)}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
-@media(max-width:1180px){.runs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:1000px){
   .hero-grid,.section-head,.project,.contact-grid{grid-template-columns:minmax(0,1fr)}
   .live{position:static}
@@ -155,20 +167,19 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div>
     <span class="status"><i></i>Szukam pracy jako programista, także zdalnie</span>
     <h1>Buduję aplikacje z&nbsp;AI. I&nbsp;sprawdzam, czy działają.</h1>
-    <p class="lead">Cztery projekty, w tym gra 3D. Każdy otworzysz tutaj, bez instalacji, i każdy przetestowałem automatycznie, zanim trafił do sieci.</p>
-    <ul class="switch" role="tablist" aria-label="Wybierz aplikację do podglądu">
-      <li><button role="tab" id="t-nexora" aria-selected="true" aria-controls="live" data-app="nexora"><span class="name">NEXORA</span><span class="what">Finanse osobiste z asystentem AI</span><span class="tests">31 testów</span></button></li>
-      <li><button role="tab" id="t-stayscout" aria-selected="false" aria-controls="live" data-app="stayscout" tabindex="-1"><span class="name">STAYSCOUT</span><span class="what">Hotele z otwartych danych, na całym świecie</span><span class="tests">100 testów</span></button></li>
-      <li><button role="tab" id="t-budzet" aria-selected="false" aria-controls="live" data-app="budzet" tabindex="-1"><span class="name">Budżet domowy</span><span class="what">Wydatki, limity i eksport do Excela</span><span class="tests">8 testów</span></button></li>
-      <li><button role="tab" id="t-pet" aria-selected="false" aria-controls="live" data-app="pet" tabindex="-1"><span class="name">PET WORLD</span><span class="what">Gra 3D o zwierzakach w przeglądarce</span><span class="tests">Vitest + E2E</span></button></li>
+    <p class="lead">Gra 3D w przeglądarce, dziennik finansowy i aplikacja do czasu pracy z wersją na Androida. Każdy projekt otworzysz tutaj i każdy przetestowałem automatycznie.</p>
+    <ul class="switch" role="tablist" aria-label="Wybierz projekt do podglądu">
+      <li><button role="tab" id="t-pet" aria-selected="true" aria-controls="live" data-app="pet"><span class="name">PET WORLD</span><span class="what">Gra 3D o zwierzakach w przeglądarce</span><span class="tests">Vitest + E2E</span></button></li>
+      <li><button role="tab" id="t-kitty" aria-selected="false" aria-controls="live" data-app="kitty" tabindex="-1"><span class="name">Kitty</span><span class="what">Dziennik finansowy ze skanerem paragonów</span><span class="tests">Vitest</span></button></li>
+      <li><button role="tab" id="t-worktime" aria-selected="false" aria-controls="live" data-app="worktime" tabindex="-1"><span class="name">WorkTime</span><span class="what">Czas pracy i wynagrodzenie, także na Androida</span><span class="tests">285 sprawdzeń</span></button></li>
     </ul>
   </div>
-  <div class="live" id="live" role="tabpanel" aria-labelledby="t-nexora">
+  <div class="live" id="live" role="tabpanel" aria-labelledby="t-pet">
     <div class="window">
-      <div class="bar"><span class="url"><span>ditalik54.github.io/</span><b id="url">nexora</b></span><a id="open" href="nexora/" target="_blank" rel="noopener">Otwórz w nowej karcie<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></div>
+      <div class="bar"><span class="url"><span>ditalik54.github.io/</span><b id="url">pet-world</b></span><a id="open" href="pet-world/" target="_blank" rel="noopener">Otwórz w nowej karcie<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></div>
       <div class="screen" id="screen"></div>
     </div>
-    <p class="hint">To nie zrzut ekranu. Aplikacja działa w tym oknie, możesz w niej klikać.</p>
+    <p class="hint" id="hint">To nie zrzut ekranu. Gra działa w tym oknie, możesz w nią grać.</p>
   </div>
 </div></header>
 
@@ -176,53 +187,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <section class="section" id="projekty"><div class="wrap">
   <div class="section-head">
     <h2>Co zbudowałem</h2>
-    <p>Przy każdym projekcie piszę, co było najtrudniejsze i jak to rozwiązałem. Kod NEXORA, STAYSCOUT i Budżetu domowego jest publiczny na GitHubie.</p>
+    <p>Przy każdym projekcie piszę, co było najtrudniejsze i jak to rozwiązałem. Kitty i WorkTime mają interfejs po ukraińsku, bo zbudowałem je najpierw dla siebie.</p>
   </div>
-
-  <article class="project">
-    <div>
-      <h3>NEXORA</h3>
-      <p class="tag">React, Tailwind CSS, d3</p>
-      <p class="desc">Panel finansów osobistych: saldo, transakcje, budżety, cele oszczędnościowe i asystent, który odpowiada na pytania typu „Czy stać mnie w tym miesiącu na telefon za 300 €?”.</p>
-      <dl class="facts">
-        <div><dt>Wyzwanie</dt><dd>Asystent AI miał działać bez płatnego API. Liczy odpowiedź z danych użytkownika: prognozę na koniec miesiąca, werdykt i plan oszczędzania.</dd></div>
-        <div><dt>Zakres</dt><dd>7 sekcji, interaktywne wykresy, filtry, wyszukiwanie, eksport CSV, widok na telefon.</dd></div>
-        <div><dt>Testy</dt><dd class="ok">31 testów end-to-end, wszystkie przechodzą</dd></div>
-      </dl>
-      <div class="actions"><a class="btn pri" href="nexora/">Otwórz NEXORA</a><a class="btn" href="https://github.com/ditalik54/ditalik54.github.io/tree/main/nexora">Kod</a></div>
-    </div>
-    <a class="shot media" href="nexora/" aria-label="Otwórz NEXORA"><img src="nexora/preview.png" width="1440" height="900" alt="Panel NEXORA z saldem, wykresem wydatków i podziałem na kategorie" loading="lazy"></a>
-  </article>
-
-  <article class="project">
-    <div>
-      <h3>STAYSCOUT</h3>
-      <p class="tag">React, Node.js, OpenStreetMap, Wikidata</p>
-      <p class="desc">Wyszukiwarka hoteli z prawdziwymi danymi. Podpowiada miasta już po kilku literach, znajduje hotele w pobliżu, pozwala zapisać ulubione i prowadzi do strony hotelu, żeby zarezerwować.</p>
-      <dl class="facts">
-        <div><dt>Wyzwanie</dt><dd>Darmowe serwery map bywają przeciążone. Aplikacja pokazuje najpierw wyniki z Wikidata, potem dokłada dane z OpenStreetMap i przełącza się na zapasowe serwery.</dd></div>
-        <div><dt>Bezpieczeństwo</dt><dd>Integracja z Google Places API działa tylko po stronie serwera, klucz nigdy nie trafia do przeglądarki.</dd></div>
-        <div><dt>Testy</dt><dd class="ok">100 testów, w tym atrapy zewnętrznych API</dd></div>
-      </dl>
-      <div class="actions"><a class="btn pri" href="stayscout/">Otwórz STAYSCOUT</a><a class="btn" href="https://github.com/ditalik54/stayscout">Kod</a></div>
-    </div>
-    <a class="shot media" href="stayscout/" aria-label="Otwórz STAYSCOUT"><img src="stayscout/preview.jpg" width="1568" height="705" alt="Wyniki wyszukiwania hoteli w STAYSCOUT ze zdjęciami i kategoriami gwiazdkowymi" loading="lazy"></a>
-  </article>
-
-  <article class="project">
-    <div>
-      <h3>Budżet domowy</h3>
-      <p class="tag">HTML, CSS, JavaScript</p>
-      <p class="desc">Prosta aplikacja do codziennej kontroli wydatków. Wpisujesz wydatek i od razu widzisz saldo miesiąca, kategorie i to, czy mieścisz się w limitach.</p>
-      <dl class="facts">
-        <div><dt>Wyzwanie</dt><dd>Eksport, który otwiera się poprawnie w polskim Excelu: średnik jako separator i przecinek w kwotach. Do tego „Cofnij” po usunięciu wpisu.</dd></div>
-        <div><dt>Dane</dt><dd>Zostają na urządzeniu użytkownika, bez konta i bez serwera.</dd></div>
-        <div><dt>Testy</dt><dd class="ok">8 testów w przeglądarce, wszystkie przechodzą</dd></div>
-      </dl>
-      <div class="actions"><a class="btn pri" href="budzet/">Otwórz aplikację</a><a class="btn" href="https://github.com/ditalik54/ditalik54.github.io/tree/main/budzet">Kod</a></div>
-    </div>
-    <a class="shot media" href="budzet/" aria-label="Otwórz Budżet domowy"><img src="budzet/podglad.png" alt="Budżet domowy: saldo miesiąca, lista wydatków i wykres kategorii" loading="lazy"></a>
-  </article>
 
   <article class="project">
     <div>
@@ -238,44 +204,56 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     </div>
     <a class="shot media" href="pet-world/" aria-label="Zagraj w PET WORLD"><img src="assets/pet-world-preview.jpg" width="1440" height="900" alt="PET WORLD: bohater i szczeniak na placu wyspy Bloomhaven, z paskiem postępu, monetami i menu gry" loading="lazy"></a>
   </article>
+
+  <article class="project">
+    <div>
+      <h3>Kitty</h3>
+      <p class="tag">React 19, TypeScript, Tailwind CSS, IndexedDB</p>
+      <p class="desc">Osobisty dziennik finansowy: portfele w PLN, USD i EUR, dochody i wydatki, wymiana walut po kursie NBP, długi i pełna historia transakcji.</p>
+      <dl class="facts">
+        <div><dt>Wyzwanie</dt><dd>Skanowanie paragonów działa w całości w przeglądarce: rozpoznawanie tekstu (Tesseract, polski i angielski) bez serwera i bez wysyłania zdjęć.</dd></div>
+        <div><dt>Pieniądze</dt><dd>Dokładna arytmetyka dziesiętna zamiast liczb zmiennoprzecinkowych. Saldo jest zawsze liczone z zapisanych wpisów.</dd></div>
+        <div><dt>Dane</dt><dd>Zostają na urządzeniu (IndexedDB z zapasowym localStorage), z kopią zapasową i eksportem CSV. Instaluje się jak aplikacja.</dd></div>
+        <div><dt>Testy</dt><dd class="ok">Scenariusze w Vitest: zapis, salda i odczyt danych</dd></div>
+      </dl>
+      <div class="actions"><a class="btn pri" href="kitty/">Otwórz Kitty</a><a class="btn" href="https://github.com/ditalik54/kitty-finance-diary">Kod</a></div>
+    </div>
+    <a class="shot media" href="kitty/" aria-label="Otwórz Kitty"><img src="assets/kitty-preview.jpg" width="1556" height="675" alt="Kitty: saldo w złotych, portfele PLN, USD i EUR, szybkie akcje i ostatnie wpisy z przykładowymi danymi" loading="lazy"></a>
+  </article>
+
+  <article class="project">
+    <div>
+      <h3>WorkTime</h3>
+      <p class="tag">React, TypeScript, Supabase (PostgreSQL), Capacitor</p>
+      <p class="desc">Ewidencja godzin na obiektach i wyliczanie wynagrodzenia za okres: brutto, podatek, netto. Śledzi też, co faktycznie wypłacono: zaliczki, płatności częściowe i końcowe.</p>
+      <dl class="facts">
+        <div><dt>Wyzwanie</dt><dd>Silnik podatkowy dla Szwecji sprawdzony z 30 wierszami oficjalnych tabel Skatteverket na 2026 rok i przykładami z ich dokumentacji.</dd></div>
+        <div><dt>Bezpieczeństwo</dt><dd>Dane w Supabase z Row Level Security: testy sprawdzają, że jeden użytkownik nie zobaczy danych drugiego.</dd></div>
+        <div><dt>Android</dt><dd>Osobna wersja na telefon: baza danych na urządzeniu, działa bez internetu.</dd></div>
+        <div><dt>Testy</dt><dd class="ok">133 testy jednostkowe i UI, 102 sprawdzenia bazy, 19 integracyjnych, 31 kroków end-to-end</dd></div>
+      </dl>
+      <div class="actions"><a class="btn pri" href="https://github.com/ditalik54/worktime-salary-tracker/releases/download/v1.0.0/WorkTime.apk">Pobierz APK na Androida</a><a class="btn" href="worktime/">Wersja webowa</a><a class="btn" href="https://github.com/ditalik54/worktime-salary-tracker">Kod</a></div>
+    </div>
+    <div class="media apk">
+      <div class="apk-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg><div><b>WorkTime.apk</b><span>Android · wersja 1.0.0 · 20,7 MB</span></div></div>
+      <ol>
+        <li>Pobierz plik na telefonie.</li>
+        <li>Otwórz go i zezwól na instalację z tego źródła.</li>
+        <li>Gotowe: aplikacja działa bez internetu, a dane zostają na telefonie.</li>
+      </ol>
+      <a class="btn pri" href="https://github.com/ditalik54/worktime-salary-tracker/releases/download/v1.0.0/WorkTime.apk">Pobierz WorkTime.apk</a>
+      <p class="sum">Plik jest podpisany. Suma SHA-256 do sprawdzenia: <span>310cd4da47e726eeb3560304adc9e64b9eaae66377e87608596e78a7d74ed3ad</span></p>
+      <a class="rel" href="https://github.com/ditalik54/worktime-salary-tracker/releases/tag/v1.0.0">Strona wydania na GitHubie</a>
+    </div>
+  </article>
 </div></section>
 
 <section class="section proof" id="testy"><div class="wrap">
   <div class="section-head">
-    <div class="total"><b>139</b><span>automatycznych sprawdzeń w trzech aplikacjach, do tego testy gry PET WORLD</span></div>
-    <p>AI pomaga mi pisać kod, ale to ja odpowiadam za to, czy działa. Każdy krok, który robi użytkownik, zapisuję jako test Playwright. Po każdej zmianie uruchamiam wszystkie testy jednym poleceniem.</p>
+    <h2>Jak sprawdzam, że działa</h2>
+    <p>AI pomaga mi pisać kod, ale to ja odpowiadam za to, czy działa. Kroki użytkownika zapisuję jako automatyczne testy i uruchamiam je po każdej zmianie.</p>
   </div>
   <div class="runs">
-    <div class="run">
-      <h3>NEXORA <span>31 z 31</span></h3>
-      <ul>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Dodanie transakcji z walidacją i zapisem</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Wyszukiwanie, filtry i eksport CSV</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Trzy typy odpowiedzi asystenta AI</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Tablet i telefon bez przewijania w bok</li>
-      </ul>
-      <a href="https://github.com/ditalik54/ditalik54.github.io/blob/main/nexora/tests/test_nexora.py">Zobacz kod testu</a>
-    </div>
-    <div class="run">
-      <h3>STAYSCOUT <span>100 ze 100</span></h3>
-      <ul>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Podpowiedzi miast: klawiatura, mysz, Esc</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Lokalizacja: zgoda, odmowa i miasta w pobliżu</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Przeciążony serwer map i serwery zapasowe</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Klucz API nigdy nie trafia do przeglądarki</li>
-      </ul>
-      <a href="https://github.com/ditalik54/stayscout/blob/main/tests/test_stayscout.py">Zobacz kod testu</a>
-    </div>
-    <div class="run">
-      <h3>Budżet domowy <span>8 z 8</span></h3>
-      <ul>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Dodawanie, edycja i usuwanie z „Cofnij”</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Ostrzeżenie po przekroczeniu limitu</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Import i eksport CSV w polskim formacie</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Dane zostają po odświeżeniu strony</li>
-      </ul>
-      <a href="https://github.com/ditalik54/ditalik54.github.io/blob/main/testy/test_budzet.py">Zobacz kod testu</a>
-    </div>
     <div class="run">
       <h3>PET WORLD <span>Vitest + E2E</span></h3>
       <ul>
@@ -285,6 +263,26 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Ruch, portale i joystick na prawdziwym buildzie</li>
       </ul>
       <a href="pet-world/case-study/#testing">Jak testowałem grę</a>
+    </div>
+    <div class="run">
+      <h3>Kitty <span>Vitest</span></h3>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Salda liczone z wpisów, bez błędów zaokrągleń</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Wymiana walut i spłata długów</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Zapis i ponowny odczyt danych</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Kopia zapasowa i eksport CSV</li>
+      </ul>
+      <a href="https://github.com/ditalik54/kitty-finance-diary/blob/main/src/test/scenarios.test.ts">Zobacz kod testu</a>
+    </div>
+    <div class="run">
+      <h3>WorkTime <span>285 sprawdzeń</span></h3>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>133 testy jednostkowe i interfejsu</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>102 sprawdzenia bazy: wyliczenia, limity, RLS</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>19 testów przez prawdziwe API Supabase</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>31 kroków end-to-end, od 375 do 1440 px</li>
+      </ul>
+      <a href="https://github.com/ditalik54/worktime-salary-tracker/blob/main/docs/TEST_RESULTS.md">Wyniki testów</a>
     </div>
   </div>
 </div></section>
@@ -300,14 +298,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <li><h3>Testuję jak użytkownik</h3><p>Zwykłe i nietypowe przypadki: błędne dane, wolny serwer, telefon, odświeżenie strony.</p></li>
     <li><h3>Poprawiam i publikuję</h3><p>Naprawiam to, co znalazły testy, i wrzucam aplikację online.</p></li>
   </ol>
-  <p class="stack">Na co dzień pracuję z <b>React</b>, <b>TypeScript</b> i <b>JavaScript</b>, <b>Tailwind CSS</b>, <b>Node.js</b>, <b>Playwright</b> do testów oraz <b>GitHub</b> i <b>GitHub Pages</b> do publikacji. Kod piszę razem z <b>Claude</b>.</p>
+  <p class="stack">Na co dzień pracuję z <b>React</b> i <b>TypeScript</b>, <b>Tailwind CSS</b>, <b>Three.js</b>, <b>Supabase</b> i <b>PostgreSQL</b>, <b>Capacitor</b> do aplikacji na Androida, <b>Vitest</b> i <b>Playwright</b> do testów oraz <b>GitHub Pages</b> do publikacji. Kod piszę razem z <b>Claude</b>.</p>
 </div></section>
 </main>
 
 <section class="contact" id="kontakt"><div class="wrap contact-grid">
   <h2>Masz pomysł na aplikację? Zbudujmy ją.</h2>
   <div>
-    <p>Najszybciej znajdziesz mnie na GitHubie. Jest tam cały kod moich projektów.</p>
+    <p>Najszybciej znajdziesz mnie na GitHubie. Jest tam kod moich projektów.</p>
     <a class="btn" href="https://github.com/ditalik54">github.com/ditalik54</a>
   </div>
 </div></section>
@@ -315,20 +313,22 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <script>
 {
-  const APPS = { nexora: 'nexora/', stayscout: 'stayscout/', budzet: 'budzet/', pet: 'pet-world/' }, URLS = { pet: 'pet-world' };
+  const APPS = { pet: 'pet-world/', kitty: 'kitty/', worktime: 'worktime/' }, URLS = { pet: 'pet-world' };
+  const HINTS = { pet: 'To nie zrzut ekranu. Gra działa w tym oknie, możesz w nią grać.', kitty: 'To nie zrzut ekranu. Kitty działa w tym oknie, a dane zostają tylko w Twojej przeglądarce.', worktime: 'Wersja webowa wymaga konta. Wersję na Androida pobierzesz niżej, w opisie projektu.' };
+  const hint = document.getElementById('hint');
   const screen = document.getElementById('screen'), url = document.getElementById('url'), open = document.getElementById('open'), live = document.getElementById('live');
   const tabs = [...document.querySelectorAll('.switch [role=tab]')];
   const frames = {};
   // Render each app at its real width, then scale it to fit the window (desktop or phone width).
   const fit = f => { const w = innerWidth <= 640 ? 390 : 1280, s = screen.clientWidth / w; f.style.width = w + 'px'; f.style.height = (screen.clientHeight / s) + 'px'; f.style.transform = `scale(${s})`; };
   const show = key => {
-    if (!frames[key]) { const f = document.createElement('iframe'); f.src = APPS[key]; f.title = `${key === 'pet' ? 'Gra PET WORLD' : 'Aplikacja ' + key} na żywo`; f.allow = 'autoplay; fullscreen'; screen.append(f); frames[key] = f; fit(f);
+    if (!frames[key]) { const f = document.createElement('iframe'); f.src = APPS[key]; f.title = `${key === 'pet' ? 'Gra PET WORLD' : key === 'kitty' ? 'Kitty' : 'WorkTime'} na żywo`; f.allow = 'autoplay; fullscreen'; screen.append(f); frames[key] = f; fit(f);
       // Apps that focus themselves on load (the game) must not scroll this page.
       const y = scrollY, keep = () => { if (Math.abs(scrollY - y) > 2) scrollTo({ top: y, behavior: 'instant' }); };
       f.addEventListener('load', () => { keep(); setTimeout(keep, 300); setTimeout(keep, 1200); }, { once: true }); }
     Object.entries(frames).forEach(([k, f]) => { f.classList.toggle('on', k === key); f.tabIndex = k === key ? 0 : -1; });
     tabs.forEach(t => { const on = t.dataset.app === key; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; if (on) live.setAttribute('aria-labelledby', t.id); });
-    url.textContent = URLS[key] || key; open.href = APPS[key];
+    url.textContent = URLS[key] || key; open.href = APPS[key]; hint.textContent = HINTS[key];
   };
   tabs.forEach((t, i) => {
     t.addEventListener('click', () => show(t.dataset.app));
@@ -338,7 +338,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     });
   });
   new ResizeObserver(() => Object.values(frames).forEach(fit)).observe(screen);
-  show('nexora');
+  show('pet');
   const nav = document.getElementById('nav');
   addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 8), { passive: true });
 }
