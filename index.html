@@ -80,20 +80,23 @@ a{color:inherit}
 .section-head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,64px);margin-bottom:clamp(36px,5vw,64px)}
 .section-head h2{font-size:clamp(32px,4vw,52px);line-height:1.02;letter-spacing:-.03em;font-variation-settings:"opsz" 96,"wdth" 85}
 .section-head p{font-size:18px;color:var(--muted);max-width:52ch;align-self:end}
-.project{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,64px);padding:clamp(36px,5vw,56px) 0;border-top:1px solid var(--line);align-items:start}
+.project{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:"intro facts" "media media";gap:clamp(24px,3vw,40px) clamp(28px,4vw,64px);padding:clamp(36px,5vw,56px) 0;border-top:1px solid var(--line);align-items:start}
+.project .intro{grid-area:intro}
+.project .facts{grid-area:facts}
+.project .media{grid-area:media}
 .project h3{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.03em;line-height:1;font-variation-settings:"opsz" 96,"wdth" 85}
 .project .tag{margin:10px 0 18px;color:var(--muted);font-size:15.5px}
 .project .desc{font-size:18px;max-width:46ch;margin-bottom:24px}
-.facts{margin:0 0 28px;display:grid;gap:18px}
-.facts div{display:grid;grid-template-columns:118px 1fr;gap:14px}
-.facts dt{font-size:14.5px;font-weight:600;color:var(--muted);padding-top:2px}
+.facts{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 32px;padding-top:6px}
+.facts div{display:grid;gap:4px;align-content:start;padding-top:12px;border-top:1px solid var(--line)}
+.facts dt{font-size:14.5px;font-weight:600;color:var(--muted)}
 .facts dd{margin:0;font-size:16px}
 .facts dd.ok{color:var(--pass);font-weight:600}
+.media-stack{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:20px;align-items:start}
 .shot{display:block;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#fff;box-shadow:0 24px 60px -32px #1b2140}
 .shot img{display:block;width:100%;height:auto}
 
 /* apk card */
-.media-stack{display:grid;gap:16px;align-content:start}
 .apk{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:clamp(22px,3vw,36px);display:grid;gap:20px;align-content:start}
 .apk-head{display:flex;align-items:center;gap:16px}
 .apk-head svg{flex:none;width:52px;height:52px;padding:12px;border-radius:12px;background:var(--tint);color:var(--cobalt)}
@@ -146,13 +149,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   .hero h1{max-width:16ch}
   .runs{grid-template-columns:minmax(0,1fr)}
   .steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:32px}
-  .project .media{order:-1}
+  .project{grid-template-areas:"intro" "media" "facts"}
+  .media-stack{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:640px){
   .nav ul li:nth-child(2){display:none}
   .screen{aspect-ratio:390/600}
   .steps{grid-template-columns:minmax(0,1fr)}
-  .facts div{grid-template-columns:minmax(0,1fr);gap:2px}
+  .facts{grid-template-columns:minmax(0,1fr)}
   .bar .url span{display:none}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
@@ -192,49 +196,49 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   </div>
 
   <article class="project">
-    <div>
+    <div class="intro">
       <h3>Kitty</h3>
       <p class="tag">React 19, TypeScript, Tailwind CSS, IndexedDB</p>
       <p class="desc">Osobisty dziennik finansowy: portfele w PLN, USD i EUR, dochody i wydatki, wymiana walut po kursie NBP, długi i pełna historia transakcji.</p>
-      <dl class="facts">
+      <div class="actions"><a class="btn pri" href="kitty/">Otwórz Kitty</a><a class="btn" href="https://github.com/ditalik54/kitty-finance-diary">Kod</a></div>
+    </div>
+    <dl class="facts">
         <div><dt>Wyzwanie</dt><dd>Skanowanie paragonów działa w całości w przeglądarce: rozpoznawanie tekstu (Tesseract, polski i angielski) bez serwera i bez wysyłania zdjęć.</dd></div>
         <div><dt>Pieniądze</dt><dd>Dokładna arytmetyka dziesiętna zamiast liczb zmiennoprzecinkowych. Saldo jest zawsze liczone z zapisanych wpisów.</dd></div>
         <div><dt>Dane</dt><dd>Zostają na urządzeniu (IndexedDB z zapasowym localStorage), z kopią zapasową i eksportem CSV. Instaluje się jak aplikacja.</dd></div>
         <div><dt>Testy</dt><dd class="ok">Scenariusze w Vitest: zapis, salda i odczyt danych</dd></div>
       </dl>
-      <div class="actions"><a class="btn pri" href="kitty/">Otwórz Kitty</a><a class="btn" href="https://github.com/ditalik54/kitty-finance-diary">Kod</a></div>
-    </div>
     <a class="shot media" href="kitty/" aria-label="Otwórz Kitty"><img src="assets/kitty-preview.jpg" width="1556" height="652" alt="Kitty: saldo w złotych, portfele PLN, USD i EUR, szybkie akcje i ostatnie wpisy z przykładowymi danymi" loading="lazy"></a>
   </article>
 
   <article class="project">
-    <div>
+    <div class="intro">
       <h3>PET WORLD</h3>
       <p class="tag">Three.js, TypeScript, Vite</p>
       <p class="desc">Grywalna gra 3D w stylu low poly. Zwiedzasz latające wyspy, zbierasz monety, wykluwasz zwierzaki z jajek, opiekujesz się nimi i wykonujesz zadania, a kolejne poziomy otwierają portal na nowe wyspy.</p>
-      <dl class="facts">
+      <div class="actions"><a class="btn pri" href="pet-world/">Zagraj w PET WORLD</a><a class="btn" href="pet-world/case-study/">Case study</a></div>
+    </div>
+    <dl class="facts">
         <div><dt>Wyzwanie</dt><dd>Wszystkie modele 3D, dźwięki i interfejs powstały w kodzie, bez płatnych zasobów i bez serwera.</dd></div>
         <div><dt>Zakres</dt><dd>15 zwierzaków z 3 wysp, jajka z widoczną tabelą szans, 10 zadań, portale, zapis postępu i joystick na telefonie.</dd></div>
         <div><dt>Testy</dt><dd class="ok">Testy jednostkowe (Vitest) i end-to-end (Playwright) na wersji produkcyjnej</dd></div>
       </dl>
-      <div class="actions"><a class="btn pri" href="pet-world/">Zagraj w PET WORLD</a><a class="btn" href="pet-world/case-study/">Case study</a></div>
-    </div>
     <a class="shot media" href="pet-world/" aria-label="Zagraj w PET WORLD"><img src="assets/pet-world-preview.jpg" width="1440" height="900" alt="PET WORLD: bohater i szczeniak na placu wyspy Bloomhaven, z paskiem postępu, monetami i menu gry" loading="lazy"></a>
   </article>
 
   <article class="project">
-    <div>
+    <div class="intro">
       <h3>WorkTime</h3>
       <p class="tag">React, TypeScript, Supabase (PostgreSQL), Capacitor</p>
       <p class="desc">Ewidencja godzin na obiektach i wyliczanie wynagrodzenia za okres: brutto, podatek, netto. Śledzi też, co faktycznie wypłacono: zaliczki, płatności częściowe i końcowe.</p>
-      <dl class="facts">
+      <div class="actions"><a class="btn pri" href="https://github.com/ditalik54/worktime-salary-tracker/releases/download/v1.0.0/WorkTime.apk">Pobierz APK na Androida</a><a class="btn" href="worktime/">Wersja webowa</a><a class="btn" href="https://github.com/ditalik54/worktime-salary-tracker">Kod</a></div>
+    </div>
+    <dl class="facts">
         <div><dt>Wyzwanie</dt><dd>Silnik podatkowy dla Szwecji sprawdzony z 30 wierszami oficjalnych tabel Skatteverket na 2026 rok i przykładami z ich dokumentacji.</dd></div>
         <div><dt>Bezpieczeństwo</dt><dd>Dane w Supabase z Row Level Security: testy sprawdzają, że jeden użytkownik nie zobaczy danych drugiego.</dd></div>
         <div><dt>Android</dt><dd>Osobna wersja na telefon: baza danych na urządzeniu, działa bez internetu.</dd></div>
         <div><dt>Testy</dt><dd class="ok">133 testy jednostkowe i UI, 102 sprawdzenia bazy, 19 integracyjnych, 31 kroków end-to-end</dd></div>
       </dl>
-      <div class="actions"><a class="btn pri" href="https://github.com/ditalik54/worktime-salary-tracker/releases/download/v1.0.0/WorkTime.apk">Pobierz APK na Androida</a><a class="btn" href="worktime/">Wersja webowa</a><a class="btn" href="https://github.com/ditalik54/worktime-salary-tracker">Kod</a></div>
-    </div>
     <div class="media media-stack">
     <a class="shot" href="worktime/" aria-label="Otwórz WorkTime"><img src="assets/worktime-preview.jpg" width="1372" height="596" alt="WorkTime: panel bieżącego okresu z godzinami, brutto, podatkami, netto, najbliższą wypłatą i podziałem na obiekty, na przykładowych danych" loading="lazy"></a>
     <div class="apk">
