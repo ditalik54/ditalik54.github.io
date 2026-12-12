@@ -98,7 +98,7 @@ p{margin:0}a{color:inherit}img{max-width:100%}
 .hint{margin-top:12px;font-size:14.5px;color:var(--muted)}
 
 /* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:10px;font-weight:700;font-size:15.5px;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:#ffffff08;transition:border-color .2s,background .2s,transform .2s,box-shadow .2s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;white-space:nowrap;border-radius:10px;font-weight:700;font-size:15.5px;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:#ffffff08;transition:border-color .2s,background .2s,transform .2s,box-shadow .2s}
 .btn:hover{border-color:var(--c,var(--vio));transform:translateY(-2px)}
 .btn.pri{border:0;background:linear-gradient(135deg,var(--c,var(--vio)),color-mix(in srgb,var(--c,var(--vio)) 55%,var(--red)));color:#fff;box-shadow:0 10px 30px -10px var(--c,var(--vio))}
 .btn.pri:hover{box-shadow:0 14px 40px -8px var(--c,var(--vio))}
@@ -136,11 +136,13 @@ p{margin:0}a{color:inherit}img{max-width:100%}
 .media{display:grid;gap:18px}
 .shot{display:block;border-radius:14px;overflow:hidden;border:1px solid color-mix(in srgb,var(--c) 40%,var(--line));background:#fff;box-shadow:0 40px 80px -30px color-mix(in srgb,var(--c) 70%,#000);transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
 .shot:hover{transform:translateY(-6px);box-shadow:0 50px 100px -30px color-mix(in srgb,var(--c) 85%,#000)}
-.media.duo{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:start}
+
 .shot img{display:block;width:100%;height:auto}
 
 /* apk card */
-.apk{border:1px solid var(--line);border-radius:14px;background:#080b1ccc;padding:clamp(18px,2.4vw,26px);display:grid;gap:16px}
+.apk{border:1px solid var(--line);border-radius:14px;background:#080b1ccc;padding:clamp(18px,2.4vw,28px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr);gap:20px clamp(20px,3vw,40px);align-items:start}
+.apk-a,.apk-c{display:grid;gap:16px;align-content:start}
+.apk ol{padding-top:4px}
 .apk-head{display:flex;align-items:center;gap:14px}
 .apk-head svg{flex:none;width:46px;height:46px;padding:11px;border-radius:12px;background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--c)}
 .apk-head b{display:block;font:700 18px var(--head)}
@@ -148,7 +150,7 @@ p{margin:0}a{color:inherit}img{max-width:100%}
 .apk ol{margin:0;padding-left:20px;display:grid;gap:6px;font-size:15.5px;color:var(--muted)}
 .apk .btn{justify-self:start}
 .apk .sum{font-size:13px;color:var(--muted)}
-.apk .sum span{display:block;word-break:break-all;font-family:var(--mono);color:var(--ink);margin-top:2px}
+.apk .sum span:last-child{display:block;word-break:break-all;font-family:var(--mono);color:var(--ink);margin-top:2px}
 .apk .rel{font:600 13.5px var(--mono);color:var(--c);text-decoration:none}
 .apk .rel:hover{text-decoration:underline}
 
@@ -195,7 +197,8 @@ footer a:hover{color:var(--ink)}
 @media(max-width:1000px){
   .hero-grid,.head,.project{grid-template-columns:minmax(0,1fr)}
   .project{grid-template-areas:"info" "facts" "media"}
-  .media.duo{grid-template-columns:minmax(0,1fr)}
+  .apk{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .apk-c{grid-column:1/-1}
   .live{position:static}
   .runs{grid-template-columns:minmax(0,1fr)}
   .steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:32px}
@@ -210,7 +213,7 @@ footer a:hover{color:var(--ink)}
   .project{border-radius:16px;padding:20px}
   .media{margin-inline:-20px}
   .shot{border-radius:0;border-inline:0}
-  .apk{margin-inline:20px}
+  .apk{margin-inline:20px;grid-template-columns:minmax(0,1fr)}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}.cursor{display:none}}
 </style>
@@ -304,18 +307,18 @@ footer a:hover{color:var(--ink)}
         <div><dt>Android</dt><dd data-i="android">Osobna wersja na telefon: baza danych na urządzeniu, działa bez internetu.</dd></div>
         <div><dt data-i="dt_tests">Testy</dt><dd data-i="t_wt" class="ok">133 testy jednostkowe i UI, 102 sprawdzenia bazy, 19 integracyjnych, 31 kroków end-to-end</dd></div>
       </dl>
-    <div class="media duo">
+    <div class="media">
       <a class="shot" href="worktime/" aria-label="Otwórz WorkTime"><img src="assets/worktime-preview.jpg" width="1372" height="596" alt="WorkTime: panel bieżącego okresu z godzinami, brutto, podatkami, netto, najbliższą wypłatą i podziałem na obiekty, na przykładowych danych" loading="lazy"></a>
       <div class="apk">
-        <div class="apk-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg><div><b>WorkTime.apk</b><span data-i="apk_meta">Android · wersja 1.0.0 · 20,7 MB</span></div></div>
+        <div class="apk-a"><div class="apk-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg><div><b>WorkTime.apk</b><span data-i="apk_meta">Android · wersja 1.0.0 · 20,7 MB</span></div></div>
+        <a data-i="apk_get" class="btn pri" href="https://github.com/ditalik54/worktime-salary-tracker/releases/download/v1.0.0/WorkTime.apk">Pobierz WorkTime.apk</a></div>
         <ol>
           <li data-i="apk1">Pobierz plik na telefonie.</li>
           <li data-i="apk2">Otwórz go i zezwól na instalację z tego źródła.</li>
           <li data-i="apk3">Gotowe: aplikacja działa bez internetu, a dane zostają na telefonie.</li>
         </ol>
-        <a data-i="apk_get" class="btn pri" href="https://github.com/ditalik54/worktime-salary-tracker/releases/download/v1.0.0/WorkTime.apk">Pobierz WorkTime.apk</a>
-        <p class="sum"><span data-i="sum" style="display:inline;font:inherit;color:inherit;margin:0">Plik jest podpisany. Suma SHA-256 do sprawdzenia:</span> <span>310cd4da47e726eeb3560304adc9e64b9eaae66377e87608596e78a7d74ed3ad</span></p>
-        <a data-i="rel" class="rel" href="https://github.com/ditalik54/worktime-salary-tracker/releases/tag/v1.0.0">Strona wydania na GitHubie →</a>
+        <div class="apk-c"><p class="sum"><span data-i="sum" style="display:inline;font:inherit;color:inherit;margin:0">Plik jest podpisany. Suma SHA-256 do sprawdzenia:</span> <span>310cd4da47e726eeb3560304adc9e64b9eaae66377e87608596e78a7d74ed3ad</span></p>
+        <a data-i="rel" class="rel" href="https://github.com/ditalik54/worktime-salary-tracker/releases/tag/v1.0.0">Strona wydania na GitHubie →</a></div>
       </div>
     </div>
   </article>
