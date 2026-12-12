@@ -10,12 +10,26 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap" rel="stylesheet">
 <style>
-/* Idea: the portfolio is a switchboard of working apps. The project names are the controls;
-   the live app answers on the right. Everything else stays quiet and factual.
-   Paper #EEF0F4 · surface #FFF · ink #151922 · muted #586072 · line #D5D9E2
-   cobalt #2A39D1 (actions, selection) · pass #13804F (only for test results)
-   One family: Bricolage Grotesque, optical size + width axes do the work. */
-:root{--paper:#EEF0F4;--surface:#fff;--ink:#151922;--muted:#586072;--line:#D5D9E2;--cobalt:#2A39D1;--cobalt-d:#1E2AA3;--tint:#E3E6F8;--pass:#13804F;--pass-bg:#E2F2EA}
+/* Idea: three apps, three colour worlds. The page takes on the colours of the project you pick
+   in the switcher or scroll to: blush for Kitty, meadow for PET WORLD, night for WorkTime.
+   The switch is the one moving part; registered custom properties make it a smooth blend.
+   One family: Bricolage Grotesque; its width axis animates on the selected project name. */
+@property --paper{syntax:"<color>";inherits:true;initial-value:#EEF0F4}
+@property --surface{syntax:"<color>";inherits:true;initial-value:#fff}
+@property --ink{syntax:"<color>";inherits:true;initial-value:#151922}
+@property --muted{syntax:"<color>";inherits:true;initial-value:#586072}
+@property --line{syntax:"<color>";inherits:true;initial-value:#D5D9E2}
+@property --cobalt{syntax:"<color>";inherits:true;initial-value:#2A39D1}
+@property --tint{syntax:"<color>";inherits:true;initial-value:#E3E6F8}
+@property --pass{syntax:"<color>";inherits:true;initial-value:#13804F}
+@property --pass-bg{syntax:"<color>";inherits:true;initial-value:#E2F2EA}
+@property --bar{syntax:"<color>";inherits:true;initial-value:#F7F8FA}
+@property --on-accent{syntax:"<color>";inherits:true;initial-value:#fff}
+body{--paper:#EEF0F4;--surface:#fff;--ink:#151922;--muted:#586072;--line:#D5D9E2;--cobalt:#2A39D1;--tint:#E3E6F8;--pass:#13804F;--pass-bg:#E2F2EA;--bar:#F7F8FA;--on-accent:#fff;
+  transition:--paper .7s ease,--surface .7s ease,--ink .7s ease,--muted .7s ease,--line .7s ease,--cobalt .7s ease,--tint .7s ease,--pass .7s ease,--pass-bg .7s ease,--bar .7s ease,--on-accent .7s ease}
+body[data-theme=kitty]{--paper:#F8E7EC;--surface:#FFF8FA;--ink:#3B1B28;--muted:#7A5363;--line:#EBC9D4;--cobalt:#B23A64;--tint:#F5D6E0;--pass:#2F7D55;--pass-bg:#E3F1E8;--bar:#FDF1F5;--on-accent:#fff}
+body[data-theme=pet]{--paper:#DDEDCB;--surface:#F6FBEF;--ink:#1D2F16;--muted:#4E6643;--line:#BFD7A6;--cobalt:#2F7A2A;--tint:#CFE6B6;--pass:#2F7A2A;--pass-bg:#CFE6B6;--bar:#EEF6E4;--on-accent:#fff}
+body[data-theme=worktime]{--paper:#111915;--surface:#18221D;--ink:#E6EFE9;--muted:#93A89D;--line:#2A3832;--cobalt:#3FB57A;--tint:#1F3329;--pass:#4CC98A;--pass-bg:#1C3528;--bar:#152019;--on-accent:#08120D}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 "Bricolage Grotesque",system-ui,sans-serif;font-variation-settings:"opsz" 14;font-optical-sizing:auto}
@@ -47,17 +61,19 @@ a{color:inherit}
 .switch li{border-bottom:1px solid var(--line)}
 .switch button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:2px 16px;width:100%;padding:11px 0 11px 18px;position:relative}
 .switch button::before{content:"";position:absolute;left:0;top:13px;bottom:13px;width:3px;border-radius:2px;background:transparent;transition:background .2s}
-.switch .name{font-size:clamp(26px,2.6vw,34px);font-weight:750;letter-spacing:-.03em;line-height:1.05;font-variation-settings:"opsz" 96,"wdth" 80;color:#9AA1B2;transition:color .2s}
+.switch .name{display:flex;align-items:center;gap:12px;font-size:clamp(28px,2.9vw,40px);font-weight:750;letter-spacing:-.03em;line-height:1.05;font-variation-settings:"opsz" 96,"wdth" 75;color:color-mix(in srgb,var(--muted) 60%,var(--paper));transition:color .3s,font-variation-settings .5s cubic-bezier(.2,.7,.2,1)}
 .switch .what{grid-column:1;font-size:15px;color:var(--muted)}
 .switch .tests{grid-column:2;grid-row:1/3;align-self:center;font-size:14px;font-weight:600;color:var(--pass);background:var(--pass-bg);border-radius:999px;padding:4px 11px;white-space:nowrap}
 .switch button:hover .name{color:var(--ink)}
-.switch button[aria-selected=true] .name{color:var(--ink)}
+.switch button[aria-selected=true] .name{color:var(--ink);font-variation-settings:"opsz" 96,"wdth" 100}
+.switch .dot{flex:none;width:14px;height:14px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 25%,transparent);transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.switch button[aria-selected=true] .dot{transform:scale(1.35)}
 .switch button[aria-selected=true]::before{background:var(--cobalt)}
 .switch button:focus-visible{outline-offset:-3px}
 
 .live{position:sticky;top:84px}
-.window{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 1px 0 #fff inset,0 24px 60px -28px #1b2140}
-.bar{display:flex;align-items:center;gap:12px;height:44px;padding:0 10px 0 14px;border-bottom:1px solid var(--line);background:#F7F8FA}
+.window{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 0 0 4px color-mix(in srgb,var(--cobalt) 18%,transparent),0 30px 70px -30px color-mix(in srgb,var(--cobalt) 55%,#000)}
+.bar{display:flex;align-items:center;gap:12px;height:44px;padding:0 10px 0 14px;border-bottom:1px solid var(--line);background:var(--bar)}
 .bar .url{flex:1;font-size:14px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bar .url b{color:var(--ink);font-weight:600}
 .bar a{flex:none;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:7px;font-size:14px;font-weight:600;text-decoration:none;color:var(--cobalt)}
@@ -70,9 +86,9 @@ a{color:inherit}
 
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:9px;font-weight:600;font-size:16px;text-decoration:none;border:1.5px solid var(--ink);color:var(--ink);background:transparent;transition:background .15s,color .15s}
-.btn:hover{background:var(--ink);color:#fff}
-.btn.pri{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
-.btn.pri:hover{background:var(--cobalt-d);border-color:var(--cobalt-d)}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn.pri{background:var(--cobalt);border-color:var(--cobalt);color:var(--on-accent)}
+.btn.pri:hover{background:color-mix(in srgb,var(--cobalt) 82%,#000);border-color:color-mix(in srgb,var(--cobalt) 82%,#000)}
 .actions{display:flex;flex-wrap:wrap;gap:10px}
 
 /* projects */
@@ -133,13 +149,13 @@ a{color:inherit}
 .stack b{color:var(--ink);font-weight:600}
 
 /* contact */
-.contact{background:var(--cobalt);color:#fff;padding:clamp(64px,9vw,128px) 0}
+.contact{background:var(--cobalt);color:var(--on-accent);padding:clamp(64px,9vw,128px) 0}
 .contact-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,4vw,64px);align-items:end}
 .contact h2{font-size:clamp(38px,5.6vw,76px);line-height:.98;letter-spacing:-.04em;font-variation-settings:"opsz" 96,"wdth" 80}
-.contact p{font-size:18px;color:#D9DDFB;margin-bottom:24px;max-width:40ch}
-.contact .btn{background:#fff;border-color:#fff;color:var(--cobalt)}
-.contact .btn:hover{background:var(--ink);border-color:var(--ink);color:#fff}
-.contact :focus-visible{outline-color:#fff}
+.contact p{font-size:18px;color:color-mix(in srgb,var(--on-accent) 80%,var(--cobalt));margin-bottom:24px;max-width:40ch}
+.contact .btn{background:var(--on-accent);border-color:var(--on-accent);color:var(--cobalt)}
+.contact .btn:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.contact :focus-visible{outline-color:var(--on-accent)}
 footer{padding:22px 0;font-size:14.5px;color:var(--muted)}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
@@ -164,19 +180,19 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </head>
 <body>
 <nav class="nav" id="nav"><div class="wrap">
-  <a class="brand" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#2A39D1"/><path d="M9 16.5l4.5 4.5L23 11" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>ditalik54</a>
+  <a class="brand" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="var(--cobalt)"/><path d="M9 16.5l4.5 4.5L23 11" fill="none" stroke="var(--on-accent)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>ditalik54</a>
   <ul><li><a href="#projekty">Projekty</a></li><li><a href="#testy">Testy</a></li><li><a href="#kontakt">Kontakt</a></li></ul>
 </div></nav>
 
-<header class="hero" id="top"><div class="wrap hero-grid">
+<header class="hero" id="top" data-theme-zone="hero"><div class="wrap hero-grid">
   <div>
     <span class="status"><i></i>Szukam pracy jako programista, także zdalnie</span>
     <h1>Buduję aplikacje z&nbsp;AI. I&nbsp;sprawdzam, czy działają.</h1>
     <p class="lead">Dziennik finansowy, gra 3D w przeglądarce i aplikacja do czasu pracy z wersją na Androida. Każdy projekt otworzysz tutaj i każdy przetestowałem automatycznie.</p>
     <ul class="switch" role="tablist" aria-label="Wybierz projekt do podglądu">
-      <li><button role="tab" id="t-kitty" aria-selected="true" aria-controls="live" data-app="kitty"><span class="name">Kitty</span><span class="what">Dziennik finansowy ze skanerem paragonów</span><span class="tests">Vitest</span></button></li>
-      <li><button role="tab" id="t-pet" aria-selected="false" aria-controls="live" data-app="pet" tabindex="-1"><span class="name">PET WORLD</span><span class="what">Gra 3D o zwierzakach w przeglądarce</span><span class="tests">Vitest + E2E</span></button></li>
-      <li><button role="tab" id="t-worktime" aria-selected="false" aria-controls="live" data-app="worktime" tabindex="-1"><span class="name">WorkTime</span><span class="what">Czas pracy i wynagrodzenie, także na Androida</span><span class="tests">285 sprawdzeń</span></button></li>
+      <li><button role="tab" id="t-kitty" aria-selected="true" aria-controls="live" data-app="kitty"><span class="name"><span class="dot" style="--c:#C24C74" aria-hidden="true"></span>Kitty</span><span class="what">Dziennik finansowy ze skanerem paragonów</span><span class="tests">Vitest</span></button></li>
+      <li><button role="tab" id="t-pet" aria-selected="false" aria-controls="live" data-app="pet" tabindex="-1"><span class="name"><span class="dot" style="--c:#4E9A3A" aria-hidden="true"></span>PET WORLD</span><span class="what">Gra 3D o zwierzakach w przeglądarce</span><span class="tests">Vitest + E2E</span></button></li>
+      <li><button role="tab" id="t-worktime" aria-selected="false" aria-controls="live" data-app="worktime" tabindex="-1"><span class="name"><span class="dot" style="--c:#1E7A4E" aria-hidden="true"></span>WorkTime</span><span class="what">Czas pracy i wynagrodzenie, także na Androida</span><span class="tests">285 sprawdzeń</span></button></li>
     </ul>
   </div>
   <div class="live" id="live" role="tabpanel" aria-labelledby="t-kitty">
@@ -190,12 +206,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <main>
 <section class="section" id="projekty"><div class="wrap">
-  <div class="section-head">
+  <div class="section-head" data-theme-zone="neutral">
     <h2>Co zbudowałem</h2>
     <p>Przy każdym projekcie piszę, co było najtrudniejsze i jak to rozwiązałem. Kitty i WorkTime mają interfejs po ukraińsku, bo zbudowałem je najpierw dla siebie.</p>
   </div>
 
-  <article class="project">
+  <article class="project" data-theme-zone="kitty">
     <div class="intro">
       <h3>Kitty</h3>
       <p class="tag">React 19, TypeScript, Tailwind CSS, IndexedDB</p>
@@ -211,7 +227,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <a class="shot media" href="kitty/" aria-label="Otwórz Kitty"><img src="assets/kitty-preview.jpg" width="1556" height="652" alt="Kitty: saldo w złotych, portfele PLN, USD i EUR, szybkie akcje i ostatnie wpisy z przykładowymi danymi" loading="lazy"></a>
   </article>
 
-  <article class="project">
+  <article class="project" data-theme-zone="pet">
     <div class="intro">
       <h3>PET WORLD</h3>
       <p class="tag">Three.js, TypeScript, Vite</p>
@@ -226,7 +242,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <a class="shot media" href="pet-world/" aria-label="Zagraj w PET WORLD"><img src="assets/pet-world-preview.jpg" width="1440" height="900" alt="PET WORLD: bohater i szczeniak na placu wyspy Bloomhaven, z paskiem postępu, monetami i menu gry" loading="lazy"></a>
   </article>
 
-  <article class="project">
+  <article class="project" data-theme-zone="worktime">
     <div class="intro">
       <h3>WorkTime</h3>
       <p class="tag">React, TypeScript, Supabase (PostgreSQL), Capacitor</p>
@@ -256,7 +272,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   </article>
 </div></section>
 
-<section class="section proof" id="testy"><div class="wrap">
+<section class="section proof" id="testy" data-theme-zone="neutral"><div class="wrap">
   <div class="section-head">
     <h2>Jak sprawdzam, że działa</h2>
     <p>AI pomaga mi pisać kod, ale to ja odpowiadam za to, czy działa. Kroki użytkownika zapisuję jako automatyczne testy i uruchamiam je po każdej zmianie.</p>
@@ -295,7 +311,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   </div>
 </div></section>
 
-<section class="section" id="proces"><div class="wrap">
+<section class="section" id="proces" data-theme-zone="neutral"><div class="wrap">
   <div class="section-head">
     <h2>Jak pracuję</h2>
     <p>Od małego narzędzia po większą aplikację: zawsze kończę na czymś, co można otworzyć i używać.</p>
@@ -310,7 +326,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </div></section>
 </main>
 
-<section class="contact" id="kontakt"><div class="wrap contact-grid">
+<section class="contact" id="kontakt" data-theme-zone="neutral"><div class="wrap contact-grid">
   <h2>Masz pomysł na aplikację? Zbudujmy ją.</h2>
   <div>
     <p>Najszybciej znajdziesz mnie na GitHubie. Jest tam kod moich projektów.</p>
@@ -327,6 +343,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   const screen = document.getElementById('screen'), url = document.getElementById('url'), open = document.getElementById('open'), live = document.getElementById('live');
   const tabs = [...document.querySelectorAll('.switch [role=tab]')];
   const frames = {};
+  let current = 'kitty', zone = 'hero';
   let lastY = scrollY; // last scroll position the visitor chose (not caused by an iframe taking focus)
   addEventListener('scroll', () => { if (document.activeElement?.tagName !== 'IFRAME') lastY = scrollY; }, { passive: true });
   // Render each app at its real width, then scale it to fit the window (desktop or phone width).
@@ -339,6 +356,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     Object.entries(frames).forEach(([k, f]) => { f.classList.toggle('on', k === key); f.tabIndex = k === key ? 0 : -1; });
     tabs.forEach(t => { const on = t.dataset.app === key; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; if (on) live.setAttribute('aria-labelledby', t.id); });
     url.textContent = URLS[key] || key; open.href = APPS[key]; hint.textContent = HINTS[key];
+    current = key; if (zone === 'hero') document.body.dataset.theme = key;
   };
   tabs.forEach((t, i) => {
     t.addEventListener('click', () => show(t.dataset.app));
@@ -349,6 +367,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   });
   new ResizeObserver(() => Object.values(frames).forEach(fit)).observe(screen);
   show('kitty');
+  // The page takes the colours of whatever crosses the middle of the screen.
+  const zones = [...document.querySelectorAll('[data-theme-zone]')];
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    zone = e.target.dataset.themeZone;
+    document.body.dataset.theme = zone === 'hero' ? current : zone === 'neutral' ? '' : zone;
+  }), { rootMargin: '-50% 0px -50% 0px' });
+  zones.forEach(z => io.observe(z));
   const nav = document.getElementById('nav');
   addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 8), { passive: true });
 }
