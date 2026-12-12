@@ -104,30 +104,31 @@ p{margin:0}a{color:inherit}img{max-width:100%}
 @keyframes slide{to{transform:translateX(-50%)}}
 
 /* sections */
-.section{padding:clamp(64px,9vw,128px) 0}
+.section{padding:clamp(48px,6vw,88px) 0}
 .head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,60px);align-items:end;margin-bottom:clamp(40px,5vw,72px)}
 .kicker{font:500 14px var(--mono);color:var(--vio);display:block;margin-bottom:14px}
 .head h2{font-size:clamp(30px,3.8vw,50px);line-height:1.06}
 .head p{font-size:18px;color:var(--muted);max-width:56ch}
 
 /* projects */
-.project{--c:var(--vio);position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:center;padding:clamp(28px,3.4vw,48px);margin-bottom:clamp(28px,4vw,48px);border:1px solid var(--line);border-radius:22px;
+.project{--c:var(--vio);position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"info facts" "media media";gap:clamp(24px,3vw,40px) clamp(28px,4vw,56px);align-items:start;padding:clamp(28px,3.4vw,48px);margin-bottom:clamp(28px,4vw,48px);border:1px solid var(--line);border-radius:22px;
   background:radial-gradient(70% 90% at 100% 0%,color-mix(in srgb,var(--c) 16%,transparent),transparent 70%),linear-gradient(180deg,#0d1126e6,#080b1ce6);overflow:hidden}
 .project::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(420px circle at var(--px,50%) var(--py,50%),color-mix(in srgb,var(--c) 18%,transparent),transparent 60%);opacity:0;transition:opacity .4s}
 .project:hover::before{opacity:1}
-.project.flip .info{order:2}
+.project .info{grid-area:info}.project .facts{grid-area:facts}.project .media{grid-area:media}
 .project h3{font-size:clamp(34px,4vw,56px);line-height:1;color:var(--c);text-shadow:0 0 40px color-mix(in srgb,var(--c) 45%,transparent)}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 20px;padding:0;list-style:none}
 .tags li{font:500 12.5px var(--mono);color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:4px 10px}
 .desc{font-size:18px;margin-bottom:22px;max-width:48ch}
-.facts{margin:26px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 26px}
+.facts{margin:0;align-self:end;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 26px}
 .facts div{padding-left:14px;border-left:2px solid color-mix(in srgb,var(--c) 55%,var(--line))}
 .facts dt{font:600 12.5px var(--mono);color:var(--c);text-transform:none;margin-bottom:4px}
 .facts dd{margin:0;font-size:15px;color:var(--muted)}
 .facts dd.ok{color:var(--ink);font-weight:600}
-.media{perspective:1200px;display:grid;gap:18px}
-.shot{display:block;border-radius:14px;overflow:hidden;border:1px solid color-mix(in srgb,var(--c) 40%,var(--line));background:#fff;box-shadow:0 40px 80px -30px color-mix(in srgb,var(--c) 70%,#000);transform:rotateY(var(--ry,-6deg)) rotateX(var(--rx,3deg));transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s;transform-style:preserve-3d}
-.project.flip .shot{--ry:6deg}
+.media{display:grid;gap:18px}
+.shot{display:block;border-radius:14px;overflow:hidden;border:1px solid color-mix(in srgb,var(--c) 40%,var(--line));background:#fff;box-shadow:0 40px 80px -30px color-mix(in srgb,var(--c) 70%,#000);transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
+.shot:hover{transform:translateY(-6px);box-shadow:0 50px 100px -30px color-mix(in srgb,var(--c) 85%,#000)}
+.media.duo{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:start}
 .shot img{display:block;width:100%;height:auto}
 
 /* apk card */
@@ -185,12 +186,12 @@ footer a:hover{color:var(--ink)}
 
 @media(max-width:1000px){
   .hero-grid,.head,.project{grid-template-columns:minmax(0,1fr)}
-  .project.flip .info{order:0}
+  .project{grid-template-areas:"info" "facts" "media"}
+  .media.duo{grid-template-columns:minmax(0,1fr)}
   .live{position:static}
   .runs{grid-template-columns:minmax(0,1fr)}
   .steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:32px}
   .steps::before{display:none}
-  .shot,.project.flip .shot{--ry:0deg;--rx:0deg}
 }
 @media(max-width:640px){
   .nav ul li:nth-child(2){display:none}
@@ -198,7 +199,10 @@ footer a:hover{color:var(--ink)}
   .steps,.facts{grid-template-columns:minmax(0,1fr)}
   .bar .url span,.bar .dots{display:none}
   .cursor{display:none}
-  .project{border-radius:16px}
+  .project{border-radius:16px;padding:20px}
+  .media{margin-inline:-20px}
+  .shot{border-radius:0;border-inline:0}
+  .apk{margin-inline:20px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}.cursor{display:none}}
 </style>
@@ -253,13 +257,13 @@ footer a:hover{color:var(--ink)}
       <ul class="tags"><li>React 19</li><li>TypeScript</li><li>Tailwind CSS</li><li>IndexedDB</li></ul>
       <p class="desc">Osobisty dziennik finansowy: portfele w PLN, USD i EUR, dochody i wydatki, wymiana walut po kursie NBP, długi i pełna historia transakcji.</p>
       <div class="actions"><a class="btn pri" href="kitty/">Otwórz Kitty</a><a class="btn" href="https://github.com/ditalik54/kitty-finance-diary">Kod</a></div>
-      <dl class="facts">
+    </div>
+    <dl class="facts">
         <div><dt>Wyzwanie</dt><dd>Skanowanie paragonów działa w całości w przeglądarce: rozpoznawanie tekstu (Tesseract, polski i angielski) bez serwera i bez wysyłania zdjęć.</dd></div>
         <div><dt>Pieniądze</dt><dd>Dokładna arytmetyka dziesiętna zamiast liczb zmiennoprzecinkowych. Saldo jest zawsze liczone z zapisanych wpisów.</dd></div>
         <div><dt>Dane</dt><dd>Zostają na urządzeniu (IndexedDB z zapasowym localStorage), z kopią zapasową i eksportem CSV. Instaluje się jak aplikacja.</dd></div>
         <div><dt>Testy</dt><dd class="ok">Scenariusze w Vitest: zapis, salda i odczyt danych</dd></div>
       </dl>
-    </div>
     <div class="media"><a class="shot" href="kitty/" aria-label="Otwórz Kitty"><img src="assets/kitty-preview.jpg" width="1556" height="652" alt="Kitty: saldo w złotych, portfele PLN, USD i EUR, szybkie akcje i ostatnie wpisy z przykładowymi danymi" loading="lazy"></a></div>
   </article>
 
@@ -269,12 +273,12 @@ footer a:hover{color:var(--ink)}
       <ul class="tags"><li>Three.js</li><li>TypeScript</li><li>Vite</li></ul>
       <p class="desc">Grywalna gra 3D w stylu low poly. Zwiedzasz latające wyspy, zbierasz monety, wykluwasz zwierzaki z jajek, opiekujesz się nimi i wykonujesz zadania, a kolejne poziomy otwierają portal na nowe wyspy.</p>
       <div class="actions"><a class="btn pri" href="pet-world/">Zagraj w PET WORLD</a><a class="btn" href="pet-world/case-study/">Case study</a></div>
-      <dl class="facts">
+    </div>
+    <dl class="facts">
         <div><dt>Wyzwanie</dt><dd>Wszystkie modele 3D, dźwięki i interfejs powstały w kodzie, bez płatnych zasobów i bez serwera.</dd></div>
         <div><dt>Zakres</dt><dd>15 zwierzaków z 3 wysp, jajka z widoczną tabelą szans, 10 zadań, portale, zapis postępu i joystick na telefonie.</dd></div>
         <div><dt>Testy</dt><dd class="ok">Testy jednostkowe (Vitest) i end-to-end (Playwright) na wersji produkcyjnej</dd></div>
       </dl>
-    </div>
     <div class="media"><a class="shot" href="pet-world/" aria-label="Zagraj w PET WORLD"><img src="assets/pet-world-preview.jpg" width="1440" height="900" alt="PET WORLD: bohater i szczeniak na placu wyspy Bloomhaven, z paskiem postępu, monetami i menu gry" loading="lazy"></a></div>
   </article>
 
@@ -284,14 +288,14 @@ footer a:hover{color:var(--ink)}
       <ul class="tags"><li>React</li><li>TypeScript</li><li>Supabase (PostgreSQL)</li><li>Capacitor</li></ul>
       <p class="desc">Ewidencja godzin na obiektach i wyliczanie wynagrodzenia za okres: brutto, podatek, netto. Śledzi też, co faktycznie wypłacono: zaliczki, płatności częściowe i końcowe.</p>
       <div class="actions"><a class="btn pri" href="https://github.com/ditalik54/worktime-salary-tracker/releases/download/v1.0.0/WorkTime.apk">Pobierz APK na Androida</a><a class="btn" href="worktime/">Wersja webowa</a><a class="btn" href="https://github.com/ditalik54/worktime-salary-tracker">Kod</a></div>
-      <dl class="facts">
+    </div>
+    <dl class="facts">
         <div><dt>Wyzwanie</dt><dd>Silnik podatkowy dla Szwecji sprawdzony z 30 wierszami oficjalnych tabel Skatteverket na 2026 rok i przykładami z ich dokumentacji.</dd></div>
         <div><dt>Bezpieczeństwo</dt><dd>Dane w Supabase z Row Level Security: testy sprawdzają, że jeden użytkownik nie zobaczy danych drugiego.</dd></div>
         <div><dt>Android</dt><dd>Osobna wersja na telefon: baza danych na urządzeniu, działa bez internetu.</dd></div>
         <div><dt>Testy</dt><dd class="ok">133 testy jednostkowe i UI, 102 sprawdzenia bazy, 19 integracyjnych, 31 kroków end-to-end</dd></div>
       </dl>
-    </div>
-    <div class="media">
+    <div class="media duo">
       <a class="shot" href="worktime/" aria-label="Otwórz WorkTime"><img src="assets/worktime-preview.jpg" width="1372" height="596" alt="WorkTime: panel bieżącego okresu z godzinami, brutto, podatkami, netto, najbliższą wypłatą i podziałem na obiekty, na przykładowych danych" loading="lazy"></a>
       <div class="apk">
         <div class="apk-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg><div><b>WorkTime.apk</b><span>Android · wersja 1.0.0 · 20,7 MB</span></div></div>
@@ -422,18 +426,15 @@ footer a:hover{color:var(--ink)}
     const type = () => { n += 2; if (n >= plain.length) { term.innerHTML = full; return; } term.textContent = plain.slice(0, n) + '▌'; setTimeout(type, 22); };
     setTimeout(type, 500);
 
-    // ---------- cursor light + 3D tilt ----------
+    // ---------- cursor light + panel spotlight ----------
     const cur = document.getElementById('cursor');
     let mx = innerWidth / 2, my = innerHeight / 3;
     addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; cur.style.setProperty('--mx', mx + 'px'); cur.style.setProperty('--my', my + 'px'); }, { passive: true });
     document.querySelectorAll('.project').forEach(p => {
-      const shot = p.querySelector('.shot'), base = p.classList.contains('flip') ? 6 : -6;
       p.addEventListener('pointermove', e => {
-        const r = p.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-        p.style.setProperty('--px', x * 100 + '%'); p.style.setProperty('--py', y * 100 + '%');
-        if (innerWidth > 1000) { shot.style.setProperty('--ry', (base + (x - .5) * 14) + 'deg'); shot.style.setProperty('--rx', (-(y - .5) * 10) + 'deg'); }
+        const r = p.getBoundingClientRect();
+        p.style.setProperty('--px', (e.clientX - r.left) / r.width * 100 + '%'); p.style.setProperty('--py', (e.clientY - r.top) / r.height * 100 + '%');
       });
-      p.addEventListener('pointerleave', () => { shot.style.removeProperty('--ry'); shot.style.removeProperty('--rx'); });
     });
 
     // ---------- particle field ----------
