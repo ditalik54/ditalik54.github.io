@@ -5,89 +5,69 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ditalik54 — aplikacje, które naprawdę działają</title>
 <meta name="description" content="Buduję aplikacje z pomocą AI i sprawdzam automatycznymi testami, że naprawdę działają. Gra 3D PET WORLD, dziennik finansowy Kitty i WorkTime z aplikacją na Androida.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232A39D1'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23e4002b'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='square'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
 <style>
-/* Idea: three apps, three colour worlds. The page takes on the colours of the project you pick
-   in the switcher or scroll to: blush for Kitty, meadow for PET WORLD, night for WorkTime.
-   The switch is the one moving part; registered custom properties make it a smooth blend.
-   One family: Bricolage Grotesque; its width axis animates on the selected project name. */
-@property --paper{syntax:"<color>";inherits:true;initial-value:#EEF0F4}
-@property --surface{syntax:"<color>";inherits:true;initial-value:#fff}
-@property --ink{syntax:"<color>";inherits:true;initial-value:#151922}
-@property --muted{syntax:"<color>";inherits:true;initial-value:#586072}
-@property --line{syntax:"<color>";inherits:true;initial-value:#D5D9E2}
-@property --cobalt{syntax:"<color>";inherits:true;initial-value:#2A39D1}
-@property --tint{syntax:"<color>";inherits:true;initial-value:#E3E6F8}
-@property --pass{syntax:"<color>";inherits:true;initial-value:#13804F}
-@property --pass-bg{syntax:"<color>";inherits:true;initial-value:#E2F2EA}
-@property --bar{syntax:"<color>";inherits:true;initial-value:#F7F8FA}
-@property --on-accent{syntax:"<color>";inherits:true;initial-value:#fff}
-body{--paper:#EEF0F4;--surface:#fff;--ink:#151922;--muted:#586072;--line:#D5D9E2;--cobalt:#2A39D1;--tint:#E3E6F8;--pass:#13804F;--pass-bg:#E2F2EA;--bar:#F7F8FA;--on-accent:#fff;
-  transition:--paper .7s ease,--surface .7s ease,--ink .7s ease,--muted .7s ease,--line .7s ease,--cobalt .7s ease,--tint .7s ease,--pass .7s ease,--pass-bg .7s ease,--bar .7s ease,--on-accent .7s ease}
-body[data-theme=kitty]{--paper:#F8E7EC;--surface:#FFF8FA;--ink:#3B1B28;--muted:#7A5363;--line:#EBC9D4;--cobalt:#B23A64;--tint:#F5D6E0;--pass:#2F7D55;--pass-bg:#E3F1E8;--bar:#FDF1F5;--on-accent:#fff}
-body[data-theme=pet]{--paper:#DDEDCB;--surface:#F6FBEF;--ink:#1D2F16;--muted:#4E6643;--line:#BFD7A6;--cobalt:#2F7A2A;--tint:#CFE6B6;--pass:#2F7A2A;--pass-bg:#CFE6B6;--bar:#EEF6E4;--on-accent:#fff}
-body[data-theme=worktime]{--paper:#111915;--surface:#18221D;--ink:#E6EFE9;--muted:#93A89D;--line:#2A3832;--cobalt:#3FB57A;--tint:#1F3329;--pass:#4CC98A;--pass-bg:#1C3528;--bar:#152019;--on-accent:#08120D}
+/* Idea: a Swiss timetable for software. White paper, black type, one signal red.
+   Strict left edge, wide Archivo for names and figures, thick rules between sections.
+   Each project keeps a small colour swatch from its own app; everything else is black, grey and red. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--muted:light-dark(#5f5f5f,#a3a3a3);
+  --line:light-dark(#e3e3e3,#2a2a2a);--soft:light-dark(#f4f4f4,#171717);--red:light-dark(#e4002b,#ff4058);--on-red:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:100%}
-body{margin:0;background:transparent;color:var(--ink);font:400 17px/1.6 "Bricolage Grotesque",system-ui,sans-serif;font-variation-settings:"opsz" 14;font-optical-sizing:auto}
-h1,h2,h3{margin:0;font-weight:700;text-wrap:balance}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;font-weight:800;font-stretch:112%;text-wrap:balance;letter-spacing:-.02em}
 p{margin:0}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px;border-radius:4px}
-.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(18px,4vw,48px)}
-
-/* backdrop: the current project's own screen, large and faint, behind everything */
-.backdrop{position:fixed;inset:0;z-index:-1;background:var(--paper);overflow:hidden;pointer-events:none}
-.backdrop img{position:absolute;left:50%;top:50%;width:min(1500px,118vw);height:auto;opacity:0;
-  transform:translate(-50%,calc(-50% + var(--sy,0) * -0.06px)) rotate(-7deg) scale(1.02);
-  transition:opacity .9s ease;filter:saturate(.85);
-  -webkit-mask-image:radial-gradient(ellipse 60% 55% at 50% 50%,#000 30%,transparent 75%);mask-image:radial-gradient(ellipse 60% 55% at 50% 50%,#000 30%,transparent 75%)}
-body[data-theme=kitty] .backdrop img[data-k=kitty],body[data-theme=pet] .backdrop img[data-k=pet]{opacity:.17}
-body[data-theme=worktime] .backdrop img[data-k=worktime]{opacity:.2}
-main,header,footer,.contact{position:relative}
+img{max-width:100%}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw)}
+.grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,4vw,64px)}
+.sw{display:inline-block;flex:none;width:12px;height:12px;background:var(--c)}
 
 /* nav */
-.nav{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--paper) 97%,transparent);border-bottom:1px solid transparent;transition:border-color .2s}
+.nav{position:sticky;top:0;z-index:30;background:var(--bg);border-top:6px solid var(--ink);border-bottom:1px solid transparent;transition:border-color .2s}
 .nav.scrolled{border-bottom-color:var(--line)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
-.brand{font-weight:800;font-size:19px;text-decoration:none;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
-.brand svg{width:26px;height:26px}
-.nav ul{display:flex;gap:clamp(14px,2.4vw,30px);list-style:none;margin:0;padding:0}
-.nav ul a{text-decoration:none;color:var(--muted);font-size:15.5px;font-weight:500}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:62px}
+.brand{font-weight:800;font-stretch:118%;font-size:20px;text-decoration:none;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+.brand i{width:14px;height:14px;background:var(--red)}
+.nav ul{display:flex;gap:clamp(16px,2.6vw,32px);list-style:none;margin:0;padding:0}
+.nav ul a{text-decoration:none;font-size:15.5px;font-weight:600;padding:10px 0;color:var(--muted)}
 .nav ul a:hover{color:var(--ink)}
 
 /* hero */
-.hero{padding:clamp(24px,3.5vw,44px) 0 clamp(48px,7vw,96px)}
-.hero-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,64px);align-items:start}
-.status{display:inline-flex;align-items:center;gap:9px;font-size:15px;color:var(--muted);font-weight:500}
-.status i{width:9px;height:9px;border-radius:50%;background:var(--pass);box-shadow:0 0 0 4px var(--pass-bg)}
-.hero h1{font-size:clamp(38px,4.6vw,62px);line-height:1;letter-spacing:-.035em;font-variation-settings:"opsz" 96,"wdth" 85;margin:16px 0 18px;max-width:13ch}
-.lead{font-size:clamp(17px,1.5vw,19px);color:var(--muted);max-width:44ch}
+.hero{padding:clamp(28px,4vw,56px) 0 clamp(56px,7vw,96px)}
+.hero .grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start}
+.status{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600}
+.status i{width:10px;height:10px;background:var(--red);animation:blink 2.4s steps(2) infinite}
+@keyframes blink{50%{opacity:.25}}
+.hero h1{font-size:clamp(40px,4.5vw,62px);line-height:.98;letter-spacing:-.035em;margin:18px 0 20px}
+.lead{font-size:clamp(17px,1.4vw,19px);color:var(--muted);max-width:44ch}
 
-.switch{list-style:none;margin:clamp(24px,3vw,36px) 0 0;padding:0;border-top:1px solid var(--line)}
+.switch{list-style:none;margin:clamp(28px,3vw,40px) 0 0;padding:0;border-top:2px solid var(--ink)}
 .switch li{border-bottom:1px solid var(--line)}
-.switch button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:2px 16px;width:100%;padding:11px 0 11px 18px;position:relative}
-.switch button::before{content:"";position:absolute;left:0;top:13px;bottom:13px;width:3px;border-radius:2px;background:transparent;transition:background .2s}
-.switch .name{display:flex;align-items:center;gap:12px;font-size:clamp(28px,2.9vw,40px);font-weight:750;letter-spacing:-.03em;line-height:1.05;font-variation-settings:"opsz" 96,"wdth" 75;color:color-mix(in srgb,var(--muted) 60%,var(--paper));transition:color .3s,font-variation-settings .5s cubic-bezier(.2,.7,.2,1)}
+.switch button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 16px;width:100%;padding:14px 0;min-height:44px}
+.switch .name{display:flex;align-items:center;gap:12px;font-size:clamp(26px,2.6vw,36px);font-weight:800;font-stretch:115%;letter-spacing:-.03em;line-height:1.05;color:var(--muted);transition:color .2s,font-stretch .4s cubic-bezier(.2,.7,.2,1)}
+.switch .name .sw{width:14px;height:14px}
 .switch .what{grid-column:1;font-size:15px;color:var(--muted)}
-.switch .tests{grid-column:2;grid-row:1/3;align-self:center;font-size:14px;font-weight:600;color:var(--pass);background:var(--pass-bg);border-radius:999px;padding:4px 11px;white-space:nowrap}
+.switch .tests{grid-column:2;grid-row:1/3;font-size:13.5px;font-weight:700;border:1.5px solid var(--line);padding:3px 9px;white-space:nowrap;color:var(--muted);transition:border-color .2s,color .2s,background .2s}
 .switch button:hover .name{color:var(--ink)}
-.switch button[aria-selected=true] .name{color:var(--ink);font-variation-settings:"opsz" 96,"wdth" 100}
-.switch .dot{flex:none;width:14px;height:14px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 25%,transparent);transition:transform .4s cubic-bezier(.2,.7,.2,1)}
-.switch button[aria-selected=true] .dot{transform:scale(1.35)}
-.switch button[aria-selected=true]::before{background:var(--cobalt)}
+.switch button[aria-selected=true] .name{color:var(--ink);font-stretch:125%}
+.switch button[aria-selected=true] .tests{background:var(--red);border-color:var(--red);color:var(--on-red)}
 .switch button:focus-visible{outline-offset:-3px}
 
 .live{position:sticky;top:84px}
-.window{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 0 0 4px color-mix(in srgb,var(--cobalt) 18%,transparent),0 30px 70px -30px color-mix(in srgb,var(--cobalt) 55%,#000)}
-.bar{display:flex;align-items:center;gap:12px;height:44px;padding:0 10px 0 14px;border-bottom:1px solid var(--line);background:var(--bar)}
+.window{border:2px solid var(--ink);background:var(--bg)}
+.bar{display:flex;align-items:center;gap:12px;height:44px;padding:0 6px 0 14px;border-bottom:2px solid var(--ink)}
 .bar .url{flex:1;font-size:14px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bar .url b{color:var(--ink);font-weight:600}
-.bar a{flex:none;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:7px;font-size:14px;font-weight:600;text-decoration:none;color:var(--cobalt)}
-.bar a:hover{background:var(--tint)}
+.bar .url b{color:var(--ink);font-weight:700}
+.bar a{flex:none;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px;font-size:14px;font-weight:700;text-decoration:none}
+.bar a:hover{background:var(--ink);color:var(--bg)}
 .bar a svg{width:15px;height:15px}
 .screen{position:relative;aspect-ratio:16/11.5;background:#fff;overflow:hidden}
 .screen iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:#fff;opacity:0;visibility:hidden;transition:opacity .25s}
@@ -95,124 +75,119 @@ main,header,footer,.contact{position:relative}
 .hint{margin-top:12px;font-size:14.5px;color:var(--muted)}
 
 /* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:9px;font-weight:600;font-size:16px;text-decoration:none;border:1.5px solid var(--ink);color:var(--ink);background:transparent;transition:background .15s,color .15s}
-.btn:hover{background:var(--ink);color:var(--paper)}
-.btn.pri{background:var(--cobalt);border-color:var(--cobalt);color:var(--on-accent)}
-.btn.pri:hover{background:color-mix(in srgb,var(--cobalt) 82%,#000);border-color:color-mix(in srgb,var(--cobalt) 82%,#000)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;font-weight:700;font-size:16px;text-decoration:none;border:2px solid var(--ink);color:var(--ink);background:transparent;transition:background .15s,color .15s,border-color .15s}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn.pri{background:var(--red);border-color:var(--red);color:var(--on-red)}
+.btn.pri:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .actions{display:flex;flex-wrap:wrap;gap:10px}
 
-/* projects */
+/* sections */
 .section{padding:clamp(56px,8vw,112px) 0}
-.section-head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,64px);margin-bottom:clamp(36px,5vw,64px)}
-.section-head h2{font-size:clamp(32px,4vw,52px);line-height:1.02;letter-spacing:-.03em;font-variation-settings:"opsz" 96,"wdth" 85}
-.section-head p{font-size:18px;color:var(--muted);max-width:52ch;align-self:end}
-.project{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:"intro facts" "media media";gap:clamp(24px,3vw,40px) clamp(28px,4vw,64px);padding:clamp(36px,5vw,56px) 0;border-top:1px solid var(--line);align-items:start}
-.project .intro{grid-area:intro}
-.project .facts{grid-area:facts}
-.project .media{grid-area:media}
-.project h3{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.03em;line-height:1;font-variation-settings:"opsz" 96,"wdth" 85}
-.project .tag{margin:10px 0 18px;color:var(--muted);font-size:15.5px}
-.project .desc{font-size:18px;max-width:46ch;margin-bottom:24px}
-.facts{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 32px;padding-top:6px}
-.facts div{display:grid;gap:4px;align-content:start;padding-top:12px;border-top:1px solid var(--line)}
-.facts dt{font-size:14.5px;font-weight:600;color:var(--muted)}
-.facts dd{margin:0;font-size:16px}
-.facts dd.ok{color:var(--pass);font-weight:600}
-.media-stack{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:20px;align-items:start}
-.shot{display:block;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#fff;box-shadow:0 24px 60px -32px #1b2140}
-.shot img{display:block;width:100%;height:auto}
+.head{border-top:6px solid var(--ink);padding-top:clamp(18px,2vw,28px);margin-bottom:clamp(36px,5vw,64px)}
+.head h2{font-size:clamp(34px,4.2vw,52px);line-height:1.02;letter-spacing:-.03em}
+.head p{font-size:18px;color:var(--muted);max-width:56ch;padding-top:6px}
+
+/* projects */
+.project{padding:clamp(32px,4vw,52px) 0;border-top:1px solid var(--line)}
+.project .side{display:grid;gap:14px;align-content:start}
+.project h3{font-size:clamp(38px,4.2vw,58px);line-height:.95;letter-spacing:-.035em;font-stretch:108%}
+.project .tag{list-style:none;margin:0;padding:0;font-size:15px;color:var(--muted);display:grid;gap:2px}
+.project .tag li:first-child{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:700}
+.project .body{display:grid;gap:26px}
+.project .desc{font-size:clamp(18px,1.5vw,21px);line-height:1.5;max-width:52ch}
+.facts{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 32px}
+.facts div{display:grid;gap:4px;align-content:start;padding-top:12px;border-top:2px solid var(--ink)}
+.facts dt{font-size:14.5px;font-weight:700}
+.facts dd{margin:0;font-size:16px;color:var(--muted)}
+.facts dd.ok{color:var(--red);font-weight:600}
+.shot{display:block;border:1px solid var(--line);background:#fff;overflow:hidden}
+.shot img{display:block;width:100%;height:auto;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.shot:hover img{transform:scale(1.015)}
 
 /* apk card */
-.apk{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:clamp(22px,3vw,36px);display:grid;gap:20px;align-content:start}
-.apk-head{display:flex;align-items:center;gap:16px}
-.apk-head svg{flex:none;width:52px;height:52px;padding:12px;border-radius:12px;background:var(--tint);color:var(--cobalt)}
-.apk-head b{display:block;font-size:22px;letter-spacing:-.01em}
+.apk{border:2px solid var(--ink);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 32px;padding:clamp(20px,2.6vw,32px)}
+.apk-head{display:flex;align-items:center;gap:14px;grid-column:1/-1}
+.apk-head svg{flex:none;width:48px;height:48px;padding:11px;background:var(--ink);color:var(--bg)}
+.apk-head b{display:block;font-size:22px;font-stretch:112%;letter-spacing:-.01em}
 .apk-head span{color:var(--muted);font-size:15px}
 .apk ol{margin:0;padding-left:20px;display:grid;gap:8px;font-size:16px}
+.apk .get{display:grid;gap:14px;align-content:start}
 .apk .btn{justify-self:start}
 .apk .sum{font-size:13.5px;color:var(--muted)}
 .apk .sum span{display:block;word-break:break-all;font-variant-numeric:tabular-nums;color:var(--ink);margin-top:2px}
-.apk .rel{font-size:15px;font-weight:600;color:var(--cobalt);text-decoration:none}
-.apk .rel:hover{text-decoration:underline}
+.apk .rel{font-size:15px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.apk .rel:hover{color:var(--red)}
 
 /* testing */
-.proof{background:var(--surface);border-block:1px solid var(--line)}
-.total{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
-.total b{font-size:clamp(64px,9vw,120px);line-height:.9;letter-spacing:-.01em;font-variation-settings:"opsz" 96,"wdth" 85;color:var(--pass)}
-.total span{font-size:19px;color:var(--muted);max-width:24ch}
-.runs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:clamp(36px,5vw,56px)}
-.run h3{font-size:22px;letter-spacing:-.02em;display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:12px;border-bottom:2px solid var(--ink)}
-.run h3 span{font-size:15px;font-weight:600;color:var(--pass)}
-.run ul{list-style:none;margin:6px 0 16px;padding:0}
-.run li{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15.5px}
-.run li svg{flex:none;width:18px;height:18px;margin-top:3px;color:var(--pass)}
-.run a{font-size:15px;font-weight:600;color:var(--cobalt);text-decoration:none}
-.run a:hover{text-decoration:underline}
+.proof{background:var(--soft)}
+.total{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-top:24px}
+.total b{font-size:clamp(72px,10vw,136px);line-height:.85;letter-spacing:-.05em;font-weight:800;font-stretch:125%;color:var(--red);font-variant-numeric:tabular-nums}
+.total span{font-size:17px;color:var(--muted);max-width:22ch}
+.runs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.run h3{font-size:22px;letter-spacing:-.02em;display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}
+.run h3 span{font-size:14px;font-weight:700;font-stretch:100%;color:var(--red);letter-spacing:0}
+.run ul{list-style:none;margin:0 0 16px;padding:0}
+.run li{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.run li svg{flex:none;width:18px;height:18px;margin-top:3px;color:var(--red)}
+.run a{font-size:15px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.run a:hover{color:var(--red)}
 
 /* process */
-.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,36px);counter-reset:s}
-.steps li{counter-increment:s;padding-top:18px;border-top:2px solid var(--ink)}
-.steps li::before{content:counter(s);display:block;font-size:15px;font-weight:700;color:var(--cobalt);margin-bottom:10px}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,36px)}
+.steps li{padding-top:16px;border-top:2px solid var(--ink)}
 .steps h3{font-size:21px;letter-spacing:-.02em;margin-bottom:8px}
 .steps p{color:var(--muted);font-size:16px}
-.stack{margin-top:clamp(40px,5vw,64px);font-size:17px;color:var(--muted);max-width:70ch}
-.stack b{color:var(--ink);font-weight:600}
+.tools{margin-top:clamp(40px,5vw,64px);font-size:17px;color:var(--muted);max-width:72ch}
+.tools b{color:var(--ink);font-weight:700}
 
 /* contact */
-.contact{background:var(--cobalt);color:var(--on-accent);padding:clamp(64px,9vw,128px) 0}
-.contact-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,4vw,64px);align-items:end}
-.contact h2{font-size:clamp(38px,5.6vw,76px);line-height:.98;letter-spacing:-.04em;font-variation-settings:"opsz" 96,"wdth" 80}
-.contact p{font-size:18px;color:color-mix(in srgb,var(--on-accent) 80%,var(--cobalt));margin-bottom:24px;max-width:40ch}
-.contact .btn{background:var(--on-accent);border-color:var(--on-accent);color:var(--cobalt)}
-.contact .btn:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
-.contact :focus-visible{outline-color:var(--on-accent)}
+.contact{background:var(--red);color:var(--on-red);padding:clamp(64px,9vw,128px) 0}
+.contact .grid{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:end}
+.contact h2{font-size:clamp(40px,6vw,84px);line-height:.95;letter-spacing:-.045em;font-stretch:118%}
+.contact p{font-size:18px;margin-bottom:24px;max-width:40ch}
+.contact .btn{background:#fff;border-color:#fff;color:#111}
+.contact .btn:hover{background:#111;border-color:#111;color:#fff}
+.contact :focus-visible{outline-color:#fff}
 footer{padding:22px 0;font-size:14.5px;color:var(--muted)}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a:hover{color:var(--ink)}
 
 @media(max-width:1000px){
-  .hero-grid,.section-head,.project,.contact-grid{grid-template-columns:minmax(0,1fr)}
+  .grid,.hero .grid,.contact .grid{grid-template-columns:minmax(0,1fr)}
   .live{position:static}
   .hero h1{max-width:16ch}
   .runs{grid-template-columns:minmax(0,1fr)}
   .steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:32px}
-  .project{grid-template-areas:"intro" "media" "facts"}
-  .media-stack{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:640px){
   .nav ul li:nth-child(2){display:none}
   .screen{aspect-ratio:390/600}
-  .steps{grid-template-columns:minmax(0,1fr)}
-  .facts{grid-template-columns:minmax(0,1fr)}
+  .steps,.facts,.apk{grid-template-columns:minmax(0,1fr)}
   .bar .url span{display:none}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<div class="backdrop" aria-hidden="true">
-  <img data-k="kitty" src="assets/kitty-preview.jpg" alt="" decoding="async">
-  <img data-k="pet" src="assets/pet-world-preview.jpg" alt="" decoding="async">
-  <img data-k="worktime" src="assets/worktime-preview.jpg" alt="" decoding="async">
-</div>
 <nav class="nav" id="nav"><div class="wrap">
-  <a class="brand" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="var(--cobalt)"/><path d="M9 16.5l4.5 4.5L23 11" fill="none" stroke="var(--on-accent)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>ditalik54</a>
+  <a class="brand" href="#top"><i aria-hidden="true"></i>ditalik54</a>
   <ul><li><a href="#projekty">Projekty</a></li><li><a href="#testy">Testy</a></li><li><a href="#kontakt">Kontakt</a></li></ul>
 </div></nav>
 
-<header class="hero" id="top" data-theme-zone="hero"><div class="wrap hero-grid">
+<header class="hero" id="top"><div class="wrap grid">
   <div>
-    <span class="status"><i></i>Szukam pracy jako programista, także zdalnie</span>
+    <span class="status"><i aria-hidden="true"></i>Szukam pracy jako programista, także zdalnie</span>
     <h1>Buduję aplikacje z&nbsp;AI. I&nbsp;sprawdzam, czy działają.</h1>
     <p class="lead">Dziennik finansowy, gra 3D w przeglądarce i aplikacja do czasu pracy z wersją na Androida. Każdy projekt otworzysz tutaj i każdy przetestowałem automatycznie.</p>
     <ul class="switch" role="tablist" aria-label="Wybierz projekt do podglądu">
-      <li><button role="tab" id="t-kitty" aria-selected="true" aria-controls="live" data-app="kitty"><span class="name"><span class="dot" style="--c:#C24C74" aria-hidden="true"></span>Kitty</span><span class="what">Dziennik finansowy ze skanerem paragonów</span><span class="tests">Vitest</span></button></li>
-      <li><button role="tab" id="t-pet" aria-selected="false" aria-controls="live" data-app="pet" tabindex="-1"><span class="name"><span class="dot" style="--c:#4E9A3A" aria-hidden="true"></span>PET WORLD</span><span class="what">Gra 3D o zwierzakach w przeglądarce</span><span class="tests">Vitest + E2E</span></button></li>
-      <li><button role="tab" id="t-worktime" aria-selected="false" aria-controls="live" data-app="worktime" tabindex="-1"><span class="name"><span class="dot" style="--c:#1E7A4E" aria-hidden="true"></span>WorkTime</span><span class="what">Czas pracy i wynagrodzenie, także na Androida</span><span class="tests">285 sprawdzeń</span></button></li>
+      <li><button role="tab" id="t-kitty" aria-selected="true" aria-controls="live" data-app="kitty"><span class="name"><span class="sw" style="--c:#C24C74" aria-hidden="true"></span>Kitty</span><span class="what">Dziennik finansowy ze skanerem paragonów</span><span class="tests">Vitest</span></button></li>
+      <li><button role="tab" id="t-pet" aria-selected="false" aria-controls="live" data-app="pet" tabindex="-1"><span class="name"><span class="sw" style="--c:#4E9A3A" aria-hidden="true"></span>PET WORLD</span><span class="what">Gra 3D o zwierzakach w przeglądarce</span><span class="tests">Vitest + E2E</span></button></li>
+      <li><button role="tab" id="t-worktime" aria-selected="false" aria-controls="live" data-app="worktime" tabindex="-1"><span class="name"><span class="sw" style="--c:#1E7A4E" aria-hidden="true"></span>WorkTime</span><span class="what">Czas pracy i wynagrodzenie, także na Androida</span><span class="tests">285 sprawdzeń</span></button></li>
     </ul>
   </div>
   <div class="live" id="live" role="tabpanel" aria-labelledby="t-kitty">
     <div class="window">
-      <div class="bar"><span class="url"><span>ditalik54.github.io/</span><b id="url">kitty</b></span><a id="open" href="kitty/" target="_blank" rel="noopener">Otwórz w nowej karcie<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></div>
+      <div class="bar"><span class="url"><span>ditalik54.github.io/</span><b id="url">kitty</b></span><a id="open" href="kitty/" target="_blank" rel="noopener">Otwórz w nowej karcie<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></div>
       <div class="screen" id="screen"></div>
     </div>
     <p class="hint" id="hint">To nie zrzut ekranu. Kitty działa w tym oknie, a dane zostają tylko w Twojej przeglądarce.</p>
@@ -221,113 +196,122 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <main>
 <section class="section" id="projekty"><div class="wrap">
-  <div class="section-head" data-theme-zone="neutral">
+  <div class="head grid">
     <h2>Co zbudowałem</h2>
     <p>Przy każdym projekcie piszę, co było najtrudniejsze i jak to rozwiązałem. Kitty i WorkTime mają interfejs po ukraińsku, bo zbudowałem je najpierw dla siebie.</p>
   </div>
 
-  <article class="project" data-theme-zone="kitty">
-    <div class="intro">
+  <article class="project grid">
+    <div class="side">
       <h3>Kitty</h3>
-      <p class="tag">React 19, TypeScript, Tailwind CSS, IndexedDB</p>
+      <ul class="tag"><li><span class="sw" style="--c:#C24C74" aria-hidden="true"></span>Dziennik finansowy</li><li>React 19, TypeScript</li><li>Tailwind CSS, IndexedDB</li></ul>
+    </div>
+    <div class="body">
       <p class="desc">Osobisty dziennik finansowy: portfele w PLN, USD i EUR, dochody i wydatki, wymiana walut po kursie NBP, długi i pełna historia transakcji.</p>
       <div class="actions"><a class="btn pri" href="kitty/">Otwórz Kitty</a><a class="btn" href="https://github.com/ditalik54/kitty-finance-diary">Kod</a></div>
-    </div>
-    <dl class="facts">
+      <dl class="facts">
         <div><dt>Wyzwanie</dt><dd>Skanowanie paragonów działa w całości w przeglądarce: rozpoznawanie tekstu (Tesseract, polski i angielski) bez serwera i bez wysyłania zdjęć.</dd></div>
         <div><dt>Pieniądze</dt><dd>Dokładna arytmetyka dziesiętna zamiast liczb zmiennoprzecinkowych. Saldo jest zawsze liczone z zapisanych wpisów.</dd></div>
         <div><dt>Dane</dt><dd>Zostają na urządzeniu (IndexedDB z zapasowym localStorage), z kopią zapasową i eksportem CSV. Instaluje się jak aplikacja.</dd></div>
         <div><dt>Testy</dt><dd class="ok">Scenariusze w Vitest: zapis, salda i odczyt danych</dd></div>
       </dl>
-    <a class="shot media" href="kitty/" aria-label="Otwórz Kitty"><img src="assets/kitty-preview.jpg" width="1556" height="652" alt="Kitty: saldo w złotych, portfele PLN, USD i EUR, szybkie akcje i ostatnie wpisy z przykładowymi danymi" loading="lazy"></a>
+      <a class="shot" href="kitty/" aria-label="Otwórz Kitty"><img src="assets/kitty-preview.jpg" width="1556" height="652" alt="Kitty: saldo w złotych, portfele PLN, USD i EUR, szybkie akcje i ostatnie wpisy z przykładowymi danymi" loading="lazy"></a>
+    </div>
   </article>
 
-  <article class="project" data-theme-zone="pet">
-    <div class="intro">
+  <article class="project grid">
+    <div class="side">
       <h3>PET WORLD</h3>
-      <p class="tag">Three.js, TypeScript, Vite</p>
+      <ul class="tag"><li><span class="sw" style="--c:#4E9A3A" aria-hidden="true"></span>Gra 3D w przeglądarce</li><li>Three.js, TypeScript</li><li>Vite</li></ul>
+    </div>
+    <div class="body">
       <p class="desc">Grywalna gra 3D w stylu low poly. Zwiedzasz latające wyspy, zbierasz monety, wykluwasz zwierzaki z jajek, opiekujesz się nimi i wykonujesz zadania, a kolejne poziomy otwierają portal na nowe wyspy.</p>
       <div class="actions"><a class="btn pri" href="pet-world/">Zagraj w PET WORLD</a><a class="btn" href="pet-world/case-study/">Case study</a></div>
-    </div>
-    <dl class="facts">
+      <dl class="facts">
         <div><dt>Wyzwanie</dt><dd>Wszystkie modele 3D, dźwięki i interfejs powstały w kodzie, bez płatnych zasobów i bez serwera.</dd></div>
         <div><dt>Zakres</dt><dd>15 zwierzaków z 3 wysp, jajka z widoczną tabelą szans, 10 zadań, portale, zapis postępu i joystick na telefonie.</dd></div>
         <div><dt>Testy</dt><dd class="ok">Testy jednostkowe (Vitest) i end-to-end (Playwright) na wersji produkcyjnej</dd></div>
       </dl>
-    <a class="shot media" href="pet-world/" aria-label="Zagraj w PET WORLD"><img src="assets/pet-world-preview.jpg" width="1440" height="900" alt="PET WORLD: bohater i szczeniak na placu wyspy Bloomhaven, z paskiem postępu, monetami i menu gry" loading="lazy"></a>
+      <a class="shot" href="pet-world/" aria-label="Zagraj w PET WORLD"><img src="assets/pet-world-preview.jpg" width="1440" height="900" alt="PET WORLD: bohater i szczeniak na placu wyspy Bloomhaven, z paskiem postępu, monetami i menu gry" loading="lazy"></a>
+    </div>
   </article>
 
-  <article class="project" data-theme-zone="worktime">
-    <div class="intro">
+  <article class="project grid">
+    <div class="side">
       <h3>WorkTime</h3>
-      <p class="tag">React, TypeScript, Supabase (PostgreSQL), Capacitor</p>
+      <ul class="tag"><li><span class="sw" style="--c:#1E7A4E" aria-hidden="true"></span>Czas pracy i wynagrodzenie</li><li>React, TypeScript</li><li>Supabase (PostgreSQL)</li><li>Capacitor</li></ul>
+    </div>
+    <div class="body">
       <p class="desc">Ewidencja godzin na obiektach i wyliczanie wynagrodzenia za okres: brutto, podatek, netto. Śledzi też, co faktycznie wypłacono: zaliczki, płatności częściowe i końcowe.</p>
       <div class="actions"><a class="btn pri" href="https://github.com/ditalik54/worktime-salary-tracker/releases/download/v1.0.0/WorkTime.apk">Pobierz APK na Androida</a><a class="btn" href="worktime/">Wersja webowa</a><a class="btn" href="https://github.com/ditalik54/worktime-salary-tracker">Kod</a></div>
-    </div>
-    <dl class="facts">
+      <dl class="facts">
         <div><dt>Wyzwanie</dt><dd>Silnik podatkowy dla Szwecji sprawdzony z 30 wierszami oficjalnych tabel Skatteverket na 2026 rok i przykładami z ich dokumentacji.</dd></div>
         <div><dt>Bezpieczeństwo</dt><dd>Dane w Supabase z Row Level Security: testy sprawdzają, że jeden użytkownik nie zobaczy danych drugiego.</dd></div>
         <div><dt>Android</dt><dd>Osobna wersja na telefon: baza danych na urządzeniu, działa bez internetu.</dd></div>
         <div><dt>Testy</dt><dd class="ok">133 testy jednostkowe i UI, 102 sprawdzenia bazy, 19 integracyjnych, 31 kroków end-to-end</dd></div>
       </dl>
-    <div class="media media-stack">
-    <a class="shot" href="worktime/" aria-label="Otwórz WorkTime"><img src="assets/worktime-preview.jpg" width="1372" height="596" alt="WorkTime: panel bieżącego okresu z godzinami, brutto, podatkami, netto, najbliższą wypłatą i podziałem na obiekty, na przykładowych danych" loading="lazy"></a>
-    <div class="apk">
-      <div class="apk-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg><div><b>WorkTime.apk</b><span>Android · wersja 1.0.0 · 20,7 MB</span></div></div>
-      <ol>
-        <li>Pobierz plik na telefonie.</li>
-        <li>Otwórz go i zezwól na instalację z tego źródła.</li>
-        <li>Gotowe: aplikacja działa bez internetu, a dane zostają na telefonie.</li>
-      </ol>
-      <a class="btn pri" href="https://github.com/ditalik54/worktime-salary-tracker/releases/download/v1.0.0/WorkTime.apk">Pobierz WorkTime.apk</a>
-      <p class="sum">Plik jest podpisany. Suma SHA-256 do sprawdzenia: <span>310cd4da47e726eeb3560304adc9e64b9eaae66377e87608596e78a7d74ed3ad</span></p>
-      <a class="rel" href="https://github.com/ditalik54/worktime-salary-tracker/releases/tag/v1.0.0">Strona wydania na GitHubie</a>
-    </div>
+      <a class="shot" href="worktime/" aria-label="Otwórz WorkTime"><img src="assets/worktime-preview.jpg" width="1372" height="596" alt="WorkTime: panel bieżącego okresu z godzinami, brutto, podatkami, netto, najbliższą wypłatą i podziałem na obiekty, na przykładowych danych" loading="lazy"></a>
+      <div class="apk">
+        <div class="apk-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg><div><b>WorkTime.apk</b><span>Android · wersja 1.0.0 · 20,7 MB</span></div></div>
+        <ol>
+          <li>Pobierz plik na telefonie.</li>
+          <li>Otwórz go i zezwól na instalację z tego źródła.</li>
+          <li>Gotowe: aplikacja działa bez internetu, a dane zostają na telefonie.</li>
+        </ol>
+        <div class="get">
+          <a class="btn pri" href="https://github.com/ditalik54/worktime-salary-tracker/releases/download/v1.0.0/WorkTime.apk">Pobierz WorkTime.apk</a>
+          <p class="sum">Plik jest podpisany. Suma SHA-256 do sprawdzenia: <span>310cd4da47e726eeb3560304adc9e64b9eaae66377e87608596e78a7d74ed3ad</span></p>
+          <a class="rel" href="https://github.com/ditalik54/worktime-salary-tracker/releases/tag/v1.0.0">Strona wydania na GitHubie</a>
+        </div>
+      </div>
     </div>
   </article>
 </div></section>
 
-<section class="section proof" id="testy" data-theme-zone="neutral"><div class="wrap">
-  <div class="section-head">
-    <h2>Jak sprawdzam, że działa</h2>
+<section class="section proof" id="testy"><div class="wrap">
+  <div class="head grid">
+    <div>
+      <h2>Jak sprawdzam, że działa</h2>
+      <div class="total"><b>285</b><span>automatycznych sprawdzeń w samym WorkTime</span></div>
+    </div>
     <p>AI pomaga mi pisać kod, ale to ja odpowiadam za to, czy działa. Kroki użytkownika zapisuję jako automatyczne testy i uruchamiam je po każdej zmianie.</p>
   </div>
   <div class="runs">
     <div class="run">
       <h3>Kitty <span>Vitest</span></h3>
       <ul>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Salda liczone z wpisów, bez błędów zaokrągleń</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Wymiana walut i spłata długów</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Zapis i ponowny odczyt danych</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Kopia zapasowa i eksport CSV</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="square" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Salda liczone z wpisów, bez błędów zaokrągleń</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="square" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Wymiana walut i spłata długów</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="square" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Zapis i ponowny odczyt danych</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="square" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Kopia zapasowa i eksport CSV</li>
       </ul>
       <a href="https://github.com/ditalik54/kitty-finance-diary/blob/main/src/test/scenarios.test.ts">Zobacz kod testu</a>
     </div>
     <div class="run">
       <h3>PET WORLD <span>Vitest + E2E</span></h3>
       <ul>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Szanse z jajek sprawdzone na 200 000 losowaniach</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Nagroda za zadanie odbierana tylko raz</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Zapis gry, uszkodzony zapis i migracja</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Ruch, portale i joystick na prawdziwym buildzie</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="square" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Szanse z jajek sprawdzone na 200 000 losowaniach</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="square" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Nagroda za zadanie odbierana tylko raz</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="square" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Zapis gry, uszkodzony zapis i migracja</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="square" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Ruch, portale i joystick na prawdziwym buildzie</li>
       </ul>
       <a href="pet-world/case-study/#testing">Jak testowałem grę</a>
     </div>
     <div class="run">
       <h3>WorkTime <span>285 sprawdzeń</span></h3>
       <ul>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>133 testy jednostkowe i interfejsu</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>102 sprawdzenia bazy: wyliczenia, limity, RLS</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>19 testów przez prawdziwe API Supabase</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>31 kroków end-to-end, od 375 do 1440 px</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="square" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>133 testy jednostkowe i interfejsu</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="square" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>102 sprawdzenia bazy: wyliczenia, limity, RLS</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="square" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>19 testów przez prawdziwe API Supabase</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="square" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>31 kroków end-to-end, od 375 do 1440 px</li>
       </ul>
       <a href="https://github.com/ditalik54/worktime-salary-tracker/blob/main/docs/TEST_RESULTS.md">Wyniki testów</a>
     </div>
   </div>
 </div></section>
 
-<section class="section" id="proces" data-theme-zone="neutral"><div class="wrap">
-  <div class="section-head">
+<section class="section" id="proces"><div class="wrap">
+  <div class="head grid">
     <h2>Jak pracuję</h2>
     <p>Od małego narzędzia po większą aplikację: zawsze kończę na czymś, co można otworzyć i używać.</p>
   </div>
@@ -337,11 +321,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <li><h3>Testuję jak użytkownik</h3><p>Zwykłe i nietypowe przypadki: błędne dane, wolny serwer, telefon, odświeżenie strony.</p></li>
     <li><h3>Poprawiam i publikuję</h3><p>Naprawiam to, co znalazły testy, i wrzucam aplikację online.</p></li>
   </ol>
-  <p class="stack">Na co dzień pracuję z <b>React</b> i <b>TypeScript</b>, <b>Tailwind CSS</b>, <b>Three.js</b>, <b>Supabase</b> i <b>PostgreSQL</b>, <b>Capacitor</b> do aplikacji na Androida, <b>Vitest</b> i <b>Playwright</b> do testów oraz <b>GitHub Pages</b> do publikacji. Kod piszę razem z <b>Claude</b>.</p>
+  <p class="tools">Na co dzień pracuję z <b>React</b> i <b>TypeScript</b>, <b>Tailwind CSS</b>, <b>Three.js</b>, <b>Supabase</b> i <b>PostgreSQL</b>, <b>Capacitor</b> do aplikacji na Androida, <b>Vitest</b> i <b>Playwright</b> do testów oraz <b>GitHub Pages</b> do publikacji. Kod piszę razem z <b>Claude</b>.</p>
 </div></section>
 </main>
 
-<section class="contact" id="kontakt" data-theme-zone="neutral"><div class="wrap contact-grid">
+<section class="contact" id="kontakt"><div class="wrap grid">
   <h2>Masz pomysł na aplikację? Zbudujmy ją.</h2>
   <div>
     <p>Najszybciej znajdziesz mnie na GitHubie. Jest tam kod moich projektów.</p>
@@ -358,7 +342,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   const screen = document.getElementById('screen'), url = document.getElementById('url'), open = document.getElementById('open'), live = document.getElementById('live');
   const tabs = [...document.querySelectorAll('.switch [role=tab]')];
   const frames = {};
-  let current = 'kitty', zone = 'hero';
   let lastY = scrollY; // last scroll position the visitor chose (not caused by an iframe taking focus)
   addEventListener('scroll', () => { if (document.activeElement?.tagName !== 'IFRAME') lastY = scrollY; }, { passive: true });
   // Render each app at its real width, then scale it to fit the window (desktop or phone width).
@@ -371,7 +354,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     Object.entries(frames).forEach(([k, f]) => { f.classList.toggle('on', k === key); f.tabIndex = k === key ? 0 : -1; });
     tabs.forEach(t => { const on = t.dataset.app === key; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; if (on) live.setAttribute('aria-labelledby', t.id); });
     url.textContent = URLS[key] || key; open.href = APPS[key]; hint.textContent = HINTS[key];
-    current = key; if (zone === 'hero') document.body.dataset.theme = key;
   };
   tabs.forEach((t, i) => {
     t.addEventListener('click', () => show(t.dataset.app));
@@ -380,24 +362,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       if (!d) return; e.preventDefault(); const n = tabs[(i + d + tabs.length) % tabs.length]; n.focus(); show(n.dataset.app);
     });
   });
-  new ResizeObserver(() => Object.values(frames).forEach(fit)).observe(screen);
+  const ro = new ResizeObserver(() => Object.values(frames).forEach(fit)); ro.observe(screen);
   show('kitty');
-  // The page takes the colours of whatever crosses the middle of the screen.
-  const zones = [...document.querySelectorAll('[data-theme-zone]')];
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    if (!e.isIntersecting) return;
-    zone = e.target.dataset.themeZone;
-    document.body.dataset.theme = zone === 'hero' ? current : zone === 'neutral' ? '' : zone;
-  }), { rootMargin: '-50% 0px -50% 0px' });
-  zones.forEach(z => io.observe(z));
   const nav = document.getElementById('nav');
   addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 8), { passive: true });
-  // Slow parallax for the background screen (skipped when the visitor prefers less motion).
-  const bd = document.querySelector('.backdrop');
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    let ticking = false;
-    addEventListener('scroll', () => { if (ticking) return; ticking = true; requestAnimationFrame(() => { bd.style.setProperty("--sy", scrollY); ticking = false; }); }, { passive: true });
-  }
 }
 </script>
 </body>
