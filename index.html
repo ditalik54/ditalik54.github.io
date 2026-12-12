@@ -32,12 +32,22 @@ body[data-theme=pet]{--paper:#DDEDCB;--surface:#F6FBEF;--ink:#1D2F16;--muted:#4E
 body[data-theme=worktime]{--paper:#111915;--surface:#18221D;--ink:#E6EFE9;--muted:#93A89D;--line:#2A3832;--cobalt:#3FB57A;--tint:#1F3329;--pass:#4CC98A;--pass-bg:#1C3528;--bar:#152019;--on-accent:#08120D}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 "Bricolage Grotesque",system-ui,sans-serif;font-variation-settings:"opsz" 14;font-optical-sizing:auto}
+body{margin:0;background:transparent;color:var(--ink);font:400 17px/1.6 "Bricolage Grotesque",system-ui,sans-serif;font-variation-settings:"opsz" 14;font-optical-sizing:auto}
 h1,h2,h3{margin:0;font-weight:700;text-wrap:balance}
 p{margin:0}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--cobalt);outline-offset:3px;border-radius:4px}
 .wrap{max-width:1280px;margin:0 auto;padding:0 clamp(18px,4vw,48px)}
+
+/* backdrop: the current project's own screen, large and faint, behind everything */
+.backdrop{position:fixed;inset:0;z-index:-1;background:var(--paper);overflow:hidden;pointer-events:none}
+.backdrop img{position:absolute;left:50%;top:50%;width:min(1500px,118vw);height:auto;opacity:0;
+  transform:translate(-50%,calc(-50% + var(--sy,0) * -0.06px)) rotate(-7deg) scale(1.02);
+  transition:opacity .9s ease;filter:saturate(.85);
+  -webkit-mask-image:radial-gradient(ellipse 60% 55% at 50% 50%,#000 30%,transparent 75%);mask-image:radial-gradient(ellipse 60% 55% at 50% 50%,#000 30%,transparent 75%)}
+body[data-theme=kitty] .backdrop img[data-k=kitty],body[data-theme=pet] .backdrop img[data-k=pet]{opacity:.17}
+body[data-theme=worktime] .backdrop img[data-k=worktime]{opacity:.2}
+main,header,footer,.contact{position:relative}
 
 /* nav */
 .nav{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--paper) 97%,transparent);border-bottom:1px solid transparent;transition:border-color .2s}
@@ -179,6 +189,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </style>
 </head>
 <body>
+<div class="backdrop" aria-hidden="true">
+  <img data-k="kitty" src="assets/kitty-preview.jpg" alt="" decoding="async">
+  <img data-k="pet" src="assets/pet-world-preview.jpg" alt="" decoding="async">
+  <img data-k="worktime" src="assets/worktime-preview.jpg" alt="" decoding="async">
+</div>
 <nav class="nav" id="nav"><div class="wrap">
   <a class="brand" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="var(--cobalt)"/><path d="M9 16.5l4.5 4.5L23 11" fill="none" stroke="var(--on-accent)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>ditalik54</a>
   <ul><li><a href="#projekty">Projekty</a></li><li><a href="#testy">Testy</a></li><li><a href="#kontakt">Kontakt</a></li></ul>
@@ -377,6 +392,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   zones.forEach(z => io.observe(z));
   const nav = document.getElementById('nav');
   addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 8), { passive: true });
+  // Slow parallax for the background screen (skipped when the visitor prefers less motion).
+  const bd = document.querySelector('.backdrop');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let ticking = false;
+    addEventListener('scroll', () => { if (ticking) return; ticking = true; requestAnimationFrame(() => { bd.style.setProperty("--sy", scrollY); ticking = false; }); }, { passive: true });
+  }
 }
 </script>
 </body>
