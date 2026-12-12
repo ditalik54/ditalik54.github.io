@@ -5,208 +5,252 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ditalik54 — aplikacje, które naprawdę działają</title>
 <meta name="description" content="Buduję aplikacje z pomocą AI i sprawdzam automatycznymi testami, że naprawdę działają. Gra 3D PET WORLD, dziennik finansowy Kitty i WorkTime z aplikacją na Androida.">
-<meta name="color-scheme" content="light dark">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23e4002b'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='square'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#06060d">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2306060d'/%3E%3Cpath d='M8 11l6 5-6 5' fill='none' stroke='%23a66bff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M16 22h8' stroke='%23ff3d6e' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
-/* Idea: a Swiss timetable for software. White paper, black type, one signal red.
-   Strict left edge, wide Archivo for names and figures, thick rules between sections.
-   Each project keeps a small colour swatch from its own app; everything else is black, grey and red. */
-:root{color-scheme:light dark;
-  --bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--muted:light-dark(#5f5f5f,#a3a3a3);
-  --line:light-dark(#e3e3e3,#2a2a2a);--soft:light-dark(#f4f4f4,#171717);--red:light-dark(#e4002b,#ff4058);--on-red:#fff}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* Idea: a night-time control room. A living particle field behind everything, a soft light
+   that follows the cursor, glowing panels that tilt in 3D, a terminal that runs the tests.
+   Palette: black #06060d, deep navy #0c1230, violet #a66bff, signal red #ff3d6e, electric blue #4d7cff.
+   Each project owns one of the three glows: Kitty red, PET WORLD violet, WorkTime blue. */
+:root{color-scheme:dark;--bg:#06060d;--navy:#0c1230;--panel:#0d1124;--panel2:#11173a;--ink:#eef0ff;--muted:#9aa0c3;--line:#232a52;
+  --vio:#a66bff;--red:#ff3d6e;--blue:#4d7cff;--ok:#5cf2a6;--acc:var(--vio);
+  --mono:"JetBrains Mono",ui-monospace,monospace;--head:Unbounded,"Arial Black",sans-serif}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
-h1,h2,h3{margin:0;font-weight:800;font-stretch:112%;text-wrap:balance;letter-spacing:-.02em}
-p{margin:0}
-a{color:inherit}
-img{max-width:100%}
-:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:100%;background:var(--bg)}
+body{margin:0;background:transparent;color:var(--ink);font:400 17px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;font-family:var(--head);font-weight:700;letter-spacing:-.02em;text-wrap:balance}
+p{margin:0}a{color:inherit}img{max-width:100%}
+:focus-visible{outline:2px solid var(--vio);outline-offset:3px;border-radius:6px}
+::selection{background:var(--vio);color:#fff}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw)}
-.grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,4vw,64px)}
-.sw{display:inline-block;flex:none;width:12px;height:12px;background:var(--c)}
+
+/* background: particle canvas + slow glows + cursor light */
+#field{position:fixed;inset:0;width:100%;height:100%;z-index:-2;display:block}
+.glow{position:fixed;inset:0;z-index:-3;pointer-events:none;
+  background:radial-gradient(40vw 40vw at 12% 8%,#3b1d7a66,transparent 70%),radial-gradient(45vw 45vw at 92% 30%,#0f2a7a55,transparent 70%),radial-gradient(40vw 40vw at 70% 100%,#7a123644,transparent 70%),var(--bg)}
+.cursor{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;z-index:-1;
+  background:radial-gradient(circle,color-mix(in srgb,var(--acc) 22%,transparent),transparent 62%);transform:translate3d(var(--mx,50vw),var(--my,30vh),0);transition:background .6s}
 
 /* nav */
-.nav{position:sticky;top:0;z-index:30;background:var(--bg);border-top:6px solid var(--ink);border-bottom:1px solid transparent;transition:border-color .2s}
+.nav{position:sticky;top:0;z-index:30;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);background:#06060dcc;border-bottom:1px solid transparent;transition:border-color .3s}
 .nav.scrolled{border-bottom-color:var(--line)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:62px}
-.brand{font-weight:800;font-stretch:118%;font-size:20px;text-decoration:none;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
-.brand i{width:14px;height:14px;background:var(--red)}
-.nav ul{display:flex;gap:clamp(16px,2.6vw,32px);list-style:none;margin:0;padding:0}
-.nav ul a{text-decoration:none;font-size:15.5px;font-weight:600;padding:10px 0;color:var(--muted)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+.brand{font:600 18px var(--mono);text-decoration:none;display:flex;align-items:center;gap:2px}
+.brand b{color:var(--vio)}
+.caret{display:inline-block;width:9px;height:19px;background:var(--red);margin-left:3px;animation:blink 1.1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.nav ul{display:flex;gap:clamp(14px,2.6vw,32px);list-style:none;margin:0;padding:0}
+.nav ul a{text-decoration:none;font:500 14px var(--mono);color:var(--muted);padding:10px 0;transition:color .2s}
 .nav ul a:hover{color:var(--ink)}
+.nav ul a::before{content:"./";color:var(--vio)}
 
 /* hero */
-.hero{padding:clamp(28px,4vw,56px) 0 clamp(56px,7vw,96px)}
-.hero .grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start}
-.status{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600}
-.status i{width:10px;height:10px;background:var(--red);animation:blink 2.4s steps(2) infinite}
-@keyframes blink{50%{opacity:.25}}
-.hero h1{font-size:clamp(40px,4.5vw,62px);line-height:.98;letter-spacing:-.035em;margin:18px 0 20px}
-.lead{font-size:clamp(17px,1.4vw,19px);color:var(--muted);max-width:44ch}
+.hero{padding:clamp(28px,4vw,56px) 0 clamp(56px,8vw,110px)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,60px);align-items:start}
+.pill{display:inline-flex;align-items:center;gap:10px;font:500 13.5px var(--mono);color:var(--ok);border:1px solid #5cf2a640;background:#5cf2a60f;padding:7px 14px;border-radius:99px}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 #5cf2a6aa;animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 9px #5cf2a600}100%{box-shadow:0 0 0 0 #5cf2a600}}
+.hero h1{font-size:clamp(34px,3.6vw,52px);line-height:1.04;margin:22px 0 20px}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--vio),var(--red));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(17px,1.4vw,19px);color:var(--muted);max-width:46ch}
 
-.switch{list-style:none;margin:clamp(28px,3vw,40px) 0 0;padding:0;border-top:2px solid var(--ink)}
-.switch li{border-bottom:1px solid var(--line)}
-.switch button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 16px;width:100%;padding:14px 0;min-height:44px}
-.switch .name{display:flex;align-items:center;gap:12px;font-size:clamp(26px,2.6vw,36px);font-weight:800;font-stretch:115%;letter-spacing:-.03em;line-height:1.05;color:var(--muted);transition:color .2s,font-stretch .4s cubic-bezier(.2,.7,.2,1)}
-.switch .name .sw{width:14px;height:14px}
-.switch .what{grid-column:1;font-size:15px;color:var(--muted)}
-.switch .tests{grid-column:2;grid-row:1/3;font-size:13.5px;font-weight:700;border:1.5px solid var(--line);padding:3px 9px;white-space:nowrap;color:var(--muted);transition:border-color .2s,color .2s,background .2s}
-.switch button:hover .name{color:var(--ink)}
-.switch button[aria-selected=true] .name{color:var(--ink);font-stretch:125%}
-.switch button[aria-selected=true] .tests{background:var(--red);border-color:var(--red);color:var(--on-red)}
-.switch button:focus-visible{outline-offset:-3px}
+.term{margin-top:28px;border:1px solid var(--line);border-radius:12px;background:#080b1ccc;font:13.5px/1.75 var(--mono);overflow:hidden}
+.term .tb{display:flex;gap:7px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.term .tb i{width:10px;height:10px;border-radius:50%;background:#2a3160}
+.term .tb i:first-child{background:var(--red)}
+.term pre{margin:0;padding:12px 16px 14px;white-space:pre-wrap;min-height:9.4em;color:var(--muted)}
+.term .c{color:var(--ink)}.term .p{color:var(--vio)}.term .k{color:var(--ok)}
 
-.live{position:sticky;top:84px}
-.window{border:2px solid var(--ink);background:var(--bg)}
-.bar{display:flex;align-items:center;gap:12px;height:44px;padding:0 6px 0 14px;border-bottom:2px solid var(--ink)}
-.bar .url{flex:1;font-size:14px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bar .url b{color:var(--ink);font-weight:700}
-.bar a{flex:none;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px;font-size:14px;font-weight:700;text-decoration:none}
-.bar a:hover{background:var(--ink);color:var(--bg)}
-.bar a svg{width:15px;height:15px}
+.switch{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:10px}
+.switch button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:2px 14px;width:100%;padding:14px 16px;min-height:44px;border:1px solid var(--line);border-radius:12px;background:#0b0f24b3;position:relative;transition:border-color .3s,background .3s,box-shadow .3s,transform .2s}
+.switch button:hover{transform:translateX(4px);border-color:color-mix(in srgb,var(--c) 60%,var(--line))}
+.switch .dot{grid-row:1/3;width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:0 0 12px var(--c)}
+.switch .name{font:700 20px var(--head);letter-spacing:-.01em}
+.switch .what{grid-column:2;font-size:14.5px;color:var(--muted)}
+.switch .tests{grid-column:3;grid-row:1/3;font:600 12.5px var(--mono);color:var(--c);border:1px solid color-mix(in srgb,var(--c) 45%,transparent);border-radius:99px;padding:3px 10px;white-space:nowrap}
+.switch button[aria-selected=true]{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,#0b0f24);box-shadow:0 0 0 1px var(--c),0 10px 40px -12px var(--c)}
+
+.live{position:sticky;top:88px}
+.window{border-radius:14px;padding:1px;background:linear-gradient(140deg,var(--acc),#232a52 40%,#232a52 60%,var(--red));box-shadow:0 30px 90px -30px var(--acc);transition:box-shadow .6s}
+.window>div{border-radius:13px;overflow:hidden;background:var(--panel)}
+.bar{display:flex;align-items:center;gap:12px;height:44px;padding:0 8px 0 14px;border-bottom:1px solid var(--line);background:#0a0e20}
+.bar .dots{display:flex;gap:6px}.bar .dots i{width:10px;height:10px;border-radius:50%;background:#2a3160}
+.bar .url{flex:1;font:13px var(--mono);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .url b{color:var(--ink);font-weight:600}
+.bar a{flex:none;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:8px;font:600 13px var(--mono);text-decoration:none;color:var(--acc);transition:background .2s}
+.bar a:hover{background:#ffffff12}
+.bar a svg{width:14px;height:14px}
 .screen{position:relative;aspect-ratio:16/11.5;background:#fff;overflow:hidden}
-.screen iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:#fff;opacity:0;visibility:hidden;transition:opacity .25s}
+.screen iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:#fff;opacity:0;visibility:hidden;transition:opacity .3s}
 .screen iframe.on{opacity:1;visibility:visible}
 .hint{margin-top:12px;font-size:14.5px;color:var(--muted)}
 
 /* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;font-weight:700;font-size:16px;text-decoration:none;border:2px solid var(--ink);color:var(--ink);background:transparent;transition:background .15s,color .15s,border-color .15s}
-.btn:hover{background:var(--ink);color:var(--bg)}
-.btn.pri{background:var(--red);border-color:var(--red);color:var(--on-red)}
-.btn.pri:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:10px;font-weight:700;font-size:15.5px;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:#ffffff08;transition:border-color .2s,background .2s,transform .2s,box-shadow .2s}
+.btn:hover{border-color:var(--c,var(--vio));transform:translateY(-2px)}
+.btn.pri{border:0;background:linear-gradient(135deg,var(--c,var(--vio)),color-mix(in srgb,var(--c,var(--vio)) 55%,var(--red)));color:#fff;box-shadow:0 10px 30px -10px var(--c,var(--vio))}
+.btn.pri:hover{box-shadow:0 14px 40px -8px var(--c,var(--vio))}
 .actions{display:flex;flex-wrap:wrap;gap:10px}
 
+/* marquee */
+.marquee{border-block:1px solid var(--line);background:#080b1c99;overflow:hidden;padding:16px 0}
+.marquee div{display:flex;gap:44px;width:max-content;animation:slide 38s linear infinite;font:600 15px var(--mono);color:var(--muted)}
+.marquee span::before{content:"◆ ";color:var(--vio)}
+.marquee span:nth-child(3n)::before{color:var(--red)}
+@keyframes slide{to{transform:translateX(-50%)}}
+
 /* sections */
-.section{padding:clamp(56px,8vw,112px) 0}
-.head{border-top:6px solid var(--ink);padding-top:clamp(18px,2vw,28px);margin-bottom:clamp(36px,5vw,64px)}
-.head h2{font-size:clamp(34px,4.2vw,52px);line-height:1.02;letter-spacing:-.03em}
-.head p{font-size:18px;color:var(--muted);max-width:56ch;padding-top:6px}
+.section{padding:clamp(64px,9vw,128px) 0}
+.head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,60px);align-items:end;margin-bottom:clamp(40px,5vw,72px)}
+.kicker{font:500 14px var(--mono);color:var(--vio);display:block;margin-bottom:14px}
+.head h2{font-size:clamp(30px,3.8vw,50px);line-height:1.06}
+.head p{font-size:18px;color:var(--muted);max-width:56ch}
 
 /* projects */
-.project{padding:clamp(32px,4vw,52px) 0;border-top:1px solid var(--line)}
-.project .side{display:grid;gap:14px;align-content:start}
-.project h3{font-size:clamp(38px,4.2vw,58px);line-height:.95;letter-spacing:-.035em;font-stretch:108%}
-.project .tag{list-style:none;margin:0;padding:0;font-size:15px;color:var(--muted);display:grid;gap:2px}
-.project .tag li:first-child{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:700}
-.project .body{display:grid;gap:26px}
-.project .desc{font-size:clamp(18px,1.5vw,21px);line-height:1.5;max-width:52ch}
-.facts{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 32px}
-.facts div{display:grid;gap:4px;align-content:start;padding-top:12px;border-top:2px solid var(--ink)}
-.facts dt{font-size:14.5px;font-weight:700}
-.facts dd{margin:0;font-size:16px;color:var(--muted)}
-.facts dd.ok{color:var(--red);font-weight:600}
-.shot{display:block;border:1px solid var(--line);background:#fff;overflow:hidden}
-.shot img{display:block;width:100%;height:auto;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-.shot:hover img{transform:scale(1.015)}
+.project{--c:var(--vio);position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:center;padding:clamp(28px,3.4vw,48px);margin-bottom:clamp(28px,4vw,48px);border:1px solid var(--line);border-radius:22px;
+  background:radial-gradient(70% 90% at 100% 0%,color-mix(in srgb,var(--c) 16%,transparent),transparent 70%),linear-gradient(180deg,#0d1126e6,#080b1ce6);overflow:hidden}
+.project::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(420px circle at var(--px,50%) var(--py,50%),color-mix(in srgb,var(--c) 18%,transparent),transparent 60%);opacity:0;transition:opacity .4s}
+.project:hover::before{opacity:1}
+.project.flip .info{order:2}
+.project h3{font-size:clamp(34px,4vw,56px);line-height:1;color:var(--c);text-shadow:0 0 40px color-mix(in srgb,var(--c) 45%,transparent)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 20px;padding:0;list-style:none}
+.tags li{font:500 12.5px var(--mono);color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:4px 10px}
+.desc{font-size:18px;margin-bottom:22px;max-width:48ch}
+.facts{margin:26px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 26px}
+.facts div{padding-left:14px;border-left:2px solid color-mix(in srgb,var(--c) 55%,var(--line))}
+.facts dt{font:600 12.5px var(--mono);color:var(--c);text-transform:none;margin-bottom:4px}
+.facts dd{margin:0;font-size:15px;color:var(--muted)}
+.facts dd.ok{color:var(--ink);font-weight:600}
+.media{perspective:1200px;display:grid;gap:18px}
+.shot{display:block;border-radius:14px;overflow:hidden;border:1px solid color-mix(in srgb,var(--c) 40%,var(--line));background:#fff;box-shadow:0 40px 80px -30px color-mix(in srgb,var(--c) 70%,#000);transform:rotateY(var(--ry,-6deg)) rotateX(var(--rx,3deg));transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s;transform-style:preserve-3d}
+.project.flip .shot{--ry:6deg}
+.shot img{display:block;width:100%;height:auto}
 
 /* apk card */
-.apk{border:2px solid var(--ink);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 32px;padding:clamp(20px,2.6vw,32px)}
-.apk-head{display:flex;align-items:center;gap:14px;grid-column:1/-1}
-.apk-head svg{flex:none;width:48px;height:48px;padding:11px;background:var(--ink);color:var(--bg)}
-.apk-head b{display:block;font-size:22px;font-stretch:112%;letter-spacing:-.01em}
-.apk-head span{color:var(--muted);font-size:15px}
-.apk ol{margin:0;padding-left:20px;display:grid;gap:8px;font-size:16px}
-.apk .get{display:grid;gap:14px;align-content:start}
+.apk{border:1px solid var(--line);border-radius:14px;background:#080b1ccc;padding:clamp(18px,2.4vw,26px);display:grid;gap:16px}
+.apk-head{display:flex;align-items:center;gap:14px}
+.apk-head svg{flex:none;width:46px;height:46px;padding:11px;border-radius:12px;background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--c)}
+.apk-head b{display:block;font:700 18px var(--head)}
+.apk-head span{color:var(--muted);font-size:14.5px}
+.apk ol{margin:0;padding-left:20px;display:grid;gap:6px;font-size:15.5px;color:var(--muted)}
 .apk .btn{justify-self:start}
-.apk .sum{font-size:13.5px;color:var(--muted)}
-.apk .sum span{display:block;word-break:break-all;font-variant-numeric:tabular-nums;color:var(--ink);margin-top:2px}
-.apk .rel{font-size:15px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
-.apk .rel:hover{color:var(--red)}
+.apk .sum{font-size:13px;color:var(--muted)}
+.apk .sum span{display:block;word-break:break-all;font-family:var(--mono);color:var(--ink);margin-top:2px}
+.apk .rel{font:600 13.5px var(--mono);color:var(--c);text-decoration:none}
+.apk .rel:hover{text-decoration:underline}
 
 /* testing */
-.proof{background:var(--soft)}
-.total{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-top:24px}
-.total b{font-size:clamp(72px,10vw,136px);line-height:.85;letter-spacing:-.05em;font-weight:800;font-stretch:125%;color:var(--red);font-variant-numeric:tabular-nums}
-.total span{font-size:17px;color:var(--muted);max-width:22ch}
-.runs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
-.run h3{font-size:22px;letter-spacing:-.02em;display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}
-.run h3 span{font-size:14px;font-weight:700;font-stretch:100%;color:var(--red);letter-spacing:0}
-.run ul{list-style:none;margin:0 0 16px;padding:0}
-.run li{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15.5px}
-.run li svg{flex:none;width:18px;height:18px;margin-top:3px;color:var(--red)}
-.run a{font-size:15px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
-.run a:hover{color:var(--red)}
+.total{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;margin-bottom:clamp(36px,5vw,56px)}
+.total b{font:800 clamp(80px,12vw,168px)/.85 var(--head);letter-spacing:-.04em;background:linear-gradient(120deg,var(--blue),var(--vio) 50%,var(--red));-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
+.total span{font-size:18px;color:var(--muted);max-width:24ch}
+.runs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,24px)}
+.run{--c:var(--vio);border:1px solid var(--line);border-radius:16px;background:#080b1ccc;overflow:hidden;transition:border-color .3s,transform .3s}
+.run:hover{border-color:var(--c);transform:translateY(-4px)}
+.run h3{font-size:18px;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line)}
+.run h3 span{font:600 12.5px var(--mono);color:var(--c)}
+.run ul{list-style:none;margin:0;padding:8px 18px 4px;font-family:var(--mono);font-size:13.5px}
+.run li{display:flex;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);color:var(--muted)}
+.run li:last-child{border:0}
+.run li::before{content:"✓";color:var(--ok);flex:none}
+.run a{display:block;padding:14px 18px;font:600 13.5px var(--mono);color:var(--c);text-decoration:none;border-top:1px solid var(--line)}
+.run a:hover{background:#ffffff08}
 
 /* process */
-.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,36px)}
-.steps li{padding-top:16px;border-top:2px solid var(--ink)}
-.steps h3{font-size:21px;letter-spacing:-.02em;margin-bottom:8px}
-.steps p{color:var(--muted);font-size:16px}
-.tools{margin-top:clamp(40px,5vw,64px);font-size:17px;color:var(--muted);max-width:72ch}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2vw,24px);position:relative}
+.steps::before{content:"";position:absolute;left:0;right:0;top:7px;height:2px;background:linear-gradient(90deg,var(--blue),var(--vio),var(--red));opacity:.6}
+.steps li{position:relative;padding-top:34px}
+.steps li::before{content:"";position:absolute;left:0;top:0;width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid var(--vio);box-shadow:0 0 14px var(--vio)}
+.steps h3{font-size:18px;margin-bottom:8px}
+.steps p{color:var(--muted);font-size:15.5px}
+.tools{margin-top:clamp(40px,5vw,64px);font-size:17px;color:var(--muted);max-width:74ch}
 .tools b{color:var(--ink);font-weight:700}
 
 /* contact */
-.contact{background:var(--red);color:var(--on-red);padding:clamp(64px,9vw,128px) 0}
-.contact .grid{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:end}
-.contact h2{font-size:clamp(40px,6vw,84px);line-height:.95;letter-spacing:-.045em;font-stretch:118%}
-.contact p{font-size:18px;margin-bottom:24px;max-width:40ch}
-.contact .btn{background:#fff;border-color:#fff;color:#111}
-.contact .btn:hover{background:#111;border-color:#111;color:#fff}
-.contact :focus-visible{outline-color:#fff}
-footer{padding:22px 0;font-size:14.5px;color:var(--muted)}
+.contact{padding:clamp(72px,10vw,140px) 0;text-align:center;position:relative}
+.contact h2{font-size:clamp(36px,6vw,84px);line-height:1;max-width:15ch;margin:0 auto 22px}
+.contact h2 em{font-style:normal;background:linear-gradient(90deg,var(--vio),var(--red));-webkit-background-clip:text;background-clip:text;color:transparent}
+.contact p{font-size:18px;color:var(--muted);margin:0 auto 30px;max-width:40ch}
+.contact .btn{font-size:17px;min-height:54px;padding:0 28px}
+footer{padding:22px 0;font:13.5px var(--mono);color:var(--muted);border-top:1px solid var(--line)}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 footer a:hover{color:var(--ink)}
 
+/* scroll reveal: only when JS runs and motion is allowed */
+.anim .rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.anim .rv.in{opacity:1;transform:none}
+
 @media(max-width:1000px){
-  .grid,.hero .grid,.contact .grid{grid-template-columns:minmax(0,1fr)}
+  .hero-grid,.head,.project{grid-template-columns:minmax(0,1fr)}
+  .project.flip .info{order:0}
   .live{position:static}
-  .hero h1{max-width:16ch}
   .runs{grid-template-columns:minmax(0,1fr)}
   .steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:32px}
+  .steps::before{display:none}
+  .shot,.project.flip .shot{--ry:0deg;--rx:0deg}
 }
 @media(max-width:640px){
   .nav ul li:nth-child(2){display:none}
   .screen{aspect-ratio:390/600}
-  .steps,.facts,.apk{grid-template-columns:minmax(0,1fr)}
-  .bar .url span{display:none}
+  .steps,.facts{grid-template-columns:minmax(0,1fr)}
+  .bar .url span,.bar .dots{display:none}
+  .cursor{display:none}
+  .project{border-radius:16px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}.cursor{display:none}}
 </style>
 </head>
 <body>
+<div class="glow" aria-hidden="true"></div>
+<canvas id="field" aria-hidden="true"></canvas>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+
 <nav class="nav" id="nav"><div class="wrap">
-  <a class="brand" href="#top"><i aria-hidden="true"></i>ditalik54</a>
-  <ul><li><a href="#projekty">Projekty</a></li><li><a href="#testy">Testy</a></li><li><a href="#kontakt">Kontakt</a></li></ul>
+  <a class="brand" href="#top"><b>~/</b>ditalik54<span class="caret" aria-hidden="true"></span></a>
+  <ul><li><a href="#projekty">projekty</a></li><li><a href="#testy">testy</a></li><li><a href="#kontakt">kontakt</a></li></ul>
 </div></nav>
 
-<header class="hero" id="top"><div class="wrap grid">
+<header class="hero" id="top"><div class="wrap hero-grid">
   <div>
-    <span class="status"><i aria-hidden="true"></i>Szukam pracy jako programista, także zdalnie</span>
-    <h1>Buduję aplikacje z&nbsp;AI. I&nbsp;sprawdzam, czy działają.</h1>
+    <span class="pill"><i aria-hidden="true"></i>Szukam pracy jako programista, także zdalnie</span>
+    <h1>Buduję aplikacje z&nbsp;AI. I&nbsp;sprawdzam, czy <em>działają</em>.</h1>
     <p class="lead">Dziennik finansowy, gra 3D w przeglądarce i aplikacja do czasu pracy z wersją na Androida. Każdy projekt otworzysz tutaj i każdy przetestowałem automatycznie.</p>
     <ul class="switch" role="tablist" aria-label="Wybierz projekt do podglądu">
-      <li><button role="tab" id="t-kitty" aria-selected="true" aria-controls="live" data-app="kitty"><span class="name"><span class="sw" style="--c:#C24C74" aria-hidden="true"></span>Kitty</span><span class="what">Dziennik finansowy ze skanerem paragonów</span><span class="tests">Vitest</span></button></li>
-      <li><button role="tab" id="t-pet" aria-selected="false" aria-controls="live" data-app="pet" tabindex="-1"><span class="name"><span class="sw" style="--c:#4E9A3A" aria-hidden="true"></span>PET WORLD</span><span class="what">Gra 3D o zwierzakach w przeglądarce</span><span class="tests">Vitest + E2E</span></button></li>
-      <li><button role="tab" id="t-worktime" aria-selected="false" aria-controls="live" data-app="worktime" tabindex="-1"><span class="name"><span class="sw" style="--c:#1E7A4E" aria-hidden="true"></span>WorkTime</span><span class="what">Czas pracy i wynagrodzenie, także na Androida</span><span class="tests">285 sprawdzeń</span></button></li>
+      <li><button role="tab" id="t-kitty" aria-selected="true" aria-controls="live" data-app="kitty" style="--c:#ff3d6e"><span class="dot" aria-hidden="true"></span><span class="name">Kitty</span><span class="what">Dziennik finansowy ze skanerem paragonów</span><span class="tests">Vitest</span></button></li>
+      <li><button role="tab" id="t-pet" aria-selected="false" aria-controls="live" data-app="pet" tabindex="-1" style="--c:#a66bff"><span class="dot" aria-hidden="true"></span><span class="name">PET WORLD</span><span class="what">Gra 3D o zwierzakach w przeglądarce</span><span class="tests">Vitest + E2E</span></button></li>
+      <li><button role="tab" id="t-worktime" aria-selected="false" aria-controls="live" data-app="worktime" tabindex="-1" style="--c:#4d7cff"><span class="dot" aria-hidden="true"></span><span class="name">WorkTime</span><span class="what">Czas pracy i wynagrodzenie, także na Androida</span><span class="tests">285 sprawdzeń</span></button></li>
     </ul>
   </div>
   <div class="live" id="live" role="tabpanel" aria-labelledby="t-kitty">
-    <div class="window">
-      <div class="bar"><span class="url"><span>ditalik54.github.io/</span><b id="url">kitty</b></span><a id="open" href="kitty/" target="_blank" rel="noopener">Otwórz w nowej karcie<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></div>
+    <div class="window"><div>
+      <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="url"><span>ditalik54.github.io/</span><b id="url">kitty</b></span><a id="open" href="kitty/" target="_blank" rel="noopener">Otwórz w nowej karcie<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></div>
       <div class="screen" id="screen"></div>
-    </div>
+    </div></div>
     <p class="hint" id="hint">To nie zrzut ekranu. Kitty działa w tym oknie, a dane zostają tylko w Twojej przeglądarce.</p>
+    <div class="term" aria-label="Wyniki testów"><div class="tb" aria-hidden="true"><i></i><i></i><i></i></div><pre id="term"><span class="p">$</span> <span class="c">npm test</span>
+<span class="k">✓</span> kitty      scenariusze Vitest
+<span class="k">✓</span> pet-world  Vitest + Playwright E2E
+<span class="k">✓</span> worktime   285 sprawdzeń
+<span class="p">$</span> <span class="c">deploy → ditalik54.github.io</span></pre></div>
   </div>
 </div></header>
 
+<div class="marquee" aria-hidden="true"><div id="mq"></div></div>
+
 <main>
 <section class="section" id="projekty"><div class="wrap">
-  <div class="head grid">
-    <h2>Co zbudowałem</h2>
+  <div class="head rv">
+    <div><span class="kicker">// projekty</span><h2>Co zbudowałem</h2></div>
     <p>Przy każdym projekcie piszę, co było najtrudniejsze i jak to rozwiązałem. Kitty i WorkTime mają interfejs po ukraińsku, bo zbudowałem je najpierw dla siebie.</p>
   </div>
 
-  <article class="project grid">
-    <div class="side">
+  <article class="project rv" style="--c:#ff3d6e">
+    <div class="info">
       <h3>Kitty</h3>
-      <ul class="tag"><li><span class="sw" style="--c:#C24C74" aria-hidden="true"></span>Dziennik finansowy</li><li>React 19, TypeScript</li><li>Tailwind CSS, IndexedDB</li></ul>
-    </div>
-    <div class="body">
+      <ul class="tags"><li>React 19</li><li>TypeScript</li><li>Tailwind CSS</li><li>IndexedDB</li></ul>
       <p class="desc">Osobisty dziennik finansowy: portfele w PLN, USD i EUR, dochody i wydatki, wymiana walut po kursie NBP, długi i pełna historia transakcji.</p>
       <div class="actions"><a class="btn pri" href="kitty/">Otwórz Kitty</a><a class="btn" href="https://github.com/ditalik54/kitty-finance-diary">Kod</a></div>
       <dl class="facts">
@@ -215,16 +259,14 @@ footer a:hover{color:var(--ink)}
         <div><dt>Dane</dt><dd>Zostają na urządzeniu (IndexedDB z zapasowym localStorage), z kopią zapasową i eksportem CSV. Instaluje się jak aplikacja.</dd></div>
         <div><dt>Testy</dt><dd class="ok">Scenariusze w Vitest: zapis, salda i odczyt danych</dd></div>
       </dl>
-      <a class="shot" href="kitty/" aria-label="Otwórz Kitty"><img src="assets/kitty-preview.jpg" width="1556" height="652" alt="Kitty: saldo w złotych, portfele PLN, USD i EUR, szybkie akcje i ostatnie wpisy z przykładowymi danymi" loading="lazy"></a>
     </div>
+    <div class="media"><a class="shot" href="kitty/" aria-label="Otwórz Kitty"><img src="assets/kitty-preview.jpg" width="1556" height="652" alt="Kitty: saldo w złotych, portfele PLN, USD i EUR, szybkie akcje i ostatnie wpisy z przykładowymi danymi" loading="lazy"></a></div>
   </article>
 
-  <article class="project grid">
-    <div class="side">
+  <article class="project flip rv" style="--c:#a66bff">
+    <div class="info">
       <h3>PET WORLD</h3>
-      <ul class="tag"><li><span class="sw" style="--c:#4E9A3A" aria-hidden="true"></span>Gra 3D w przeglądarce</li><li>Three.js, TypeScript</li><li>Vite</li></ul>
-    </div>
-    <div class="body">
+      <ul class="tags"><li>Three.js</li><li>TypeScript</li><li>Vite</li></ul>
       <p class="desc">Grywalna gra 3D w stylu low poly. Zwiedzasz latające wyspy, zbierasz monety, wykluwasz zwierzaki z jajek, opiekujesz się nimi i wykonujesz zadania, a kolejne poziomy otwierają portal na nowe wyspy.</p>
       <div class="actions"><a class="btn pri" href="pet-world/">Zagraj w PET WORLD</a><a class="btn" href="pet-world/case-study/">Case study</a></div>
       <dl class="facts">
@@ -232,16 +274,14 @@ footer a:hover{color:var(--ink)}
         <div><dt>Zakres</dt><dd>15 zwierzaków z 3 wysp, jajka z widoczną tabelą szans, 10 zadań, portale, zapis postępu i joystick na telefonie.</dd></div>
         <div><dt>Testy</dt><dd class="ok">Testy jednostkowe (Vitest) i end-to-end (Playwright) na wersji produkcyjnej</dd></div>
       </dl>
-      <a class="shot" href="pet-world/" aria-label="Zagraj w PET WORLD"><img src="assets/pet-world-preview.jpg" width="1440" height="900" alt="PET WORLD: bohater i szczeniak na placu wyspy Bloomhaven, z paskiem postępu, monetami i menu gry" loading="lazy"></a>
     </div>
+    <div class="media"><a class="shot" href="pet-world/" aria-label="Zagraj w PET WORLD"><img src="assets/pet-world-preview.jpg" width="1440" height="900" alt="PET WORLD: bohater i szczeniak na placu wyspy Bloomhaven, z paskiem postępu, monetami i menu gry" loading="lazy"></a></div>
   </article>
 
-  <article class="project grid">
-    <div class="side">
+  <article class="project rv" style="--c:#4d7cff">
+    <div class="info">
       <h3>WorkTime</h3>
-      <ul class="tag"><li><span class="sw" style="--c:#1E7A4E" aria-hidden="true"></span>Czas pracy i wynagrodzenie</li><li>React, TypeScript</li><li>Supabase (PostgreSQL)</li><li>Capacitor</li></ul>
-    </div>
-    <div class="body">
+      <ul class="tags"><li>React</li><li>TypeScript</li><li>Supabase (PostgreSQL)</li><li>Capacitor</li></ul>
       <p class="desc">Ewidencja godzin na obiektach i wyliczanie wynagrodzenia za okres: brutto, podatek, netto. Śledzi też, co faktycznie wypłacono: zaliczki, płatności częściowe i końcowe.</p>
       <div class="actions"><a class="btn pri" href="https://github.com/ditalik54/worktime-salary-tracker/releases/download/v1.0.0/WorkTime.apk">Pobierz APK na Androida</a><a class="btn" href="worktime/">Wersja webowa</a><a class="btn" href="https://github.com/ditalik54/worktime-salary-tracker">Kod</a></div>
       <dl class="facts">
@@ -250,6 +290,8 @@ footer a:hover{color:var(--ink)}
         <div><dt>Android</dt><dd>Osobna wersja na telefon: baza danych na urządzeniu, działa bez internetu.</dd></div>
         <div><dt>Testy</dt><dd class="ok">133 testy jednostkowe i UI, 102 sprawdzenia bazy, 19 integracyjnych, 31 kroków end-to-end</dd></div>
       </dl>
+    </div>
+    <div class="media">
       <a class="shot" href="worktime/" aria-label="Otwórz WorkTime"><img src="assets/worktime-preview.jpg" width="1372" height="596" alt="WorkTime: panel bieżącego okresu z godzinami, brutto, podatkami, netto, najbliższą wypłatą i podziałem na obiekty, na przykładowych danych" loading="lazy"></a>
       <div class="apk">
         <div class="apk-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg><div><b>WorkTime.apk</b><span>Android · wersja 1.0.0 · 20,7 MB</span></div></div>
@@ -258,84 +300,69 @@ footer a:hover{color:var(--ink)}
           <li>Otwórz go i zezwól na instalację z tego źródła.</li>
           <li>Gotowe: aplikacja działa bez internetu, a dane zostają na telefonie.</li>
         </ol>
-        <div class="get">
-          <a class="btn pri" href="https://github.com/ditalik54/worktime-salary-tracker/releases/download/v1.0.0/WorkTime.apk">Pobierz WorkTime.apk</a>
-          <p class="sum">Plik jest podpisany. Suma SHA-256 do sprawdzenia: <span>310cd4da47e726eeb3560304adc9e64b9eaae66377e87608596e78a7d74ed3ad</span></p>
-          <a class="rel" href="https://github.com/ditalik54/worktime-salary-tracker/releases/tag/v1.0.0">Strona wydania na GitHubie</a>
-        </div>
+        <a class="btn pri" href="https://github.com/ditalik54/worktime-salary-tracker/releases/download/v1.0.0/WorkTime.apk">Pobierz WorkTime.apk</a>
+        <p class="sum">Plik jest podpisany. Suma SHA-256 do sprawdzenia: <span>310cd4da47e726eeb3560304adc9e64b9eaae66377e87608596e78a7d74ed3ad</span></p>
+        <a class="rel" href="https://github.com/ditalik54/worktime-salary-tracker/releases/tag/v1.0.0">Strona wydania na GitHubie →</a>
       </div>
     </div>
   </article>
 </div></section>
 
-<section class="section proof" id="testy"><div class="wrap">
-  <div class="head grid">
-    <div>
-      <h2>Jak sprawdzam, że działa</h2>
-      <div class="total"><b>285</b><span>automatycznych sprawdzeń w samym WorkTime</span></div>
-    </div>
+<section class="section" id="testy"><div class="wrap">
+  <div class="head rv">
+    <div><span class="kicker">// testy</span><h2>Jak sprawdzam, że działa</h2></div>
     <p>AI pomaga mi pisać kod, ale to ja odpowiadam za to, czy działa. Kroki użytkownika zapisuję jako automatyczne testy i uruchamiam je po każdej zmianie.</p>
   </div>
+  <div class="total rv"><b id="count" data-to="285">285</b><span>automatycznych sprawdzeń w samym WorkTime</span></div>
   <div class="runs">
-    <div class="run">
+    <div class="run rv" style="--c:#ff3d6e">
       <h3>Kitty <span>Vitest</span></h3>
-      <ul>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="square" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Salda liczone z wpisów, bez błędów zaokrągleń</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="square" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Wymiana walut i spłata długów</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="square" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Zapis i ponowny odczyt danych</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="square" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Kopia zapasowa i eksport CSV</li>
-      </ul>
-      <a href="https://github.com/ditalik54/kitty-finance-diary/blob/main/src/test/scenarios.test.ts">Zobacz kod testu</a>
+      <ul><li>Salda liczone z wpisów, bez błędów zaokrągleń</li><li>Wymiana walut i spłata długów</li><li>Zapis i ponowny odczyt danych</li><li>Kopia zapasowa i eksport CSV</li></ul>
+      <a href="https://github.com/ditalik54/kitty-finance-diary/blob/main/src/test/scenarios.test.ts">Zobacz kod testu →</a>
     </div>
-    <div class="run">
+    <div class="run rv" style="--c:#a66bff">
       <h3>PET WORLD <span>Vitest + E2E</span></h3>
-      <ul>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="square" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Szanse z jajek sprawdzone na 200 000 losowaniach</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="square" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Nagroda za zadanie odbierana tylko raz</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="square" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Zapis gry, uszkodzony zapis i migracja</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="square" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Ruch, portale i joystick na prawdziwym buildzie</li>
-      </ul>
-      <a href="pet-world/case-study/#testing">Jak testowałem grę</a>
+      <ul><li>Szanse z jajek sprawdzone na 200 000 losowaniach</li><li>Nagroda za zadanie odbierana tylko raz</li><li>Zapis gry, uszkodzony zapis i migracja</li><li>Ruch, portale i joystick na prawdziwym buildzie</li></ul>
+      <a href="pet-world/case-study/#testing">Jak testowałem grę →</a>
     </div>
-    <div class="run">
+    <div class="run rv" style="--c:#4d7cff">
       <h3>WorkTime <span>285 sprawdzeń</span></h3>
-      <ul>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="square" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>133 testy jednostkowe i interfejsu</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="square" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>102 sprawdzenia bazy: wyliczenia, limity, RLS</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="square" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>19 testów przez prawdziwe API Supabase</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="square" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>31 kroków end-to-end, od 375 do 1440 px</li>
-      </ul>
-      <a href="https://github.com/ditalik54/worktime-salary-tracker/blob/main/docs/TEST_RESULTS.md">Wyniki testów</a>
+      <ul><li>133 testy jednostkowe i interfejsu</li><li>102 sprawdzenia bazy: wyliczenia, limity, RLS</li><li>19 testów przez prawdziwe API Supabase</li><li>31 kroków end-to-end, od 375 do 1440 px</li></ul>
+      <a href="https://github.com/ditalik54/worktime-salary-tracker/blob/main/docs/TEST_RESULTS.md">Wyniki testów →</a>
     </div>
   </div>
 </div></section>
 
 <section class="section" id="proces"><div class="wrap">
-  <div class="head grid">
-    <h2>Jak pracuję</h2>
+  <div class="head rv">
+    <div><span class="kicker">// proces</span><h2>Jak pracuję</h2></div>
     <p>Od małego narzędzia po większą aplikację: zawsze kończę na czymś, co można otworzyć i używać.</p>
   </div>
-  <ol class="steps">
+  <ol class="steps rv">
     <li><h3>Rozumiem problem</h3><p>Ustalam, kto będzie używał aplikacji i co ma mu ułatwić. Dopytuję, zanim zacznę.</p></li>
     <li><h3>Buduję pierwszą wersję</h3><p>Z pomocą AI szybko powstaje wersja, którą można kliknąć, a nie tylko opisać.</p></li>
     <li><h3>Testuję jak użytkownik</h3><p>Zwykłe i nietypowe przypadki: błędne dane, wolny serwer, telefon, odświeżenie strony.</p></li>
     <li><h3>Poprawiam i publikuję</h3><p>Naprawiam to, co znalazły testy, i wrzucam aplikację online.</p></li>
   </ol>
-  <p class="tools">Na co dzień pracuję z <b>React</b> i <b>TypeScript</b>, <b>Tailwind CSS</b>, <b>Three.js</b>, <b>Supabase</b> i <b>PostgreSQL</b>, <b>Capacitor</b> do aplikacji na Androida, <b>Vitest</b> i <b>Playwright</b> do testów oraz <b>GitHub Pages</b> do publikacji. Kod piszę razem z <b>Claude</b>.</p>
+  <p class="tools rv">Na co dzień pracuję z <b>React</b> i <b>TypeScript</b>, <b>Tailwind CSS</b>, <b>Three.js</b>, <b>Supabase</b> i <b>PostgreSQL</b>, <b>Capacitor</b> do aplikacji na Androida, <b>Vitest</b> i <b>Playwright</b> do testów oraz <b>GitHub Pages</b> do publikacji. Kod piszę razem z <b>Claude</b>.</p>
 </div></section>
 </main>
 
-<section class="contact" id="kontakt"><div class="wrap grid">
-  <h2>Masz pomysł na aplikację? Zbudujmy ją.</h2>
-  <div>
-    <p>Najszybciej znajdziesz mnie na GitHubie. Jest tam kod moich projektów.</p>
-    <a class="btn" href="https://github.com/ditalik54">github.com/ditalik54</a>
-  </div>
+<section class="contact" id="kontakt"><div class="wrap rv">
+  <span class="kicker">// kontakt</span>
+  <h2>Masz pomysł na aplikację? <em>Zbudujmy ją.</em></h2>
+  <p>Najszybciej znajdziesz mnie na GitHubie. Jest tam kod moich projektów.</p>
+  <a class="btn pri" href="https://github.com/ditalik54">github.com/ditalik54</a>
 </div></section>
 <footer><div class="wrap"><span>© 2026 ditalik54</span><a href="https://github.com/ditalik54/ditalik54.github.io">Kod tej strony</a></div></footer>
 
 <script>
 {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const root = document.documentElement;
+  const COLORS = { kitty: '#ff3d6e', pet: '#a66bff', worktime: '#4d7cff' };
+
+  // ---------- live app switcher ----------
   const APPS = { pet: 'pet-world/', kitty: 'kitty/', worktime: 'worktime/' }, URLS = { pet: 'pet-world' };
   const HINTS = { pet: 'To nie zrzut ekranu. Gra działa w tym oknie, możesz w nią grać.', kitty: 'To nie zrzut ekranu. Kitty działa w tym oknie, a dane zostają tylko w Twojej przeglądarce.', worktime: 'Wersja webowa wymaga konta. Wersję na Androida pobierzesz niżej, w opisie projektu.' };
   const hint = document.getElementById('hint');
@@ -344,7 +371,6 @@ footer a:hover{color:var(--ink)}
   const frames = {};
   let lastY = scrollY; // last scroll position the visitor chose (not caused by an iframe taking focus)
   addEventListener('scroll', () => { if (document.activeElement?.tagName !== 'IFRAME') lastY = scrollY; }, { passive: true });
-  // Render each app at its real width, then scale it to fit the window (desktop or phone width).
   const fit = f => { const w = innerWidth <= 640 ? 390 : 1280, s = screen.clientWidth / w; f.style.width = w + 'px'; f.style.height = (screen.clientHeight / s) + 'px'; f.style.transform = `scale(${s})`; };
   const show = key => {
     if (!frames[key]) { const f = document.createElement('iframe'); f.src = APPS[key]; f.title = `${key === 'pet' ? 'Gra PET WORLD' : key === 'kitty' ? 'Kitty' : 'WorkTime'} na żywo`; f.allow = 'autoplay; fullscreen'; screen.append(f); frames[key] = f; fit(f);
@@ -354,6 +380,7 @@ footer a:hover{color:var(--ink)}
     Object.entries(frames).forEach(([k, f]) => { f.classList.toggle('on', k === key); f.tabIndex = k === key ? 0 : -1; });
     tabs.forEach(t => { const on = t.dataset.app === key; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; if (on) live.setAttribute('aria-labelledby', t.id); });
     url.textContent = URLS[key] || key; open.href = APPS[key]; hint.textContent = HINTS[key];
+    root.style.setProperty('--acc', COLORS[key]);
   };
   tabs.forEach((t, i) => {
     t.addEventListener('click', () => show(t.dataset.app));
@@ -364,8 +391,84 @@ footer a:hover{color:var(--ink)}
   });
   const ro = new ResizeObserver(() => Object.values(frames).forEach(fit)); ro.observe(screen);
   show('kitty');
+
   const nav = document.getElementById('nav');
   addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 8), { passive: true });
+
+  // ---------- stack marquee ----------
+  const STACK = ['React', 'TypeScript', 'Three.js', 'Supabase', 'PostgreSQL', 'Tailwind CSS', 'Vitest', 'Playwright', 'Capacitor', 'Vite', 'IndexedDB', 'GitHub Pages', 'Claude'];
+  document.getElementById('mq').innerHTML = [...STACK, ...STACK].map(s => `<span>${s}</span>`).join('');
+
+  if (!calm) {
+    root.classList.add('anim');
+
+    // ---------- reveal on scroll ----------
+    const rio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.rv').forEach(el => rio.observe(el));
+
+    // ---------- counter ----------
+    const cnt = document.getElementById('count'), to = +cnt.dataset.to;
+    const cio = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return; cio.disconnect();
+      const t0 = performance.now(), step = t => { const k = Math.min(1, (t - t0) / 1600); cnt.textContent = Math.round(to * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    }), { threshold: .6 });
+    cio.observe(cnt);
+
+    // ---------- terminal typing ----------
+    const term = document.getElementById('term'), full = term.innerHTML;
+    const tmp = document.createElement('div'); tmp.innerHTML = full; const plain = tmp.textContent;
+    let n = 0; term.textContent = '';
+    const type = () => { n += 2; if (n >= plain.length) { term.innerHTML = full; return; } term.textContent = plain.slice(0, n) + '▌'; setTimeout(type, 22); };
+    setTimeout(type, 500);
+
+    // ---------- cursor light + 3D tilt ----------
+    const cur = document.getElementById('cursor');
+    let mx = innerWidth / 2, my = innerHeight / 3;
+    addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; cur.style.setProperty('--mx', mx + 'px'); cur.style.setProperty('--my', my + 'px'); }, { passive: true });
+    document.querySelectorAll('.project').forEach(p => {
+      const shot = p.querySelector('.shot'), base = p.classList.contains('flip') ? 6 : -6;
+      p.addEventListener('pointermove', e => {
+        const r = p.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        p.style.setProperty('--px', x * 100 + '%'); p.style.setProperty('--py', y * 100 + '%');
+        if (innerWidth > 1000) { shot.style.setProperty('--ry', (base + (x - .5) * 14) + 'deg'); shot.style.setProperty('--rx', (-(y - .5) * 10) + 'deg'); }
+      });
+      p.addEventListener('pointerleave', () => { shot.style.removeProperty('--ry'); shot.style.removeProperty('--rx'); });
+    });
+
+    // ---------- particle field ----------
+    const cv = document.getElementById('field'), ctx = cv.getContext('2d');
+    let W = 0, H = 0, dpr = 1, pts = [];
+    const HUES = ['#a66bff', '#4d7cff', '#ff3d6e'];
+    const size = () => {
+      dpr = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const n = Math.round(Math.min(130, W * H / 11000));
+      pts = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .3, vy: (Math.random() - .5) * .3, c: HUES[Math.random() * 3 | 0], r: Math.random() * 2 + 1 }));
+    };
+    size(); addEventListener('resize', size);
+    let sy = 0; addEventListener('scroll', () => { sy = scrollY; }, { passive: true });
+    const draw = () => {
+      ctx.clearRect(0, 0, W, H);
+      const off = (sy * .15) % H;
+      for (const p of pts) {
+        p.x += p.vx; p.y += p.vy;
+        const dx = mx - p.x, dy = my - (p.y - off), d = Math.hypot(dx, dy);
+        if (d < 180) { p.x -= dx / d * .6; p.y -= dy / d * .6; }
+        if (p.x < 0) p.x += W; if (p.x > W) p.x -= W; if (p.y < 0) p.y += H; if (p.y > H) p.y -= H;
+      }
+      for (let i = 0; i < pts.length; i++) {
+        const a = pts[i], ay = (a.y - off + H) % H;
+        for (let j = i + 1; j < pts.length; j++) {
+          const b = pts[j], by = (b.y - off + H) % H, dx = a.x - b.x, dy = ay - by, d2 = dx * dx + dy * dy;
+          if (d2 < 15000) { ctx.strokeStyle = a.c; ctx.globalAlpha = (1 - d2 / 15000) * .45; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(a.x, ay); ctx.lineTo(b.x, by); ctx.stroke(); }
+        }
+        ctx.globalAlpha = 1; ctx.fillStyle = a.c; ctx.shadowColor = a.c; ctx.shadowBlur = 8; ctx.beginPath(); ctx.arc(a.x, ay, a.r, 0, 6.3); ctx.fill(); ctx.shadowBlur = 0;
+      }
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(draw);
+    };
+    requestAnimationFrame(draw);
+  }
 }
 </script>
 </body>
