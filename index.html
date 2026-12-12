@@ -47,6 +47,12 @@ p{margin:0}a{color:inherit}img{max-width:100%}
 .nav ul a{text-decoration:none;font:500 14px var(--mono);color:var(--muted);padding:10px 0;transition:color .2s}
 .nav ul a:hover{color:var(--ink)}
 .nav ul a::before{content:"./";color:var(--vio)}
+.navr{display:flex;align-items:center;gap:clamp(14px,2.6vw,32px)}
+.lang{display:flex;border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px}
+.lang button{all:unset;cursor:pointer;font:600 12.5px var(--mono);color:var(--muted);min-width:36px;height:30px;display:grid;place-items:center;border-radius:7px;transition:background .2s,color .2s}
+.lang button:hover{color:var(--ink)}
+.lang button[aria-pressed=true]{background:var(--vio);color:#fff}
+.lang button:focus-visible{outline:2px solid var(--vio);outline-offset:1px}
 
 /* hero */
 .hero{padding:clamp(28px,4vw,56px) 0 clamp(56px,8vw,110px)}
@@ -194,7 +200,7 @@ footer a:hover{color:var(--ink)}
   .steps::before{display:none}
 }
 @media(max-width:640px){
-  .nav ul li:nth-child(2){display:none}
+  .nav ul{display:none}
   .screen{aspect-ratio:390/600}
   .steps,.facts{grid-template-columns:minmax(0,1fr)}
   .bar .url span,.bar .dots{display:none}
@@ -214,23 +220,24 @@ footer a:hover{color:var(--ink)}
 
 <nav class="nav" id="nav"><div class="wrap">
   <a class="brand" href="#top"><b>~/</b>ditalik54<span class="caret" aria-hidden="true"></span></a>
-  <ul><li><a href="#projekty">projekty</a></li><li><a href="#testy">testy</a></li><li><a href="#kontakt">kontakt</a></li></ul>
+  <div class="navr"><ul><li><a data-i="nav_p" href="#projekty">projekty</a></li><li><a data-i="nav_t" href="#testy">testy</a></li><li><a data-i="nav_k" href="#kontakt">kontakt</a></li></ul>
+  <div class="lang" role="group" aria-label="Język / Мова / Язык / Language"><button type="button" data-l="pl" lang="pl">PL</button><button type="button" data-l="uk" lang="uk">UA</button><button type="button" data-l="ru" lang="ru">RU</button><button type="button" data-l="en" lang="en">EN</button></div></div>
 </div></nav>
 
 <header class="hero" id="top"><div class="wrap hero-grid">
   <div>
-    <span class="pill"><i aria-hidden="true"></i>Szukam pracy jako programista, także zdalnie</span>
-    <h1>Buduję aplikacje z&nbsp;AI. I&nbsp;sprawdzam, czy <em>działają</em>.</h1>
-    <p class="lead">Dziennik finansowy, gra 3D w przeglądarce i aplikacja do czasu pracy z wersją na Androida. Każdy projekt otworzysz tutaj i każdy przetestowałem automatycznie.</p>
+    <span data-i="pill" class="pill"><i aria-hidden="true"></i>Szukam pracy jako programista, także zdalnie</span>
+    <h1 data-i="h1">Buduję aplikacje z&nbsp;AI. I&nbsp;sprawdzam, czy <em>działają</em>.</h1>
+    <p data-i="lead" class="lead">Dziennik finansowy, gra 3D w przeglądarce i aplikacja do czasu pracy z wersją na Androida. Każdy projekt otworzysz tutaj i każdy przetestowałem automatycznie.</p>
     <ul class="switch" role="tablist" aria-label="Wybierz projekt do podglądu">
-      <li><button role="tab" id="t-kitty" aria-selected="true" aria-controls="live" data-app="kitty" style="--c:#ff3d6e"><span class="dot" aria-hidden="true"></span><span class="name">Kitty</span><span class="what">Dziennik finansowy ze skanerem paragonów</span><span class="tests">Vitest</span></button></li>
-      <li><button role="tab" id="t-pet" aria-selected="false" aria-controls="live" data-app="pet" tabindex="-1" style="--c:#a66bff"><span class="dot" aria-hidden="true"></span><span class="name">PET WORLD</span><span class="what">Gra 3D o zwierzakach w przeglądarce</span><span class="tests">Vitest + E2E</span></button></li>
-      <li><button role="tab" id="t-worktime" aria-selected="false" aria-controls="live" data-app="worktime" tabindex="-1" style="--c:#4d7cff"><span class="dot" aria-hidden="true"></span><span class="name">WorkTime</span><span class="what">Czas pracy i wynagrodzenie, także na Androida</span><span class="tests">285 sprawdzeń</span></button></li>
+      <li><button role="tab" id="t-kitty" aria-selected="true" aria-controls="live" data-app="kitty" style="--c:#ff3d6e"><span class="dot" aria-hidden="true"></span><span class="name">Kitty</span><span data-i="w_kitty" class="what">Dziennik finansowy ze skanerem paragonów</span><span class="tests">Vitest</span></button></li>
+      <li><button role="tab" id="t-pet" aria-selected="false" aria-controls="live" data-app="pet" tabindex="-1" style="--c:#a66bff"><span class="dot" aria-hidden="true"></span><span class="name">PET WORLD</span><span data-i="w_pet" class="what">Gra 3D o zwierzakach w przeglądarce</span><span class="tests">Vitest + E2E</span></button></li>
+      <li><button role="tab" id="t-worktime" aria-selected="false" aria-controls="live" data-app="worktime" tabindex="-1" style="--c:#4d7cff"><span class="dot" aria-hidden="true"></span><span class="name">WorkTime</span><span data-i="w_wt" class="what">Czas pracy i wynagrodzenie, także na Androida</span><span data-i="checks" class="tests">285 sprawdzeń</span></button></li>
     </ul>
   </div>
   <div class="live" id="live" role="tabpanel" aria-labelledby="t-kitty">
     <div class="window"><div>
-      <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="url"><span>ditalik54.github.io/</span><b id="url">kitty</b></span><a id="open" href="kitty/" target="_blank" rel="noopener">Otwórz w nowej karcie<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></div>
+      <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="url"><span>ditalik54.github.io/</span><b id="url">kitty</b></span><a id="open" href="kitty/" target="_blank" rel="noopener"><span data-i="open_tab">Otwórz w nowej karcie</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></div>
       <div class="screen" id="screen"></div>
     </div></div>
     <p class="hint" id="hint">To nie zrzut ekranu. Kitty działa w tym oknie, a dane zostają tylko w Twojej przeglądarce.</p>
@@ -247,22 +254,22 @@ footer a:hover{color:var(--ink)}
 <main>
 <section class="section" id="projekty"><div class="wrap">
   <div class="head rv">
-    <div><span class="kicker">// projekty</span><h2>Co zbudowałem</h2></div>
-    <p>Przy każdym projekcie piszę, co było najtrudniejsze i jak to rozwiązałem. Kitty i WorkTime mają interfejs po ukraińsku, bo zbudowałem je najpierw dla siebie.</p>
+    <div><span data-i="k_p" class="kicker">// projekty</span><h2 data-i="h_built">Co zbudowałem</h2></div>
+    <p data-i="p_built">Przy każdym projekcie piszę, co było najtrudniejsze i jak to rozwiązałem. Kitty i WorkTime mają interfejs po ukraińsku, bo zbudowałem je najpierw dla siebie.</p>
   </div>
 
   <article class="project rv" style="--c:#ff3d6e">
     <div class="info">
       <h3>Kitty</h3>
       <ul class="tags"><li>React 19</li><li>TypeScript</li><li>Tailwind CSS</li><li>IndexedDB</li></ul>
-      <p class="desc">Osobisty dziennik finansowy: portfele w PLN, USD i EUR, dochody i wydatki, wymiana walut po kursie NBP, długi i pełna historia transakcji.</p>
-      <div class="actions"><a class="btn pri" href="kitty/">Otwórz Kitty</a><a class="btn" href="https://github.com/ditalik54/kitty-finance-diary">Kod</a></div>
+      <p data-i="d_kitty" class="desc">Osobisty dziennik finansowy: portfele w PLN, USD i EUR, dochody i wydatki, wymiana walut po kursie NBP, długi i pełna historia transakcji.</p>
+      <div class="actions"><a data-i="o_kitty" class="btn pri" href="kitty/">Otwórz Kitty</a><a data-i="code" class="btn" href="https://github.com/ditalik54/kitty-finance-diary">Kod</a></div>
     </div>
     <dl class="facts">
-        <div><dt>Wyzwanie</dt><dd>Skanowanie paragonów działa w całości w przeglądarce: rozpoznawanie tekstu (Tesseract, polski i angielski) bez serwera i bez wysyłania zdjęć.</dd></div>
-        <div><dt>Pieniądze</dt><dd>Dokładna arytmetyka dziesiętna zamiast liczb zmiennoprzecinkowych. Saldo jest zawsze liczone z zapisanych wpisów.</dd></div>
-        <div><dt>Dane</dt><dd>Zostają na urządzeniu (IndexedDB z zapasowym localStorage), z kopią zapasową i eksportem CSV. Instaluje się jak aplikacja.</dd></div>
-        <div><dt>Testy</dt><dd class="ok">Scenariusze w Vitest: zapis, salda i odczyt danych</dd></div>
+        <div><dt data-i="dt_ch">Wyzwanie</dt><dd data-i="c_kitty">Skanowanie paragonów działa w całości w przeglądarce: rozpoznawanie tekstu (Tesseract, polski i angielski) bez serwera i bez wysyłania zdjęć.</dd></div>
+        <div><dt data-i="dt_money">Pieniądze</dt><dd data-i="money">Dokładna arytmetyka dziesiętna zamiast liczb zmiennoprzecinkowych. Saldo jest zawsze liczone z zapisanych wpisów.</dd></div>
+        <div><dt data-i="dt_data">Dane</dt><dd data-i="data">Zostają na urządzeniu (IndexedDB z zapasowym localStorage), z kopią zapasową i eksportem CSV. Instaluje się jak aplikacja.</dd></div>
+        <div><dt data-i="dt_tests">Testy</dt><dd data-i="t_kitty" class="ok">Scenariusze w Vitest: zapis, salda i odczyt danych</dd></div>
       </dl>
     <div class="media"><a class="shot" href="kitty/" aria-label="Otwórz Kitty"><img src="assets/kitty-preview.jpg" width="1556" height="652" alt="Kitty: saldo w złotych, portfele PLN, USD i EUR, szybkie akcje i ostatnie wpisy z przykładowymi danymi" loading="lazy"></a></div>
   </article>
@@ -271,13 +278,13 @@ footer a:hover{color:var(--ink)}
     <div class="info">
       <h3>PET WORLD</h3>
       <ul class="tags"><li>Three.js</li><li>TypeScript</li><li>Vite</li></ul>
-      <p class="desc">Grywalna gra 3D w stylu low poly. Zwiedzasz latające wyspy, zbierasz monety, wykluwasz zwierzaki z jajek, opiekujesz się nimi i wykonujesz zadania, a kolejne poziomy otwierają portal na nowe wyspy.</p>
-      <div class="actions"><a class="btn pri" href="pet-world/">Zagraj w PET WORLD</a><a class="btn" href="pet-world/case-study/">Case study</a></div>
+      <p data-i="d_pet" class="desc">Grywalna gra 3D w stylu low poly. Zwiedzasz latające wyspy, zbierasz monety, wykluwasz zwierzaki z jajek, opiekujesz się nimi i wykonujesz zadania, a kolejne poziomy otwierają portal na nowe wyspy.</p>
+      <div class="actions"><a data-i="o_pet" class="btn pri" href="pet-world/">Zagraj w PET WORLD</a><a class="btn" href="pet-world/case-study/">Case study</a></div>
     </div>
     <dl class="facts">
-        <div><dt>Wyzwanie</dt><dd>Wszystkie modele 3D, dźwięki i interfejs powstały w kodzie, bez płatnych zasobów i bez serwera.</dd></div>
-        <div><dt>Zakres</dt><dd>15 zwierzaków z 3 wysp, jajka z widoczną tabelą szans, 10 zadań, portale, zapis postępu i joystick na telefonie.</dd></div>
-        <div><dt>Testy</dt><dd class="ok">Testy jednostkowe (Vitest) i end-to-end (Playwright) na wersji produkcyjnej</dd></div>
+        <div><dt data-i="dt_ch">Wyzwanie</dt><dd data-i="c_pet">Wszystkie modele 3D, dźwięki i interfejs powstały w kodzie, bez płatnych zasobów i bez serwera.</dd></div>
+        <div><dt data-i="dt_scope">Zakres</dt><dd data-i="scope">15 zwierzaków z 3 wysp, jajka z widoczną tabelą szans, 10 zadań, portale, zapis postępu i joystick na telefonie.</dd></div>
+        <div><dt data-i="dt_tests">Testy</dt><dd data-i="t_pet" class="ok">Testy jednostkowe (Vitest) i end-to-end (Playwright) na wersji produkcyjnej</dd></div>
       </dl>
     <div class="media"><a class="shot" href="pet-world/" aria-label="Zagraj w PET WORLD"><img src="assets/pet-world-preview.jpg" width="1440" height="900" alt="PET WORLD: bohater i szczeniak na placu wyspy Bloomhaven, z paskiem postępu, monetami i menu gry" loading="lazy"></a></div>
   </article>
@@ -286,27 +293,27 @@ footer a:hover{color:var(--ink)}
     <div class="info">
       <h3>WorkTime</h3>
       <ul class="tags"><li>React</li><li>TypeScript</li><li>Supabase (PostgreSQL)</li><li>Capacitor</li></ul>
-      <p class="desc">Ewidencja godzin na obiektach i wyliczanie wynagrodzenia za okres: brutto, podatek, netto. Śledzi też, co faktycznie wypłacono: zaliczki, płatności częściowe i końcowe.</p>
-      <div class="actions"><a class="btn pri" href="https://github.com/ditalik54/worktime-salary-tracker/releases/download/v1.0.0/WorkTime.apk">Pobierz APK na Androida</a><a class="btn" href="worktime/">Wersja webowa</a><a class="btn" href="https://github.com/ditalik54/worktime-salary-tracker">Kod</a></div>
+      <p data-i="d_wt" class="desc">Ewidencja godzin na obiektach i wyliczanie wynagrodzenia za okres: brutto, podatek, netto. Śledzi też, co faktycznie wypłacono: zaliczki, płatności częściowe i końcowe.</p>
+      <div class="actions"><a data-i="apk_btn" class="btn pri" href="https://github.com/ditalik54/worktime-salary-tracker/releases/download/v1.0.0/WorkTime.apk">Pobierz APK na Androida</a><a data-i="web" class="btn" href="worktime/">Wersja webowa</a><a data-i="code" class="btn" href="https://github.com/ditalik54/worktime-salary-tracker">Kod</a></div>
     </div>
     <dl class="facts">
-        <div><dt>Wyzwanie</dt><dd>Silnik podatkowy dla Szwecji sprawdzony z 30 wierszami oficjalnych tabel Skatteverket na 2026 rok i przykładami z ich dokumentacji.</dd></div>
-        <div><dt>Bezpieczeństwo</dt><dd>Dane w Supabase z Row Level Security: testy sprawdzają, że jeden użytkownik nie zobaczy danych drugiego.</dd></div>
-        <div><dt>Android</dt><dd>Osobna wersja na telefon: baza danych na urządzeniu, działa bez internetu.</dd></div>
-        <div><dt>Testy</dt><dd class="ok">133 testy jednostkowe i UI, 102 sprawdzenia bazy, 19 integracyjnych, 31 kroków end-to-end</dd></div>
+        <div><dt data-i="dt_ch">Wyzwanie</dt><dd data-i="c_wt">Silnik podatkowy dla Szwecji sprawdzony z 30 wierszami oficjalnych tabel Skatteverket na 2026 rok i przykładami z ich dokumentacji.</dd></div>
+        <div><dt data-i="dt_sec">Bezpieczeństwo</dt><dd data-i="sec">Dane w Supabase z Row Level Security: testy sprawdzają, że jeden użytkownik nie zobaczy danych drugiego.</dd></div>
+        <div><dt>Android</dt><dd data-i="android">Osobna wersja na telefon: baza danych na urządzeniu, działa bez internetu.</dd></div>
+        <div><dt data-i="dt_tests">Testy</dt><dd data-i="t_wt" class="ok">133 testy jednostkowe i UI, 102 sprawdzenia bazy, 19 integracyjnych, 31 kroków end-to-end</dd></div>
       </dl>
     <div class="media duo">
       <a class="shot" href="worktime/" aria-label="Otwórz WorkTime"><img src="assets/worktime-preview.jpg" width="1372" height="596" alt="WorkTime: panel bieżącego okresu z godzinami, brutto, podatkami, netto, najbliższą wypłatą i podziałem na obiekty, na przykładowych danych" loading="lazy"></a>
       <div class="apk">
-        <div class="apk-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg><div><b>WorkTime.apk</b><span>Android · wersja 1.0.0 · 20,7 MB</span></div></div>
+        <div class="apk-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg><div><b>WorkTime.apk</b><span data-i="apk_meta">Android · wersja 1.0.0 · 20,7 MB</span></div></div>
         <ol>
-          <li>Pobierz plik na telefonie.</li>
-          <li>Otwórz go i zezwól na instalację z tego źródła.</li>
-          <li>Gotowe: aplikacja działa bez internetu, a dane zostają na telefonie.</li>
+          <li data-i="apk1">Pobierz plik na telefonie.</li>
+          <li data-i="apk2">Otwórz go i zezwól na instalację z tego źródła.</li>
+          <li data-i="apk3">Gotowe: aplikacja działa bez internetu, a dane zostają na telefonie.</li>
         </ol>
-        <a class="btn pri" href="https://github.com/ditalik54/worktime-salary-tracker/releases/download/v1.0.0/WorkTime.apk">Pobierz WorkTime.apk</a>
-        <p class="sum">Plik jest podpisany. Suma SHA-256 do sprawdzenia: <span>310cd4da47e726eeb3560304adc9e64b9eaae66377e87608596e78a7d74ed3ad</span></p>
-        <a class="rel" href="https://github.com/ditalik54/worktime-salary-tracker/releases/tag/v1.0.0">Strona wydania na GitHubie →</a>
+        <a data-i="apk_get" class="btn pri" href="https://github.com/ditalik54/worktime-salary-tracker/releases/download/v1.0.0/WorkTime.apk">Pobierz WorkTime.apk</a>
+        <p class="sum"><span data-i="sum" style="display:inline;font:inherit;color:inherit;margin:0">Plik jest podpisany. Suma SHA-256 do sprawdzenia:</span> <span>310cd4da47e726eeb3560304adc9e64b9eaae66377e87608596e78a7d74ed3ad</span></p>
+        <a data-i="rel" class="rel" href="https://github.com/ditalik54/worktime-salary-tracker/releases/tag/v1.0.0">Strona wydania na GitHubie →</a>
       </div>
     </div>
   </article>
@@ -314,61 +321,85 @@ footer a:hover{color:var(--ink)}
 
 <section class="section" id="testy"><div class="wrap">
   <div class="head rv">
-    <div><span class="kicker">// testy</span><h2>Jak sprawdzam, że działa</h2></div>
-    <p>AI pomaga mi pisać kod, ale to ja odpowiadam za to, czy działa. Kroki użytkownika zapisuję jako automatyczne testy i uruchamiam je po każdej zmianie.</p>
+    <div><span data-i="k_t" class="kicker">// testy</span><h2 data-i="h_tests">Jak sprawdzam, że działa</h2></div>
+    <p data-i="p_tests">AI pomaga mi pisać kod, ale to ja odpowiadam za to, czy działa. Kroki użytkownika zapisuję jako automatyczne testy i uruchamiam je po każdej zmianie.</p>
   </div>
-  <div class="total rv"><b id="count" data-to="285">285</b><span>automatycznych sprawdzeń w samym WorkTime</span></div>
+  <div class="total rv"><b id="count" data-to="285">285</b><span data-i="total">automatycznych sprawdzeń w samym WorkTime</span></div>
   <div class="runs">
     <div class="run rv" style="--c:#ff3d6e">
       <h3>Kitty <span>Vitest</span></h3>
-      <ul><li>Salda liczone z wpisów, bez błędów zaokrągleń</li><li>Wymiana walut i spłata długów</li><li>Zapis i ponowny odczyt danych</li><li>Kopia zapasowa i eksport CSV</li></ul>
-      <a href="https://github.com/ditalik54/kitty-finance-diary/blob/main/src/test/scenarios.test.ts">Zobacz kod testu →</a>
+      <ul><li data-i="r1">Salda liczone z wpisów, bez błędów zaokrągleń</li><li data-i="r2">Wymiana walut i spłata długów</li><li data-i="r3">Zapis i ponowny odczyt danych</li><li data-i="r4">Kopia zapasowa i eksport CSV</li></ul>
+      <a data-i="r5" href="https://github.com/ditalik54/kitty-finance-diary/blob/main/src/test/scenarios.test.ts">Zobacz kod testu →</a>
     </div>
     <div class="run rv" style="--c:#a66bff">
       <h3>PET WORLD <span>Vitest + E2E</span></h3>
-      <ul><li>Szanse z jajek sprawdzone na 200 000 losowaniach</li><li>Nagroda za zadanie odbierana tylko raz</li><li>Zapis gry, uszkodzony zapis i migracja</li><li>Ruch, portale i joystick na prawdziwym buildzie</li></ul>
-      <a href="pet-world/case-study/#testing">Jak testowałem grę →</a>
+      <ul><li data-i="r6">Szanse z jajek sprawdzone na 200 000 losowaniach</li><li data-i="r7">Nagroda za zadanie odbierana tylko raz</li><li data-i="r8">Zapis gry, uszkodzony zapis i migracja</li><li data-i="r9">Ruch, portale i joystick na prawdziwym buildzie</li></ul>
+      <a data-i="r10" href="pet-world/case-study/#testing">Jak testowałem grę →</a>
     </div>
     <div class="run rv" style="--c:#4d7cff">
-      <h3>WorkTime <span>285 sprawdzeń</span></h3>
-      <ul><li>133 testy jednostkowe i interfejsu</li><li>102 sprawdzenia bazy: wyliczenia, limity, RLS</li><li>19 testów przez prawdziwe API Supabase</li><li>31 kroków end-to-end, od 375 do 1440 px</li></ul>
-      <a href="https://github.com/ditalik54/worktime-salary-tracker/blob/main/docs/TEST_RESULTS.md">Wyniki testów →</a>
+      <h3>WorkTime <span data-i="checks">285 sprawdzeń</span></h3>
+      <ul><li data-i="r11">133 testy jednostkowe i interfejsu</li><li data-i="r12">102 sprawdzenia bazy: wyliczenia, limity, RLS</li><li data-i="r13">19 testów przez prawdziwe API Supabase</li><li data-i="r14">31 kroków end-to-end, od 375 do 1440 px</li></ul>
+      <a data-i="r15" href="https://github.com/ditalik54/worktime-salary-tracker/blob/main/docs/TEST_RESULTS.md">Wyniki testów →</a>
     </div>
   </div>
 </div></section>
 
 <section class="section" id="proces"><div class="wrap">
   <div class="head rv">
-    <div><span class="kicker">// proces</span><h2>Jak pracuję</h2></div>
-    <p>Od małego narzędzia po większą aplikację: zawsze kończę na czymś, co można otworzyć i używać.</p>
+    <div><span data-i="k_pr" class="kicker">// proces</span><h2 data-i="h_proc">Jak pracuję</h2></div>
+    <p data-i="p_proc">Od małego narzędzia po większą aplikację: zawsze kończę na czymś, co można otworzyć i używać.</p>
   </div>
   <ol class="steps rv">
-    <li><h3>Rozumiem problem</h3><p>Ustalam, kto będzie używał aplikacji i co ma mu ułatwić. Dopytuję, zanim zacznę.</p></li>
-    <li><h3>Buduję pierwszą wersję</h3><p>Z pomocą AI szybko powstaje wersja, którą można kliknąć, a nie tylko opisać.</p></li>
-    <li><h3>Testuję jak użytkownik</h3><p>Zwykłe i nietypowe przypadki: błędne dane, wolny serwer, telefon, odświeżenie strony.</p></li>
-    <li><h3>Poprawiam i publikuję</h3><p>Naprawiam to, co znalazły testy, i wrzucam aplikację online.</p></li>
+    <li><h3 data-i="s1">Rozumiem problem</h3><p data-i="s1p">Ustalam, kto będzie używał aplikacji i co ma mu ułatwić. Dopytuję, zanim zacznę.</p></li>
+    <li><h3 data-i="s2">Buduję pierwszą wersję</h3><p data-i="s2p">Z pomocą AI szybko powstaje wersja, którą można kliknąć, a nie tylko opisać.</p></li>
+    <li><h3 data-i="s3">Testuję jak użytkownik</h3><p data-i="s3p">Zwykłe i nietypowe przypadki: błędne dane, wolny serwer, telefon, odświeżenie strony.</p></li>
+    <li><h3 data-i="s4">Poprawiam i publikuję</h3><p data-i="s4p">Naprawiam to, co znalazły testy, i wrzucam aplikację online.</p></li>
   </ol>
-  <p class="tools rv">Na co dzień pracuję z <b>React</b> i <b>TypeScript</b>, <b>Tailwind CSS</b>, <b>Three.js</b>, <b>Supabase</b> i <b>PostgreSQL</b>, <b>Capacitor</b> do aplikacji na Androida, <b>Vitest</b> i <b>Playwright</b> do testów oraz <b>GitHub Pages</b> do publikacji. Kod piszę razem z <b>Claude</b>.</p>
+  <p data-i="tools" class="tools rv">Na co dzień pracuję z <b>React</b> i <b>TypeScript</b>, <b>Tailwind CSS</b>, <b>Three.js</b>, <b>Supabase</b> i <b>PostgreSQL</b>, <b>Capacitor</b> do aplikacji na Androida, <b>Vitest</b> i <b>Playwright</b> do testów oraz <b>GitHub Pages</b> do publikacji. Kod piszę razem z <b>Claude</b>.</p>
 </div></section>
 </main>
 
 <section class="contact" id="kontakt"><div class="wrap rv">
-  <span class="kicker">// kontakt</span>
-  <h2>Masz pomysł na aplikację? <em>Zbudujmy ją.</em></h2>
-  <p>Najszybciej znajdziesz mnie na GitHubie. Jest tam kod moich projektów.</p>
+  <span data-i="k_k" class="kicker">// kontakt</span>
+  <h2 data-i="h_contact">Masz pomysł na aplikację? <em>Zbudujmy ją.</em></h2>
+  <p data-i="p_contact">Najszybciej znajdziesz mnie na GitHubie. Jest tam kod moich projektów.</p>
   <a class="btn pri" href="https://github.com/ditalik54">github.com/ditalik54</a>
 </div></section>
-<footer><div class="wrap"><span>© 2026 ditalik54</span><a href="https://github.com/ditalik54/ditalik54.github.io">Kod tej strony</a></div></footer>
+<footer><div class="wrap"><span>© 2026 ditalik54</span><a data-i="foot" href="https://github.com/ditalik54/ditalik54.github.io">Kod tej strony</a></div></footer>
 
 <script>
 {
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const root = document.documentElement;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---------- languages: Polish lives in the HTML, others below; picked from the browser or the switcher ----------
+  const I18N = {"uk": {"nav_p": "проєкти", "nav_t": "тести", "nav_k": "контакт", "pill": "<i aria-hidden=\"true\"></i>Шукаю роботу програмістом, також віддалено", "h1": "Створюю застосунки з&nbsp;AI. І&nbsp;перевіряю, чи вони <em>працюють</em>.", "lead": "Фінансовий щоденник, 3D-гра в браузері та застосунок для обліку робочого часу з версією для Android. Кожен проєкт можна відкрити тут, і кожен я протестував автоматично.", "w_kitty": "Фінансовий щоденник зі сканером чеків", "w_pet": "3D-гра про улюбленців у браузері", "w_wt": "Робочий час і зарплата, також на Android", "checks": "285 перевірок", "open_tab": "Відкрити в новій вкладці", "k_p": "// проєкти", "k_t": "// тести", "k_pr": "// процес", "k_k": "// контакт", "h_built": "Що я створив", "p_built": "Біля кожного проєкту пишу, що було найважчим і як я це розв'язав. Kitty і WorkTime мають інтерфейс українською, бо спершу я зробив їх для себе.", "d_kitty": "Особистий фінансовий щоденник: гаманці в PLN, USD та EUR, доходи й витрати, обмін валют за курсом NBP, борги та повна історія транзакцій.", "o_kitty": "Відкрити Kitty", "code": "Код", "dt_ch": "Виклик", "c_kitty": "Сканування чеків повністю працює в браузері: розпізнавання тексту (Tesseract, польська й англійська) без сервера і без надсилання фото.", "dt_money": "Гроші", "money": "Точна десяткова арифметика замість чисел з плаваючою комою. Баланс завжди рахується із записаних операцій.", "dt_data": "Дані", "data": "Лишаються на пристрої (IndexedDB із запасним localStorage), з резервною копією та експортом CSV. Встановлюється як застосунок.", "dt_tests": "Тести", "t_kitty": "Сценарії у Vitest: збереження, баланси та читання даних", "d_pet": "Повноцінна 3D-гра в стилі low poly. Ти досліджуєш летючі острови, збираєш монети, вилуплюєш улюбленців з яєць, доглядаєш за ними й виконуєш завдання, а нові рівні відкривають портал на інші острови.", "o_pet": "Грати в PET WORLD", "c_pet": "Усі 3D-моделі, звуки та інтерфейс створені в коді, без платних ресурсів і без сервера.", "dt_scope": "Обсяг", "scope": "15 улюбленців з 3 островів, яйця з відкритою таблицею шансів, 10 завдань, портали, збереження прогресу і джойстик на телефоні.", "t_pet": "Юніт-тести (Vitest) та end-to-end (Playwright) на продакшн-збірці", "d_wt": "Облік годин на об'єктах і розрахунок зарплати за період: брутто, податок, нетто. Також відстежує, що фактично виплачено: аванси, часткові та фінальні виплати.", "apk_btn": "Завантажити APK для Android", "web": "Веб-версія", "c_wt": "Податковий рушій для Швеції звірений з 30 рядками офіційних таблиць Skatteverket на 2026 рік і прикладами з їхньої документації.", "dt_sec": "Безпека", "sec": "Дані в Supabase з Row Level Security: тести перевіряють, що один користувач не побачить даних іншого.", "android": "Окрема версія для телефона: база даних на пристрої, працює без інтернету.", "t_wt": "133 юніт- і UI-тести, 102 перевірки бази, 19 інтеграційних, 31 крок end-to-end", "apk_meta": "Android · версія 1.0.0 · 20,7 МБ", "apk1": "Завантаж файл на телефон.", "apk2": "Відкрий його і дозволь встановлення з цього джерела.", "apk3": "Готово: застосунок працює без інтернету, а дані лишаються на телефоні.", "apk_get": "Завантажити WorkTime.apk", "sum": "Файл підписаний. Сума SHA-256 для перевірки:", "rel": "Сторінка релізу на GitHub →", "h_tests": "Як я перевіряю, що все працює", "p_tests": "AI допомагає мені писати код, але відповідаю за те, чи він працює, саме я. Кроки користувача я записую як автоматичні тести і запускаю їх після кожної зміни.", "total": "автоматичних перевірок лише у WorkTime", "r1": "Баланси з операцій, без помилок округлення", "r2": "Обмін валют і погашення боргів", "r3": "Збереження і повторне читання даних", "r4": "Резервна копія та експорт CSV", "r5": "Дивитися код тесту →", "r6": "Шанси яєць перевірені на 200 000 кидках", "r7": "Нагорода за завдання видається лише раз", "r8": "Збереження гри, пошкоджене збереження і міграція", "r9": "Рух, портали й джойстик на реальній збірці", "r10": "Як я тестував гру →", "r11": "133 юніт- та UI-тести", "r12": "102 перевірки бази: розрахунки, ліміти, RLS", "r13": "19 тестів через справжній API Supabase", "r14": "31 крок end-to-end, від 375 до 1440 px", "r15": "Результати тестів →", "h_proc": "Як я працюю", "p_proc": "Від маленького інструмента до великого застосунку: я завжди закінчую тим, що можна відкрити й користуватися.", "s1": "Розумію задачу", "s1p": "З'ясовую, хто користуватиметься застосунком і що він має спростити. Уточнюю, перш ніж почати.", "s2": "Будую першу версію", "s2p": "З AI швидко з'являється версія, яку можна клікнути, а не лише описати.", "s3": "Тестую як користувач", "s3p": "Звичайні й нетипові випадки: помилкові дані, повільний сервер, телефон, оновлення сторінки.", "s4": "Виправляю і публікую", "s4p": "Виправляю те, що знайшли тести, і викладаю застосунок онлайн.", "tools": "Щодня працюю з <b>React</b> і <b>TypeScript</b>, <b>Tailwind CSS</b>, <b>Three.js</b>, <b>Supabase</b> і <b>PostgreSQL</b>, <b>Capacitor</b> для Android-застосунків, <b>Vitest</b> і <b>Playwright</b> для тестів та <b>GitHub Pages</b> для публікації. Код пишу разом із <b>Claude</b>.", "h_contact": "Маєш ідею застосунку? <em>Давай створимо його.</em>", "p_contact": "Найшвидше мене можна знайти на GitHub. Там є код моїх проєктів.", "foot": "Код цієї сторінки", "title": "ditalik54 — застосунки, які справді працюють", "desc": "Створюю застосунки з AI і перевіряю автоматичними тестами, що вони справді працюють. 3D-гра PET WORLD, фінансовий щоденник Kitty і WorkTime із застосунком для Android.", "h_pet": "Це не скриншот. Гра працює в цьому вікні, у неї можна грати.", "h_kitty": "Це не скриншот. Kitty працює в цьому вікні, а дані лишаються тільки у твоєму браузері.", "h_worktime": "Веб-версія потребує акаунта. Версію для Android можна завантажити нижче, в описі проєкту.", "term_k": "сценарії Vitest"}, "ru": {"nav_p": "проекты", "nav_t": "тесты", "nav_k": "контакт", "pill": "<i aria-hidden=\"true\"></i>Ищу работу программистом, в том числе удалённо", "h1": "Создаю приложения с&nbsp;AI. И&nbsp;проверяю, что они <em>работают</em>.", "lead": "Финансовый дневник, 3D-игра в браузере и приложение для учёта рабочего времени с версией для Android. Каждый проект можно открыть здесь, и каждый я протестировал автоматически.", "w_kitty": "Финансовый дневник со сканером чеков", "w_pet": "3D-игра о питомцах в браузере", "w_wt": "Рабочее время и зарплата, также на Android", "checks": "285 проверок", "open_tab": "Открыть в новой вкладке", "k_p": "// проекты", "k_t": "// тесты", "k_pr": "// процесс", "k_k": "// контакт", "h_built": "Что я создал", "p_built": "У каждого проекта пишу, что было самым сложным и как я это решил. У Kitty и WorkTime интерфейс на украинском, потому что сначала я сделал их для себя.", "d_kitty": "Личный финансовый дневник: кошельки в PLN, USD и EUR, доходы и расходы, обмен валют по курсу NBP, долги и полная история транзакций.", "o_kitty": "Открыть Kitty", "code": "Код", "dt_ch": "Задача", "c_kitty": "Сканирование чеков полностью работает в браузере: распознавание текста (Tesseract, польский и английский) без сервера и без отправки фото.", "dt_money": "Деньги", "money": "Точная десятичная арифметика вместо чисел с плавающей точкой. Баланс всегда считается из сохранённых записей.", "dt_data": "Данные", "data": "Остаются на устройстве (IndexedDB с запасным localStorage), с резервной копией и экспортом CSV. Устанавливается как приложение.", "dt_tests": "Тесты", "t_kitty": "Сценарии в Vitest: сохранение, балансы и чтение данных", "d_pet": "Полноценная 3D-игра в стиле low poly. Ты исследуешь летающие острова, собираешь монеты, выводишь питомцев из яиц, ухаживаешь за ними и выполняешь задания, а новые уровни открывают портал на другие острова.", "o_pet": "Играть в PET WORLD", "c_pet": "Все 3D-модели, звуки и интерфейс созданы в коде, без платных ресурсов и без сервера.", "dt_scope": "Объём", "scope": "15 питомцев с 3 островов, яйца с открытой таблицей шансов, 10 заданий, порталы, сохранение прогресса и джойстик на телефоне.", "t_pet": "Юнит-тесты (Vitest) и end-to-end (Playwright) на продакшн-сборке", "d_wt": "Учёт часов на объектах и расчёт зарплаты за период: брутто, налог, нетто. Также отслеживает, что фактически выплачено: авансы, частичные и итоговые выплаты.", "apk_btn": "Скачать APK для Android", "web": "Веб-версия", "c_wt": "Налоговый движок для Швеции сверен с 30 строками официальных таблиц Skatteverket на 2026 год и примерами из их документации.", "dt_sec": "Безопасность", "sec": "Данные в Supabase с Row Level Security: тесты проверяют, что один пользователь не увидит данные другого.", "android": "Отдельная версия для телефона: база данных на устройстве, работает без интернета.", "t_wt": "133 юнит- и UI-теста, 102 проверки базы, 19 интеграционных, 31 шаг end-to-end", "apk_meta": "Android · версия 1.0.0 · 20,7 МБ", "apk1": "Скачай файл на телефон.", "apk2": "Открой его и разреши установку из этого источника.", "apk3": "Готово: приложение работает без интернета, а данные остаются на телефоне.", "apk_get": "Скачать WorkTime.apk", "sum": "Файл подписан. Сумма SHA-256 для проверки:", "rel": "Страница релиза на GitHub →", "h_tests": "Как я проверяю, что всё работает", "p_tests": "AI помогает мне писать код, но за то, работает ли он, отвечаю я. Шаги пользователя я записываю как автоматические тесты и запускаю их после каждого изменения.", "total": "автоматических проверок только в WorkTime", "r1": "Балансы из записей, без ошибок округления", "r2": "Обмен валют и погашение долгов", "r3": "Сохранение и повторное чтение данных", "r4": "Резервная копия и экспорт CSV", "r5": "Смотреть код теста →", "r6": "Шансы яиц проверены на 200 000 бросках", "r7": "Награда за задание выдаётся только раз", "r8": "Сохранение игры, повреждённое сохранение и миграция", "r9": "Движение, порталы и джойстик на реальной сборке", "r10": "Как я тестировал игру →", "r11": "133 юнит- и UI-теста", "r12": "102 проверки базы: расчёты, лимиты, RLS", "r13": "19 тестов через настоящий API Supabase", "r14": "31 шаг end-to-end, от 375 до 1440 px", "r15": "Результаты тестов →", "h_proc": "Как я работаю", "p_proc": "От маленького инструмента до большого приложения: я всегда заканчиваю тем, что можно открыть и использовать.", "s1": "Понимаю задачу", "s1p": "Выясняю, кто будет пользоваться приложением и что оно должно упростить. Уточняю, прежде чем начать.", "s2": "Строю первую версию", "s2p": "С AI быстро появляется версия, которую можно кликнуть, а не только описать.", "s3": "Тестирую как пользователь", "s3p": "Обычные и нетипичные случаи: ошибочные данные, медленный сервер, телефон, обновление страницы.", "s4": "Исправляю и публикую", "s4p": "Исправляю то, что нашли тесты, и выкладываю приложение онлайн.", "tools": "Каждый день работаю с <b>React</b> и <b>TypeScript</b>, <b>Tailwind CSS</b>, <b>Three.js</b>, <b>Supabase</b> и <b>PostgreSQL</b>, <b>Capacitor</b> для Android-приложений, <b>Vitest</b> и <b>Playwright</b> для тестов и <b>GitHub Pages</b> для публикации. Код пишу вместе с <b>Claude</b>.", "h_contact": "Есть идея приложения? <em>Давай создадим его.</em>", "p_contact": "Быстрее всего меня можно найти на GitHub. Там есть код моих проектов.", "foot": "Код этой страницы", "title": "ditalik54 — приложения, которые действительно работают", "desc": "Создаю приложения с AI и проверяю автоматическими тестами, что они действительно работают. 3D-игра PET WORLD, финансовый дневник Kitty и WorkTime с приложением для Android.", "h_pet": "Это не скриншот. Игра работает в этом окне, в неё можно играть.", "h_kitty": "Это не скриншот. Kitty работает в этом окне, а данные остаются только в твоём браузере.", "h_worktime": "Веб-версии нужен аккаунт. Версию для Android можно скачать ниже, в описании проекта.", "term_k": "сценарии Vitest"}, "en": {"nav_p": "projects", "nav_t": "tests", "nav_k": "contact", "pill": "<i aria-hidden=\"true\"></i>Looking for a developer job, remote too", "h1": "I build apps with&nbsp;AI. And I&nbsp;check that they <em>work</em>.", "lead": "A finance diary, a 3D browser game and a work-time app with an Android version. You can open every project right here, and I tested each one automatically.", "w_kitty": "Finance diary with a receipt scanner", "w_pet": "3D pet game in the browser", "w_wt": "Work hours and pay, also on Android", "checks": "285 checks", "open_tab": "Open in new tab", "k_p": "// projects", "k_t": "// tests", "k_pr": "// process", "k_k": "// contact", "h_built": "What I built", "p_built": "For each project I note the hardest part and how I solved it. Kitty and WorkTime have a Ukrainian interface because I first built them for myself.", "d_kitty": "A personal finance diary: PLN, USD and EUR wallets, income and expenses, currency exchange at the NBP rate, debts and a full transaction history.", "o_kitty": "Open Kitty", "code": "Code", "dt_ch": "Challenge", "c_kitty": "Receipt scanning runs entirely in the browser: text recognition (Tesseract, Polish and English) with no server and no photo uploads.", "dt_money": "Money", "money": "Exact decimal arithmetic instead of floating-point numbers. The balance is always computed from the saved entries.", "dt_data": "Data", "data": "They stay on the device (IndexedDB with a localStorage fallback), with backup and CSV export. Installs like an app.", "dt_tests": "Tests", "t_kitty": "Vitest scenarios: saving, balances and reading data", "d_pet": "A playable low-poly 3D game. You explore floating islands, collect coins, hatch pets from eggs, look after them and complete quests, and new levels open a portal to more islands.", "o_pet": "Play PET WORLD", "c_pet": "All 3D models, sounds and UI are made in code, with no paid assets and no server.", "dt_scope": "Scope", "scope": "15 pets from 3 islands, eggs with a visible odds table, 10 quests, portals, progress saving and a phone joystick.", "t_pet": "Unit tests (Vitest) and end-to-end tests (Playwright) on the production build", "d_wt": "Tracks hours on job sites and calculates pay per period: gross, tax, net. It also tracks what was actually paid: advances, partial and final payments.", "apk_btn": "Download the Android APK", "web": "Web version", "c_wt": "A Swedish tax engine checked against 30 rows of the official Skatteverket 2026 tables and examples from their documentation.", "dt_sec": "Security", "sec": "Data in Supabase with Row Level Security: tests check that one user can't see another user's data.", "android": "A separate phone version: the database lives on the device, works offline.", "t_wt": "133 unit and UI tests, 102 database checks, 19 integration tests, 31 end-to-end steps", "apk_meta": "Android · version 1.0.0 · 20.7 MB", "apk1": "Download the file on your phone.", "apk2": "Open it and allow installs from this source.", "apk3": "Done: the app works offline and data stays on the phone.", "apk_get": "Download WorkTime.apk", "sum": "The file is signed. SHA-256 checksum:", "rel": "Release page on GitHub →", "h_tests": "How I make sure it works", "p_tests": "AI helps me write code, but I'm the one responsible for whether it works. I turn user steps into automated tests and run them after every change.", "total": "automated checks in WorkTime alone", "r1": "Balances from entries, no rounding errors", "r2": "Currency exchange and debt repayment", "r3": "Saving and re-reading data", "r4": "Backup and CSV export", "r5": "See the test code →", "r6": "Egg odds checked over 200,000 rolls", "r7": "Quest reward can be claimed only once", "r8": "Game saves, corrupted saves and migration", "r9": "Movement, portals and joystick on the real build", "r10": "How I tested the game →", "r11": "133 unit and UI tests", "r12": "102 database checks: calculations, limits, RLS", "r13": "19 tests against the real Supabase API", "r14": "31 end-to-end steps, from 375 to 1440 px", "r15": "Test results →", "h_proc": "How I work", "p_proc": "From a small tool to a bigger app: I always finish with something you can open and use.", "s1": "I understand the problem", "s1p": "I find out who will use the app and what it should make easier. I ask before I start.", "s2": "I build a first version", "s2p": "With AI, a clickable version appears fast, not just a description.", "s3": "I test like a user", "s3p": "Normal and edge cases: bad input, a slow server, phones, a page reload.", "s4": "I fix and publish", "s4p": "I fix what the tests found and put the app online.", "tools": "Day to day I work with <b>React</b> and <b>TypeScript</b>, <b>Tailwind CSS</b>, <b>Three.js</b>, <b>Supabase</b> and <b>PostgreSQL</b>, <b>Capacitor</b> for Android apps, <b>Vitest</b> and <b>Playwright</b> for testing, and <b>GitHub Pages</b> for publishing. I write code together with <b>Claude</b>.", "h_contact": "Have an app idea? <em>Let's build it.</em>", "p_contact": "GitHub is the fastest way to reach me. That's where my project code lives.", "foot": "Source of this page", "title": "ditalik54 — apps that actually work", "desc": "I build apps with AI and use automated tests to check they really work. The 3D game PET WORLD, the Kitty finance diary and WorkTime with an Android app.", "h_pet": "Not a screenshot. The game runs in this window and you can play it.", "h_kitty": "Not a screenshot. Kitty runs in this window, and your data stays only in your browser.", "h_worktime": "The web version needs an account. You can download the Android version below, in the project description.", "term_k": "Vitest scenarios"}};
+  const LANGS = ['pl', 'uk', 'ru', 'en'], meta = document.querySelector('meta[name=description]');
+  const PL = { title: document.title, desc: meta.content, term_k: 'scenariusze Vitest',
+    h_pet: 'To nie zrzut ekranu. Gra działa w tym oknie, możesz w nią grać.', h_kitty: 'To nie zrzut ekranu. Kitty działa w tym oknie, a dane zostają tylko w Twojej przeglądarce.', h_worktime: 'Wersja webowa wymaga konta. Wersję na Androida pobierzesz niżej, w opisie projektu.' };
+  document.querySelectorAll('[data-i]').forEach(e => { PL[e.dataset.i] = e.innerHTML; });
+  const pick = () => {
+    try { const s = localStorage.getItem('lang'); if (LANGS.includes(s)) return s; } catch (e) {}
+    for (const l of navigator.languages || [navigator.language || '']) { const c = String(l).slice(0, 2).toLowerCase(); if (LANGS.includes(c)) return c; if (c === 'be') return 'ru'; }
+    return 'en';
+  };
+  let lang = pick(), typing = null, curApp = 'kitty';
+  const t = k => (lang === 'pl' ? PL : I18N[lang])[k] ?? PL[k];
+  const termHTML = () => `<span class="p">$</span> <span class="c">npm test</span>\n<span class="k">✓</span> kitty      ${t('term_k')}\n<span class="k">✓</span> pet-world  Vitest + Playwright E2E\n<span class="k">✓</span> worktime   ${t('checks')}\n<span class="p">$</span> <span class="c">deploy → ditalik54.github.io</span>`;
+  const termEl = document.getElementById('term');
+  const setLang = (l, save) => {
+    lang = l; root.lang = l;
+    document.querySelectorAll('[data-i]').forEach(e => { e.innerHTML = t(e.dataset.i); });
+    document.title = t('title'); meta.content = t('desc');
+    document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === l));
+    clearTimeout(typing); termEl.innerHTML = termHTML();
+    const h = document.getElementById('hint'); if (h) h.textContent = t('h_' + curApp);
+    if (save) try { localStorage.setItem('lang', l); } catch (e) {}
+  };
   const COLORS = { kitty: '#ff3d6e', pet: '#a66bff', worktime: '#4d7cff' };
 
   // ---------- live app switcher ----------
   const APPS = { pet: 'pet-world/', kitty: 'kitty/', worktime: 'worktime/' }, URLS = { pet: 'pet-world' };
-  const HINTS = { pet: 'To nie zrzut ekranu. Gra działa w tym oknie, możesz w nią grać.', kitty: 'To nie zrzut ekranu. Kitty działa w tym oknie, a dane zostają tylko w Twojej przeglądarce.', worktime: 'Wersja webowa wymaga konta. Wersję na Androida pobierzesz niżej, w opisie projektu.' };
   const hint = document.getElementById('hint');
   const screen = document.getElementById('screen'), url = document.getElementById('url'), open = document.getElementById('open'), live = document.getElementById('live');
   const tabs = [...document.querySelectorAll('.switch [role=tab]')];
@@ -383,7 +414,7 @@ footer a:hover{color:var(--ink)}
       f.addEventListener('load', () => { keep(); setTimeout(keep, 300); setTimeout(keep, 1200); }, { once: true }); }
     Object.entries(frames).forEach(([k, f]) => { f.classList.toggle('on', k === key); f.tabIndex = k === key ? 0 : -1; });
     tabs.forEach(t => { const on = t.dataset.app === key; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; if (on) live.setAttribute('aria-labelledby', t.id); });
-    url.textContent = URLS[key] || key; open.href = APPS[key]; hint.textContent = HINTS[key];
+    url.textContent = URLS[key] || key; open.href = APPS[key]; curApp = key; hint.textContent = t('h_' + key);
     root.style.setProperty('--acc', COLORS[key]);
   };
   tabs.forEach((t, i) => {
@@ -394,6 +425,8 @@ footer a:hover{color:var(--ink)}
     });
   });
   const ro = new ResizeObserver(() => Object.values(frames).forEach(fit)); ro.observe(screen);
+  setLang(lang, false);
+  document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.l, true)));
   show('kitty');
 
   const nav = document.getElementById('nav');
@@ -420,11 +453,10 @@ footer a:hover{color:var(--ink)}
     cio.observe(cnt);
 
     // ---------- terminal typing ----------
-    const term = document.getElementById('term'), full = term.innerHTML;
-    const tmp = document.createElement('div'); tmp.innerHTML = full; const plain = tmp.textContent;
-    let n = 0; term.textContent = '';
-    const type = () => { n += 2; if (n >= plain.length) { term.innerHTML = full; return; } term.textContent = plain.slice(0, n) + '▌'; setTimeout(type, 22); };
-    setTimeout(type, 500);
+    const full = termEl.innerHTML, tmp = document.createElement('div'); tmp.innerHTML = full; const plain = tmp.textContent;
+    let n = 0; termEl.textContent = '';
+    const type = () => { n += 2; if (n >= plain.length) { termEl.innerHTML = full; return; } termEl.textContent = plain.slice(0, n) + '▌'; typing = setTimeout(type, 22); };
+    typing = setTimeout(type, 500);
 
     // ---------- cursor light + panel spotlight ----------
     const cur = document.getElementById('cursor');
