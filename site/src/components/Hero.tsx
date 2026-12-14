@@ -14,12 +14,12 @@ export default function Hero() {
       const spread = desktop ? 1 : 0.6;
       q(".tile").forEach((t, i) => {
         const dir = i % 2 ? 1 : -1;
-        tl.from(t, { x: dir * (160 + i * 40) * spread, y: (i - 2) * 120 * spread, rotation: dir * 25, opacity: 0, duration: 1.2 }, i * 0.18);
+        tl.from(t, { x: dir * (160 + i * 40) * spread, y: (i - 2) * 120 * spread, rotation: dir * 25, opacity: 0, duration: 1.1, ease: "power3.out" }, 0.15 + i * 0.12);
       });
       tl.from(q(".ring"), { scale: 0.4, opacity: 0, duration: 0.9 }, ">-0.3");
       tl.from(q(".hero-caption"), { y: 20, opacity: 0, duration: 0.6 }, "<0.2");
     },
-    { pinLength: "+=110%", eager: true },
+    { eager: true, onLoad: true },
   );
 
   return (

@@ -25,7 +25,7 @@ const useIsoLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : use
 export function useScene(
   ref: RefObject<HTMLElement | null>,
   build: (tl: gsap.core.Timeline, q: (sel: string) => Element[], desktop: boolean) => void,
-  opts: { pinLength?: string; eager?: boolean } = {},
+  opts: { pinLength?: string; eager?: boolean; onLoad?: boolean } = {},
 ) {
   useIsoLayoutEffect(() => {
     const el = ref.current;
@@ -36,11 +36,14 @@ export function useScene(
       const q = gsap.utils.selector(el);
       const tl = gsap.timeline({
         defaults: { ease: "power2.out", duration: 1 },
-        scrollTrigger: desktop
+        // onLoad: the scene plays once right after the page opens (used by the hero, which is visible at once).
+        scrollTrigger: opts.onLoad
+          ? undefined
+          : desktop
           ? { trigger: el, start: "top 64px", end: opts.pinLength ?? "+=140%", scrub: 0.6, pin: true, anticipatePin: 1 }
           : { trigger: el, start: "top 70%", toggleActions: "play none none none" },
       });
-      if (!desktop) tl.timeScale(1.8);
+      if (!desktop && !opts.onLoad) tl.timeScale(1.8);
       build(tl, q, desktop);
     });
     // Scenes below the fold are built when the browser is idle, so they don't block the first interaction.
