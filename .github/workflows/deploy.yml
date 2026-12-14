@@ -1,0 +1,62 @@
+name: Deploy site to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+
+      - uses: actions/configure-pages@v6
+
+      - name: Build the portfolio (Next.js static export)
+        working-directory: site
+        run: |
+          npm ci
+          npm run build
+
+      - name: Add the other apps from the repository root
+        # Every folder at the root (kitty/, worktime/, pet-world/ ...) is copied next to the new site,
+        # so those apps keep their addresses. The old index.html, 404.html and README.md are left out.
+        run: |
+          shopt -s dotglob
+          for entry in *; do
+            case "$entry" in
+              .git|.github|site|index.html|404.html|README.md) continue ;;
+            esac
+            cp -a "$entry" site/out/
+          done
+          touch site/out/.nojekyll
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site/out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
