@@ -20,36 +20,25 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 22
-          cache: npm
-          cache-dependency-path: site/package-lock.json
-
       - uses: actions/configure-pages@v6
 
-      - name: Build the portfolio (Next.js static export)
-        working-directory: site
+      # The old static site from the repository root is published as is.
+      # The new Next.js portfolio stays in site/ and is not deployed for now.
+      - name: Collect the static site from the repository root
         run: |
-          npm ci
-          npm run build
-
-      - name: Add the other apps from the repository root
-        # Every folder at the root (kitty/, worktime/, pet-world/ ...) is copied next to the new site,
-        # so those apps keep their addresses. The old index.html, 404.html and README.md are left out.
-        run: |
+          mkdir -p _site
           shopt -s dotglob
           for entry in *; do
             case "$entry" in
-              .git|.github|site|index.html|404.html|README.md) continue ;;
+              .git|.github|site|_site) continue ;;
             esac
-            cp -a "$entry" site/out/
+            cp -a "$entry" _site/
           done
-          touch site/out/.nojekyll
+          touch _site/.nojekyll
 
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: site/out
+          path: _site
 
   deploy:
     needs: build
